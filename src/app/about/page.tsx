@@ -22,7 +22,7 @@ export default function About() {
   return (
     <Container className="about-page pt-10 pb-20 sm:pt-16 lg:pb-28">
       {/* One grid: the statement, the portrait running down beside it and into the text, the text set in from the edge. */}
-      <div className="about-intro grid gap-x-12 gap-y-10 lg:grid-cols-12">
+      <div className="about-intro grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-12">
         <h1 className="text-display leading-[1.04] font-semibold tracking-tighter lg:col-span-8 lg:pt-10">
           Frontend engineer from Hvar, working with teams anywhere.
         </h1>
@@ -61,13 +61,13 @@ export default function About() {
         </div>
       </div>
 
-      <section aria-labelledby="timeline-title" className="mt-20 grid gap-x-12 gap-y-8 lg:mt-28 lg:grid-cols-12">
+      <section aria-labelledby="timeline-title" className="mt-20 grid grid-cols-1 gap-x-12 gap-y-8 lg:mt-28 lg:grid-cols-12">
         <h2 id="timeline-title" className="rise text-title leading-[1.08] font-semibold lg:col-span-4">
           Timeline
         </h2>
-        <ol className="lg:col-span-8">
+        <ol className="about-timeline lg:col-span-8">
           {TIMELINE.map((t) => (
-            <li key={t.when} className="rise grid gap-x-8 gap-y-1 border-t border-border-default py-4 first:border-t-0 first:pt-0 sm:grid-cols-[11rem_1fr]">
+            <li key={t.when} className="rise grid gap-x-8 gap-y-1 border-t border-border-default py-4 first:border-t-0 first:pt-0 grid-cols-1 sm:grid-cols-[11rem_minmax(0,1fr)]">
               <span className="about-when text-sm leading-6 text-text-muted tabular-nums">{t.when}</span>
               <span>
                 <span className="font-medium text-text-primary">{t.what}</span>

@@ -57,6 +57,7 @@
     font-size: 0.875rem;
     line-height: 1.25rem;
     color: var(--color-text-body);
+    overflow-wrap: anywhere; /* its text is a flex item, so only this lets a word too long for the line break */
   }
   .hero-status span {
     display: inline-flex;
@@ -80,6 +81,7 @@
     margin-top: 1rem;
     font-size: 0.9375rem;
     color: var(--color-text-primary);
+    overflow-wrap: anywhere;
   }
   /* The one action of the first screen: a face and what a tap does. The nav holds the amber button, so this one stays neutral. */
   .hero-chip {
@@ -148,8 +150,9 @@
     scroll-padding-inline: var(--gutter);
     scrollbar-width: none;
   }
+  /* No taller than the window under the nav (the plates are 16:10), which matters only in a wide, short window. */
   .stage-index li {
-    flex: 0 0 86%;
+    flex: 0 0 min(86%, (100svh - var(--nav-h) - 1rem) * 1.6);
     scroll-snap-align: start;
     scroll-snap-stop: always; /* one project per swipe, however hard */
   }
@@ -240,13 +243,13 @@
     align-items: center;
     min-height: var(--tap);
   }
-  /* The address stays on one line: it is 14em long, so on the narrowest phones it shrinks to its column. */
+  /* The address keeps to one line: it is 14em long, so on the narrowest phones it shrinks to its
+     column. Only a longer address or larger text than that breaks it. */
   .hero-facts > :last-child dd {
     container-type: inline-size;
   }
   .hero-facts a[href^='mailto'] {
     font-size: min(1em, 7cqi);
-    white-space: nowrap;
   }
 }
 /* A phone on its side: statement and rail side by side, so both are inside one short screen. */
@@ -263,7 +266,7 @@
     scroll-padding-left: 0;
   }
   .stage-index li {
-    flex-basis: 64%;
+    flex-basis: min(64%, (100svh - var(--nav-h) - 1rem) * 1.6);
   }
   .stage-count {
     grid-column: 2;
@@ -315,9 +318,11 @@
     grid-area: 2 / 1 / auto / span 4;
     align-self: end;
   }
+  /* It grows with the statement and index beside it, but never past the window under the nav. */
   .stage {
     display: block;
     grid-area: 1 / 5 / span 2 / -1;
+    max-height: calc(100svh - var(--nav-h));
   }
   .hero-facts {
     grid-area: 3 / 1 / auto / -1;
@@ -404,9 +409,11 @@
     font-size: clamp(1.75rem, 3.25vw, 3.9rem);
   }
 }
+/* A word wider than the line (larger text, a longer statement) breaks inside its box. */
 .stage-word {
   display: inline-block;
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .stage-word[data-lead='true'] {
   color: var(--color-text-primary);
@@ -422,7 +429,7 @@
 }
 .stage-item {
   display: grid;
-  grid-template-columns: 1.75rem 1fr;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
   column-gap: 0.75rem;
   align-items: baseline;
   padding-block: 0.7rem;
@@ -460,7 +467,7 @@
     border-top: 0;
   }
   .stage-item {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding-block: 0;
   }
   .stage-index .stage-n {
@@ -501,8 +508,9 @@
   .stage-index li:last-child {
     border-bottom: 1px solid var(--color-border-default);
   }
+  /* A name longer than the column wraps; the blurb beside it shortens first. */
   .stage-item {
-    grid-template-columns: 1.75rem auto 1fr;
+    grid-template-columns: 1.75rem minmax(0, auto) 1fr;
     padding-block: 0.6rem;
     color: var(--color-text-muted);
   }
@@ -545,7 +553,7 @@
     border-top: 0;
   }
   .stage-item {
-    grid-template-columns: 1.75rem 1fr auto;
+    grid-template-columns: 1.75rem minmax(0, 1fr) auto;
     min-height: 4.75rem;
     align-content: center;
     padding-block: 0.75rem;
@@ -573,7 +581,10 @@
    the selected row says that the next tap opens it. Rows are a finger's height at least. */
 @media (hover: none) and (pointer: coarse) and (min-width: 40rem) and (min-height: 31.25rem),
   (hover: none) and (pointer: coarse) and (min-width: 64rem) {
+  /* The link keeps its place at the end of the row and the name wraps in what is left, with the
+     column gap between them however long the name or large the text. */
   .stage-item {
+    grid-template-columns: 1.75rem minmax(0, 1fr) auto;
     min-height: var(--tap);
     align-content: center;
   }
