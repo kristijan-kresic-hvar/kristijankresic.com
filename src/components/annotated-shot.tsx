@@ -330,6 +330,7 @@ export function AnnotatedShot({
       rel="noopener"
       aria-label={`${alt}, view full size`}
       className="lead-open block"
+      style={{ '--ratio': width / height } as CSSProperties}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         if (!window.dispatchEvent(new Event(OPEN_LEAD, { cancelable: true }))) e.preventDefault();

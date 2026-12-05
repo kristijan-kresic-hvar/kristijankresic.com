@@ -1123,6 +1123,19 @@ li + li > .callout {
 /* Side by side: a window wider than tall from 768px has the room beside the picture, so the notes
    go there, as on desktop, and the picture stays in view while they scroll. Nothing tracks the scroll.
    SIDE in annotated-shot.tsx. */
+/* A plain lead picture (no numbers) gets the same cap, on touch screens of any width too. */
+@media (max-width: 63.99rem), (hover: none) and (pointer: coarse) {
+  .cs-shot > .lead-open {
+    max-width: calc((100svh - var(--nav-h) - 1rem - 2px) * var(--ratio) + 2px);
+    margin-inline: auto;
+  }
+}
+/* Stacked under the picture the notes span the column: held to about 80 characters a line. */
+@media (max-width: 63.99rem) {
+  .callout-text {
+    max-width: 31rem;
+  }
+}
 @media (min-width: 48rem) and (max-width: 63.99rem) and (orientation: landscape) {
   .shot {
     grid-template-columns: minmax(0, 2fr) minmax(15.625rem, 1fr);
@@ -1331,6 +1344,7 @@ li + li > .callout {
 }
 .cs-head {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem 3rem;
   padding-block: 1.5rem 1.75rem;
   border-block: 1px solid var(--color-border-default);
@@ -1346,6 +1360,8 @@ li + li > .callout {
   font-size: 0.875rem;
 }
 .cs-credits dt {
+  /* A label longer than its column breaks inside it instead of running into the value. */
+  overflow-wrap: anywhere;
   color: var(--color-text-muted);
 }
 .cs-credits dd {
@@ -1379,6 +1395,7 @@ li + li > .callout {
    the highlights, the evidence, run down the right at lead size. */
 .cs-built {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2.5rem 3rem;
 }
 .cs-side p {
@@ -1401,7 +1418,7 @@ li + li > .callout {
 }
 .cs-proof li {
   display: grid;
-  grid-template-columns: 3rem 1fr;
+  grid-template-columns: 3rem minmax(0, 1fr);
   padding-block: 1.75rem;
   font-size: var(--text-lead);
   line-height: 1.45;
@@ -1497,12 +1514,12 @@ li + li > .callout {
 /* Tablet portrait: summary and stack beside the highlights, as on desktop, in a narrower split. */
 @media (min-width: 40rem) and (max-width: 63.99rem) {
   .cs-built {
-    grid-template-columns: 5fr 7fr;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     align-items: start;
     column-gap: 2.5rem;
   }
   .cs-proof li {
-    grid-template-columns: 2.5rem 1fr;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
   }
 }
 @media (min-width: 40rem) and (max-width: 63.99rem) and (min-height: 44rem) {
@@ -1601,6 +1618,19 @@ li + li > .callout {
 .sc-grid[data-phone] li .sc-frame {
   aspect-ratio: 3 / 5;
   height: auto;
+}
+/* Under 1024px a capture and the next project's plate are never taller than the window under the
+   nav (--r is the frame's ratio); one made narrower by that sits in the middle of its column. */
+@media (max-width: 63.99rem) {
+  .sc-frame,
+  .cs-next-plate {
+    width: 100%;
+    max-width: calc((100svh - var(--nav-h) - 1rem - 2px) * var(--r, 1.6) + 2px);
+    margin-inline: auto;
+  }
+  .sc-grid[data-phone] li .sc-frame {
+    --r: 0.6;
+  }
 }
 
 /* Wide: the large capture is a 1200px file, so the grid stops where it would be drawn past 1500px. */
@@ -1768,6 +1798,7 @@ html:has(.lightbox[open]) {
    then crossed once by a band of light. */
 .cs-next {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.75rem 3rem;
   align-items: center;
   padding-block: 3rem 3.5rem;
@@ -1789,6 +1820,10 @@ html:has(.lightbox[open]) {
   line-height: 1.04;
   letter-spacing: var(--tracking-tighter);
   color: var(--color-text-primary);
+}
+/* A word longer than the line may shrink its box and break inside it. */
+.cs-next-title > span {
+  min-width: 0;
 }
 .cs-next-tag {
   display: block;
@@ -1879,6 +1914,34 @@ html:has(.lightbox[open]) {
 @media (max-width: 39.99rem) {
   .cs-chart-note {
     font-size: var(--text-phone-meta);
+  }
+}
+/* Under 1024px the note sits in the flow at the plate's foot, so a longer note makes the plate taller
+   instead of being cut off at its top. */
+@media (max-width: 63.99rem) {
+  .cs-chart {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    aspect-ratio: auto;
+  }
+  /* Holds the plate's ratio; the note shares its cell, so the taller of the two sets the height. */
+  .cs-chart::before {
+    content: '';
+    grid-area: 1 / 1;
+    aspect-ratio: 16 / 10;
+  }
+  .cs-chart .cs-chart-note {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+    align-self: end;
+    margin: 0 1rem 0.875rem;
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .cs-chart-lead::before {
+    aspect-ratio: 5 / 2;
   }
 }
 @media (min-width: 64rem) {
