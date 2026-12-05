@@ -161,6 +161,24 @@ describe('AnnotatedShot on touch and narrow screens', () => {
     expect(screen.getByRole('button', { name: '1. Search' })).toHaveAttribute('data-active', 'false');
   });
 
+  it('where the picture does not pin, a tapped note takes focus, as a tapped marker sends it there', () => {
+    render(<AnnotatedShot src="/x.webp" alt="shot" width={1600} height={1000} annotations={annotations} />);
+    const note = document.getElementById('callout-1') as HTMLElement;
+    tap(note);
+    expect(note).toHaveFocus();
+  });
+
+  it('a touch that never became a click does not make a later key press count as a tap', () => {
+    render(<AnnotatedShot src="/x.webp" alt="shot" width={1600} height={1000} annotations={annotations} />);
+    const [first, second] = [document.getElementById('callout-0'), document.getElementById('callout-1')] as HTMLElement[];
+    fireEvent.pointerDown(first as HTMLElement, { pointerType: 'touch' }); // the finger scrolled the page instead
+    fireEvent.keyDown(second as HTMLElement, { key: 'Enter' });
+    fireEvent.click(second as HTMLElement);
+    expect(second).not.toHaveAttribute('aria-current');
+    fireEvent.focus(first as HTMLElement);
+    expect(screen.getByRole('button', { name: '1. Search' })).toHaveAttribute('data-active', 'true');
+  });
+
   it('drops the pair the scroll lit when a rotation takes the page out of the pinned layout', async () => {
     let pinned = true;
     const mm = vi.spyOn(window, 'matchMedia').mockImplementation(

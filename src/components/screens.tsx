@@ -54,14 +54,21 @@ export function Screens({
   const track = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState<number | null>(null);
   const [zoom, setZoom] = useState<Zoom | null>(null);
+  // The picture a button or arrow key is gliding to: the counter already shows it, and the scroll on the way does not run it back.
+  const aim = useRef<number | null>(null);
+  // WebKit lets the page behind drift a pixel or two as the dialog opens: closing puts it back where it was.
+  const openedAt = useRef(0);
   const pictures = [...(lead ? [{ src: lead.src, alt: lead.alt }] : []), ...screens];
   const first = lead ? 1 : 0;
   const many = pictures.length > 1;
 
   useEffect(() => {
     if (shown === null || dialog.current?.open) return;
+    // Stops a glide the page was in (an in-page link, a tapped note), so the page behind stays where it was opened.
+    window.scrollBy({ top: 0, behavior: 'instant' });
+    openedAt.current = window.scrollY;
     dialog.current?.showModal();
-    close.current?.focus();
+    close.current?.focus({ preventScroll: true });
     const t = track.current;
     if (t) t.scrollLeft = shown * t.clientWidth;
   }, [shown]);
@@ -82,9 +89,11 @@ export function Screens({
     track.current?.children[zoom.i]?.scrollTo({ left: zoom.left, top: zoom.top, behavior: 'instant' });
   }, [zoom]);
 
-  function open(e: MouseEvent, i: number) {
+  function open(e: MouseEvent<HTMLAnchorElement>, i: number) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // the visitor asked for a new tab or window
     e.preventDefault();
+    // Safari does not focus a link on click; the dialog gives focus back to what had it when it opened.
+    e.currentTarget.focus({ preventScroll: true });
     setShown(i + first);
   }
   function go(i: number) {
@@ -93,6 +102,7 @@ export function Screens({
     const t = track.current;
     // A wrap cuts straight to the other end: gliding back would run the counter through every picture between.
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(i - (shown ?? i)) > 1;
+    aim.current = still ? null : i;
     t?.scrollTo({ left: i * t.clientWidth, behavior: still ? 'instant' : 'smooth' });
   }
   const step = (by: number) => {
@@ -139,6 +149,8 @@ export function Screens({
         aria-label={`${title} screens`}
         data-phone={phone || undefined}
         onClose={() => {
+          aim.current = null;
+          window.scrollTo({ top: openedAt.current, behavior: 'instant' });
           setShown(null);
           setZoom(null);
         }}
@@ -175,8 +187,16 @@ export function Screens({
             <div
               ref={track}
               className="lb-track"
+              onPointerDown={() => {
+                aim.current = null; // a finger or the mouse takes over from the glide
+              }}
               onScroll={(e) => {
-                const at = slideAt(e.currentTarget.scrollLeft, e.currentTarget.clientWidth, pictures.length);
+                const { scrollLeft, clientWidth } = e.currentTarget;
+                if (aim.current !== null) {
+                  if (Math.abs(scrollLeft - aim.current * clientWidth) < 2) aim.current = null;
+                  return;
+                }
+                const at = slideAt(scrollLeft, clientWidth, pictures.length);
                 if (at === shown) return;
                 setShown(at);
                 setZoom(null);

@@ -1541,6 +1541,15 @@ li + li > .callout {
     max-width: 55ch;
   }
 }
+/* The narrowest phones: a slimmer gutter and number column give the lead-size intro and highlights a few more characters a line. */
+@media (max-width: 22.49rem) {
+  article:has(.cs-open) {
+    --gutter: 1rem;
+  }
+  .cs-proof li {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+}
 
 /* Case-study "More screens": one capture large with the rest stacked beside it. Phone captures
    stand whole, side by side. */

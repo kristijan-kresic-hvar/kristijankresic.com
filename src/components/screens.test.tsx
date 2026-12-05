@@ -14,6 +14,7 @@ beforeAll(() => {
     this.open = true;
   };
   Element.prototype.scrollTo = function () {};
+  window.scrollTo = () => {};
   HTMLDialogElement.prototype.close = function () {
     this.open = false;
     this.dispatchEvent(new Event('close'));
@@ -92,6 +93,26 @@ describe('Screens with the lead picture', () => {
     track.scrollLeft = 390 * 3;
     fireEvent.scroll(track);
     expect(screen.getByText('04 / 04')).toBeInTheDocument();
+  });
+
+  it('a button step shows its picture at once and the glide on the way does not run the counter back', () => {
+    render(<Screens title="Demo" screens={screens} lead={lead} />);
+    fireEvent.click(screen.getByRole('link', { name: 'Demo list, view full size' }));
+    const track = document.querySelector('.lb-track') as HTMLElement;
+    Object.defineProperty(track, 'clientWidth', { value: 390 });
+    fireEvent.click(screen.getByRole('button', { name: 'Next screen' }));
+    expect(screen.getByText('03 / 04')).toBeInTheDocument();
+    track.scrollLeft = 390 + 60; // still nearer the picture it leaves
+    fireEvent.scroll(track);
+    expect(screen.getByText('03 / 04')).toBeInTheDocument();
+    fireEvent.keyDown(screen.getByRole('dialog', { name: 'Demo screens' }), { key: 'ArrowRight' }); // a second step before the glide ends
+    expect(screen.getByText('04 / 04')).toBeInTheDocument();
+    track.scrollLeft = 390 * 3;
+    fireEvent.scroll(track); // arrived: the track drives the counter again
+    track.scrollLeft = 390 * 2;
+    fireEvent.pointerDown(track);
+    fireEvent.scroll(track);
+    expect(screen.getByText('03 / 04')).toBeInTheDocument();
   });
 
   it('a tap on a picture zooms it, another tap fits it again', () => {

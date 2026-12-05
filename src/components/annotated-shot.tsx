@@ -333,6 +333,7 @@ export function AnnotatedShot({
       style={{ '--ratio': width / height } as CSSProperties}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.currentTarget.focus({ preventScroll: true }); // Safari does not focus a link on click: the lightbox gives focus back to it
         if (!window.dispatchEvent(new Event(OPEN_LEAD, { cancelable: true }))) e.preventDefault();
       }}
     >
@@ -354,6 +355,10 @@ export function AnnotatedShot({
     },
     onPointerDown: (e: { pointerType: string }) => {
       input.current = e.pointerType;
+    },
+    // A touch that became a scroll never clicked: a key press after it is a key, not that touch.
+    onKeyDown: () => {
+      input.current = '';
     },
     onFocus: () => setActive(i),
     onBlur: () => setActive(null),
@@ -410,7 +415,10 @@ export function AnnotatedShot({
                   // Where the picture pins, a note tapped comes to rest under it, as a tap on its marker does.
                   if (tapped()) {
                     if (window.matchMedia(PINNED).matches) jump(i);
-                    else setCurrent(i);
+                    else {
+                      setCurrent(i);
+                      rows.current[i]?.focus({ preventScroll: true }); // Safari does not focus a button on tap
+                    }
                   }
                 }}
                 aria-current={current === i || undefined}
