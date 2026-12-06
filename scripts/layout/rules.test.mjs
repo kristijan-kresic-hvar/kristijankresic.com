@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { core, group, heightsFor, lineStats, measureFault, narrowFault, pinFault, stressSizes, sweepSizes, tallFault, textOverlap } from './rules.mjs';
+import { WIDE_TOUCH, core, group, heightsFor, lineStats, measureFault, narrowFault, pinFault, stressSizes, sweepSizes, tallFault, textOverlap } from './rules.mjs';
 
 const box = (left, top, right, bottom) => ({ left, top, right, bottom });
 
@@ -11,10 +11,14 @@ describe('sweep sizes', () => {
     expect(names).toContain('390x844 touch');
     expect(names).toContain('1366x1024 touch');
   });
+  it('holds touch from 1024px: tablets on their side and the widths the mouse desktop runs long at', () => {
+    const names = sweepSizes().map((s) => `${s.w}x${s.h} ${s.input}`);
+    for (const n of ['1024x768', '1112x834', '1180x820', '1194x834', '1366x1024', '1440x900', '1600x1000']) expect(names).toContain(`${n} touch`);
+  });
   it('uses touch under 1024px and a mouse from 900px', () => {
     for (const s of sweepSizes()) {
       if (s.input === 'mouse') expect(s.w).toBeGreaterThanOrEqual(900);
-      if (s.input === 'touch' && s.w >= 1024) expect(['1180x820', '1366x1024']).toContain(`${s.w}x${s.h}`);
+      if (s.input === 'touch' && s.w >= 1024) expect(WIDE_TOUCH.map(([w, h]) => `${w}x${h}`)).toContain(`${s.w}x${s.h}`);
     }
     expect(sweepSizes().filter((s) => s.w === 960)).toHaveLength(6);
   });

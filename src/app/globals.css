@@ -339,8 +339,10 @@ body {
     flex-direction: row;
   }
 }
-/* Tablet portrait: the four in two columns of two. */
-@media (min-width: 40rem) and (max-width: 63.99rem) {
+/* Tablet portrait: the four in two columns of two. A tablet on its side keeps them until 1180px:
+   four columns under that hold the blurbs to 24 to 27 characters a line. With a mouse the four
+   columns from 1024px are the signed-off desktop. */
+@media (min-width: 40rem) and (max-width: 63.99rem), (min-width: 64rem) and (max-width: 73.74rem) and (hover: none) and (pointer: coarse) {
   .ew-strip {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -356,7 +358,7 @@ body {
     padding-block: 1rem 1.5rem;
   }
 }
-@media (max-width: 63.99rem) {
+@media (max-width: 63.99rem), (min-width: 64rem) and (max-width: 73.74rem) and (hover: none) and (pointer: coarse) {
   .ew-title {
     display: flex;
     align-items: center;
@@ -1093,11 +1095,15 @@ li + li > .callout {
 /* Under 1024px the picture and its notes take one of three layouts, chosen by the window: upright
    (pinned above the notes, PINNED in annotated-shot.tsx), side by side (landscape from 768px) and
    free (stacked, not pinned). In each the whole picture fits under the nav, and a stacked picture
-   narrower than its column sits in its middle. */
+   narrower than its column sits in its middle. From 1024px the same cap only acts in a window
+   much wider than tall (1700 by 700), where the picture in its eight columns was taller than the
+   window; there it keeps the page's left edge. */
+.shot-pin > div {
+  /* The 1px border on each side is not part of the picture's ratio. */
+  max-width: calc((100svh - var(--nav-h) - 1rem - 2px) * var(--ratio) + 2px);
+}
 @media (max-width: 63.99rem) {
   .shot-pin > div {
-    /* The 1px border on each side is not part of the picture's ratio. */
-    max-width: calc((100svh - var(--nav-h) - 1rem - 2px) * var(--ratio) + 2px);
     margin-inline: auto;
   }
 }
@@ -1267,14 +1273,15 @@ li + li > .callout {
     max-width: 36rem; /* about 78 characters */
   }
 }
-/* Touch from 1024px up is not the frozen mouse desktop: the footer note and the About bio keep
-   under 85 characters a line there (they run 86 to 90 at the desktop measure). */
+/* Touch from 1024px up is not the frozen mouse desktop: the footer note, the About bio and the
+   timeline's notes keep under 85 characters a line there (they run 86 to 99 at the desktop measure). */
 @media (min-width: 64rem) and (hover: none) and (pointer: coarse) {
   .end-where {
     max-width: 56ch;
   }
-  .about-bio {
-    max-width: 36rem;
+  .about-bio,
+  .about-timeline li > :last-child {
+    max-width: 36rem; /* about 78 characters */
   }
 }
 /* Under the desktop the portrait is never taller than the window under the nav. */
@@ -1412,6 +1419,13 @@ li + li > .callout {
   }
   .cs-open[data-marked] .cs-head {
     margin-top: 3.5rem;
+  }
+}
+/* Touch from 1024px: the lede's column is never under 22rem. At a third of a 1024px window it
+   held 27 characters a line; from about 1220px the third is wider and this changes nothing. */
+@media (min-width: 64rem) and (hover: none) and (pointer: coarse) {
+  .cs-head {
+    grid-template-columns: 8fr minmax(22rem, 4fr);
   }
 }
 
@@ -1674,10 +1688,19 @@ li + li > .callout {
   }
 }
 
+/* From 1024px the large capture is as tall as the two beside it plus the gap, (grid - gap) / 2.4 + gap,
+   so the grid stops where that would pass the window under the nav. It only acts in a window much
+   wider than tall (1700 by 700). */
+@media (min-width: 64rem) {
+  .sc-grid:not([data-phone], [data-pair]) {
+    --fit: calc((100svh - var(--nav-h) - 2rem) * 2.4 + 1rem);
+    max-width: var(--fit);
+  }
+}
 /* Wide: the large capture is a 1200px file, so the grid stops where it would be drawn past 1500px. */
 @media (min-width: 100.01rem) {
   .sc-grid:not([data-phone], [data-pair]) {
-    max-width: 2272px;
+    max-width: min(2272px, var(--fit));
   }
 }
 
