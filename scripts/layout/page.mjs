@@ -183,8 +183,9 @@ export function measure(o) {
   }
 
   // Pictures: images, videos and drawings at least 120 by 80. Canvases are decorative here (the
-  // hero's contour field), and thin rules and icons are under that size.
-  const pics = [...document.querySelectorAll('img, video, svg')].filter((el) => {
+  // hero's contour field), and thin rules and icons are under that size. A drawing hidden from
+  // assistive tech is an overlay (the leader lines over a numbered picture and its notes).
+  const pics = [...document.querySelectorAll('img, video, svg:not([aria-hidden="true"])')].filter((el) => {
     const r = el.getBoundingClientRect();
     return r.width >= 120 && r.height >= 80 && seen(el) && !el.parentElement.closest('svg');
   });
