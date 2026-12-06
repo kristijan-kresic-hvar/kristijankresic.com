@@ -54,6 +54,52 @@ describe('armReveals', () => {
     expect(below).not.toHaveAttribute('data-wait');
   });
 
+  it('on a reload, blocks a scroll with no input yet brings into the window show at once; after input they wait for the watcher', () => {
+    const unobserve = vi.fn();
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        observe() {}
+        unobserve = unobserve;
+        disconnect() {}
+      },
+    );
+    const restore = (type: string) => vi.stubGlobal('performance', { getEntriesByType: () => [{ type }] });
+    const { below } = page();
+    const finish = vi.fn();
+    below.getAnimations = vi.fn().mockReturnValue([{ finish }]);
+    const into = () => {
+      below.getBoundingClientRect = () => ({ top: 300, bottom: 400 }) as DOMRect;
+      dispatchEvent(new Event('scroll'));
+    };
+
+    // a first visit: a scroll is the visitor's, and the watcher reveals as usual
+    restore('navigate');
+    let disarm = armReveals();
+    into();
+    expect(below).toHaveAttribute('data-wait');
+    disarm();
+
+    // a reload: the browser puts the place back; what is now in view shows with its transition finished
+    restore('reload');
+    below.getBoundingClientRect = () => ({ top: 2000, bottom: 2100 }) as DOMRect;
+    disarm = armReveals();
+    expect(below).toHaveAttribute('data-wait');
+    into();
+    expect(below).not.toHaveAttribute('data-wait');
+    expect(finish).toHaveBeenCalled();
+    expect(unobserve).toHaveBeenCalledWith(below);
+    disarm();
+
+    // once the visitor has touched a wheel, key, pointer or screen, scrolls are theirs
+    below.getBoundingClientRect = () => ({ top: 2000, bottom: 2100 }) as DOMRect;
+    disarm = armReveals();
+    dispatchEvent(new Event('pointerdown'));
+    into();
+    expect(below).toHaveAttribute('data-wait');
+    disarm();
+  });
+
   it('hides nothing under reduced motion', () => {
     vi.stubGlobal('matchMedia', () => ({ matches: true }));
     const { below } = page();
