@@ -334,7 +334,7 @@ export function AnnotatedShot({
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.currentTarget.focus({ preventScroll: true }); // Safari does not focus a link on click: the lightbox gives focus back to it
-        if (!window.dispatchEvent(new Event(OPEN_LEAD, { cancelable: true }))) e.preventDefault();
+        if (!window.dispatchEvent(new CustomEvent(OPEN_LEAD, { cancelable: true, detail: e.detail }))) e.preventDefault();
       }}
     >
       {morphed}

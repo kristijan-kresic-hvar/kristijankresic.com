@@ -229,6 +229,10 @@ body {
   outline-offset: 3px;
   border-radius: 2px;
 }
+/* A picture the lightbox was opened and closed from with a pointer: no ring until a key is used (screens.tsx). */
+[data-pointer]:focus-visible {
+  outline: none;
+}
 
 /* Element defaults sit in the base layer so utilities on the element can override them. */
 @layer base {

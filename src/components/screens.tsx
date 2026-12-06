@@ -58,6 +58,10 @@ export function Screens({
   const aim = useRef<number | null>(null);
   // WebKit lets the page behind drift a pixel or two as the dialog opens: closing puts it back where it was.
   const openedAt = useRef(0);
+  // What had focus when the lightbox opened, and whether a pointer opened it with no key pressed since: WebKit shows the
+  // focus the dialog gives back as focus-visible, so after a pointer close the opener carries data-pointer and drops its ring.
+  const opener = useRef<HTMLElement | null>(null);
+  const byPointer = useRef(false);
   const pictures = [...(lead ? [{ src: lead.src, alt: lead.alt }] : []), ...screens];
   const first = lead ? 1 : 0;
   const many = pictures.length > 1;
@@ -67,6 +71,7 @@ export function Screens({
     // Stops a glide the page was in (an in-page link, a tapped note), so the page behind stays where it was opened.
     window.scrollBy({ top: 0, behavior: 'instant' });
     openedAt.current = window.scrollY;
+    opener.current = document.activeElement as HTMLElement | null;
     dialog.current?.showModal();
     close.current?.focus({ preventScroll: true });
     const t = track.current;
@@ -77,6 +82,7 @@ export function Screens({
     if (!lead) return;
     const take = (e: Event) => {
       e.preventDefault();
+      byPointer.current = (e as CustomEvent<number>).detail > 0; // the lead's click count; a plain ask has none
       setShown(0);
     };
     window.addEventListener(OPEN_LEAD, take);
@@ -94,6 +100,7 @@ export function Screens({
     e.preventDefault();
     // Safari does not focus a link on click; the dialog gives focus back to what had it when it opened.
     e.currentTarget.focus({ preventScroll: true });
+    byPointer.current = e.detail > 0; // a click from Enter has no count
     setShown(i + first);
   }
   function go(i: number) {
@@ -153,8 +160,15 @@ export function Screens({
           window.scrollTo({ top: openedAt.current, behavior: 'instant' });
           setShown(null);
           setZoom(null);
+          const o = opener.current;
+          if (!byPointer.current || !o) return;
+          o.dataset.pointer = '';
+          const clear = () => delete o.dataset.pointer;
+          o.addEventListener('blur', clear, { once: true });
+          o.addEventListener('keydown', clear, { once: true });
         }}
         onKeyDown={(e) => {
+          byPointer.current = false;
           if (many && e.key === 'ArrowRight') step(1);
           if (many && e.key === 'ArrowLeft') step(-1);
         }}

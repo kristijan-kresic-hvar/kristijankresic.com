@@ -54,6 +54,31 @@ describe('Screens', () => {
     expect(calls).toEqual(['smooth', 'instant']);
   });
 
+  it('drops the focus ring on a capture opened and closed with a pointer, until a key is used', () => {
+    render(<Screens title="Demo" screens={screens} />);
+    const link = screen.getByRole('link', { name: 'Demo form, view full size' });
+    const close = () => fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    fireEvent.click(link, { detail: 1 }); // a pointer click
+    close();
+    expect(link).toHaveAttribute('data-pointer');
+    fireEvent.keyDown(link, { key: 'Tab' });
+    expect(link).not.toHaveAttribute('data-pointer');
+
+    fireEvent.click(link, { detail: 1 });
+    close();
+    fireEvent.blur(link);
+    expect(link).not.toHaveAttribute('data-pointer');
+
+    fireEvent.click(link, { detail: 1 });
+    fireEvent.keyDown(screen.getByRole('dialog', { name: 'Demo screens' }), { key: 'Escape' }); // a key in the lightbox brings the ring back, as in Chromium
+    close();
+    expect(link).not.toHaveAttribute('data-pointer');
+
+    fireEvent.click(link, { detail: 0 }); // Enter on the focused link
+    close();
+    expect(link).not.toHaveAttribute('data-pointer');
+  });
+
   it('leaves a modified click to the browser, so the capture opens in a new tab', () => {
     render(<Screens title="Demo" screens={screens} />);
     expect(fireEvent.click(screen.getByRole('link', { name: 'Demo list, view full size' }), { metaKey: true })).toBe(true);
@@ -82,6 +107,22 @@ describe('Screens with the lead picture', () => {
     expect(screen.getByText('01 / 04')).toBeInTheDocument();
     expect(screen.getByText('Screen 1 of 4')).toBeInTheDocument(); // what a screen reader hears for the digits
     expect(screen.getByRole('img', { name: 'Lead' })).toHaveAttribute('src', '/lead.webp');
+  });
+
+  it('drops the focus ring on the lead picture when its ask carries a pointer click', () => {
+    render(
+      <>
+        <a href="/lead.webp">lead</a>
+        <Screens title="Demo" screens={screens} lead={lead} />
+      </>,
+    );
+    const opener = screen.getByRole('link', { name: 'lead' });
+    opener.focus();
+    act(() => {
+      window.dispatchEvent(new CustomEvent(OPEN_LEAD, { cancelable: true, detail: 1 }));
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(opener).toHaveAttribute('data-pointer');
   });
 
   it('opens a grid capture after the lead, and follows the track as it is swiped', () => {
