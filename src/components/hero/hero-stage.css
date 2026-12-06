@@ -287,8 +287,11 @@
   .hero-action {
     margin-top: 1.5rem;
   }
+  /* Narrower when the window is short, so the 16:10 plate, lean included, fits under the nav.
+     Large default text brings windows up to 1535px wide into this layout. */
   .stage {
     display: block;
+    max-width: calc((100svh - var(--nav-h) - 1rem) * 1.6);
     margin-top: 2.5rem;
   }
   .stage-index {

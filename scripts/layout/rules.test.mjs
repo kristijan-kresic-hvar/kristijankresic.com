@@ -35,8 +35,9 @@ describe('sweep sizes', () => {
     expect(heightsFor(768)[0]).toBeLessThan(768);
     expect(heightsFor(768)[2]).toBeGreaterThan(768);
   });
-  it('stresses three windows in each of six bands, plus a short and a tall one at 640 and 768, and a 320 and a 360 phone', () => {
-    expect(stressSizes()).toHaveLength(24);
+  it('stresses three windows in each of six bands, plus a short and a tall one at 640 and 768, a 320 and a 360 phone, and four short laptops', () => {
+    expect(stressSizes()).toHaveLength(28);
+    expect(stressSizes().filter((s) => (s.w === 1366 || s.w === 1440) && s.h <= 900)).toHaveLength(4);
     for (const w of [320, 360]) expect(stressSizes().filter((s) => s.w === w)).toHaveLength(1);
     for (const w of [640, 768]) expect(stressSizes().filter((s) => s.w === w)).toHaveLength(2);
   });

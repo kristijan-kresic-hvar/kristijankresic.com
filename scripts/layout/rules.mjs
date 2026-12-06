@@ -49,6 +49,7 @@ export function stressSizes() {
     ...heightsFor(820).map((h) => t(820, h)), // tablet, the short one sideways
     t(1023, 762), t(1180, 820), t(1366, 1024), // tablet on its side
     ...heightsFor(1280).map((h) => m(1280, h)), // desktop
+    m(1366, 768), m(1440, 810), m(1440, 900), t(1440, 900), // short laptops, where larger default text grows the hero past the window
     ...heightsFor(1920).map((h) => m(1920, h)), // wide
   ];
 }
