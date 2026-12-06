@@ -1257,6 +1257,16 @@ li + li > .callout {
     max-width: 36rem; /* about 78 characters */
   }
 }
+/* Touch from 1024px up is not the frozen mouse desktop: the footer note and the About bio keep
+   under 85 characters a line there (they run 86 to 90 at the desktop measure). */
+@media (min-width: 64rem) and (hover: none) and (pointer: coarse) {
+  .end-where {
+    max-width: 56ch;
+  }
+  .about-bio {
+    max-width: 36rem;
+  }
+}
 /* Under the desktop the portrait is never taller than the window under the nav. */
 @media (max-width: 63.99rem) {
   .about-figure .portrait {
