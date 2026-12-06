@@ -16,13 +16,18 @@ const LINKS = [
  * Click listener (capture, on the document) that lets the scroll an in-page link starts glide:
  * `html[data-glide]` turns smooth scrolling on in globals.css. It is removed in the next task;
  * the glide already under way keeps going, and a scroll restore on reload or Back stays instant.
+ * The history entry the jump adds gets the router's state of the page it was made on.
  */
 export function glide(e: MouseEvent) {
   if (!(e.target instanceof Element) || !e.target.closest('a[href^="#"]')) return;
   const html = document.documentElement;
+  const state: unknown = history.state;
   html.dataset.glide = '';
   setTimeout(() => {
     delete html.dataset.glide;
+    // The jump's new history entry has no router state, so Back to it from another page made Next.js
+    // reload or remount the page: reveals ran again and it landed off its place. It gets the page's.
+    if (history.state === null && state !== null) history.replaceState(state, '', location.href);
   });
 }
 
