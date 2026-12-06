@@ -35,6 +35,7 @@ export function stressSizes() {
   const t = (w, h) => ({ w, h, input: 'touch' });
   const m = (w, h) => ({ w, h, input: 'mouse' });
   return [
+    t(320, heightsFor(320)[1]), t(360, heightsFor(360)[1]), // small phones, where the gutters leave under 350px
     ...heightsFor(390).map((h) => t(390, h)), // phone
     t(568, 320), t(844, 390), t(932, 430), // phone on its side
     t(640, heightsFor(640)[0]), t(640, heightsFor(640)[2]), t(768, heightsFor(768)[0]), t(768, heightsFor(768)[2]), // tight tablet rows

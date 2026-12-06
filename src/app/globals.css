@@ -733,6 +733,11 @@ body {
   text-decoration-color: var(--color-accent);
 }
 
+/* A word longer than its line breaks, so no label, button or link can make its block wider than the window. */
+.cf,
+.page-back {
+  overflow-wrap: anywhere;
+}
 /* Contact form, written as a sentence with blanks: name, what it is about, email. Each blank is a
    hairline that becomes a 2px amber rule while it has focus; the message is a ruled area under
    the sentence, under its own question. */
@@ -1079,6 +1084,11 @@ li + li > .callout {
 }
 .callout[aria-current='true'] .callout-text {
   color: var(--color-text-secondary);
+}
+/* A word longer than its line breaks, so no note or heading can make the picture's grid wider than the window. */
+.shot,
+.shot h2 {
+  overflow-wrap: anywhere;
 }
 /* Under 1024px the picture and its notes take one of three layouts, chosen by the window: upright
    (pinned above the notes, PINNED in annotated-shot.tsx), side by side (landscape from 768px) and
