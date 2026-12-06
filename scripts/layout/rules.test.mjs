@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { WIDE_TOUCH, core, group, heightsFor, lineStats, measureFault, narrowFault, pinFault, stressSizes, sweepSizes, tallFault, textOverlap } from './rules.mjs';
+import { WIDE_SHORT, WIDE_TOUCH, core, group, heightsFor, lineStats, measureFault, narrowFault, pinFault, stressSizes, sweepSizes, tallFault, textOverlap } from './rules.mjs';
 
 const box = (left, top, right, bottom) => ({ left, top, right, bottom });
 
@@ -18,9 +18,13 @@ describe('sweep sizes', () => {
   it('uses touch under 1024px and a mouse from 900px', () => {
     for (const s of sweepSizes()) {
       if (s.input === 'mouse') expect(s.w).toBeGreaterThanOrEqual(900);
-      if (s.input === 'touch' && s.w >= 1024) expect(WIDE_TOUCH.map(([w, h]) => `${w}x${h}`)).toContain(`${s.w}x${s.h}`);
+      if (s.input === 'touch' && s.w >= 1024) expect([...WIDE_TOUCH, ...WIDE_SHORT].map(([w, h]) => `${w}x${h}`)).toContain(`${s.w}x${s.h}`);
     }
     expect(sweepSizes().filter((s) => s.w === 960)).toHaveLength(6);
+  });
+  it('holds windows much wider than tall, with a mouse and with touch', () => {
+    const names = sweepSizes().map((s) => `${s.w}x${s.h} ${s.input}`);
+    for (const n of ['1700x700', '2560x800']) for (const i of ['mouse', 'touch']) expect(names.filter((x) => x === `${n} ${i}`)).toHaveLength(1);
   });
   it('gives each width a short, a middle and a tall window', () => {
     for (const w of [320, 768, 1280]) {

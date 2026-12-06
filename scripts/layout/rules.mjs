@@ -21,6 +21,9 @@ export function heightsFor(w) {
 /** Tablets on their side and touch laptops: touch from 1024px is not the frozen mouse desktop. */
 export const WIDE_TOUCH = [[1024, 768], [1112, 834], [1180, 820], [1194, 834], [1366, 1024], [1440, 900], [1600, 1000]];
 
+/** Windows much wider than tall (V4), with a mouse and with touch: pictures must still fit under the nav. */
+export const WIDE_SHORT = [[1700, 700], [2560, 800]];
+
 /** Every sweep size: touch under 1024px and at the wide touch sizes, a mouse from 900px. */
 export function sweepSizes() {
   const out = [];
@@ -29,7 +32,8 @@ export function sweepSizes() {
       if (w < 1024) out.push({ w, h, input: 'touch' });
       if (w >= 900) out.push({ w, h, input: 'mouse' });
     }
-  for (const [w, h] of [...PHONE_SIDES, ...WIDE_TOUCH]) out.push({ w, h, input: 'touch' });
+  for (const [w, h] of [...PHONE_SIDES, ...WIDE_TOUCH, ...WIDE_SHORT]) out.push({ w, h, input: 'touch' });
+  for (const [w, h] of WIDE_SHORT) out.push({ w, h, input: 'mouse' });
   return out;
 }
 

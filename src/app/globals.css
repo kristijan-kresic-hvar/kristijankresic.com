@@ -1290,6 +1290,13 @@ li + li > .callout {
     max-height: calc(100svh - var(--nav-h) - 1rem);
   }
 }
+/* From 1024px the 4:5 portrait fills four columns, so the figure stops where the portrait would pass
+   the window under the nav. It only acts in a window much wider than tall (2560 by 800). */
+@media (min-width: 64rem) {
+  .about-figure {
+    max-width: calc((100svh - var(--nav-h) - 1rem) * 0.8);
+  }
+}
 /* The About page (see page-fade.tsx) fades in, rising a few pixels, and fades out when it is left.
    While it is up the nav is its own layer above it, so the page scrolled under the nav never shows
    over it as it leaves; the layer does not animate, so the nav simply holds still. */
@@ -1695,6 +1702,17 @@ li + li > .callout {
   .sc-grid:not([data-phone], [data-pair]) {
     --fit: calc((100svh - var(--nav-h) - 2rem) * 2.4 + 1rem);
     max-width: var(--fit);
+  }
+}
+/* From 1024px two captures share a row (three phone captures), so the row stops where a 16:10
+   (3:5) capture would pass the window under the nav. It only acts in a window much wider than tall
+   (2560 by 800, or 2560 by 700 for phones). */
+@media (min-width: 64rem) {
+  .sc-grid[data-pair] {
+    max-width: calc(((100svh - var(--nav-h) - 1rem - 2px) * 1.6 + 2px) * 2 + 1rem);
+  }
+  .sc-grid[data-phone] {
+    max-width: min(54rem, calc(((100svh - var(--nav-h) - 1rem - 2px) * 0.6 + 2px) * 3 + 2rem));
   }
 }
 /* Wide: the large capture is a 1200px file, so the grid stops where it would be drawn past 1500px. */
