@@ -73,7 +73,7 @@ PROJECTS = [
         "bullets": [
             "Built the public discovery UI from scratch, responsive and accessible (semantic HTML, keyboard navigation): search with autocomplete, faceted filters, interactive maps, biomass profiles and Recharts dashboards over a Django REST API.",
             "Built the data layer (TanStack Query + URL-synced filter state) so every search is a shareable link and results stay cached across navigation.",
-            "Owned the frontend foundation two other developers built on: component system, typed forms (React Hook Form + Zod), Figma-to-code workflow, commit conventions and QA handoff. Reviewed their pull requests.",
+            "As frontend lead, owned the foundation two other developers built on: component system, typed forms (React Hook Form + Zod), Figma-to-code workflow, commit conventions and QA handoff. Reviewed their pull requests.",
         ],
         "stack": "Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · TanStack Query · Zod",
     },

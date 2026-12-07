@@ -215,7 +215,7 @@ export const WORK: CaseStudy[] = [
     image: { src: '/images/work/buddyins.webp', alt: 'BuddyIns agent dashboard with activity feed', width: 1600, height: 1000 },
     annotations: [
       { x: 15.5, y: 19, title: 'Benefit Buddy plan builder', text: 'Create, read, update and delete (CRUD) screens over the Django REST API for building and sharing long-term-care plans.' },
-      { x: 33.8, y: 14.5, title: 'Activity feed and tables', text: 'Data tables with sorting and CSV export so agents can work with their client list outside the app.' },
+      { x: 33.8, y: 14.5, title: 'Activity feed and tables', text: 'The dashboard’s activity feed, and data tables with sorting and CSV export elsewhere in the app, so agents can work with their client list outside it.' },
       { x: 20.6, y: 95.5, title: 'PayPal subscriptions gate the tools', text: 'Subscription checkout integrated end to end; the tier on the account unlocks sales tools.' },
     ],
     screens: [
