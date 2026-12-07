@@ -32,8 +32,8 @@ VARIANTS = {
         "title": "Kristijan Krešić · Frontend engineer (React / Next.js / TypeScript)",
         "headline": "Frontend engineer · React / Next.js / TypeScript",
         "summary": (
-            "Frontend engineer, 4+ years professional (building for the web since 2016). Built six client products in React / Next.js / "
-            "TypeScript and React Native for North American clients in insurance, HIPAA healthcare, telehealth and IoT, "
+            "Frontend engineer, 4+ years professional (building for the web since 2016). Built six client products for North American clients "
+            "in insurance, HIPAA healthcare, telehealth and IoT, mostly in React / Next.js / TypeScript, plus Vue.js / Laravel and React Native; "
             "most recently a public data portal on Next.js 16 / React 19. Owns the frontend end to end: "
             "architecture, data layer, component system, forms, accessibility, performance and delivery, remote and async with distributed teams."
         ),
@@ -42,7 +42,7 @@ VARIANTS = {
             ("Mobile", "React Native, BLE / Bluetooth Low Energy integrations"),
             ("Backend", "PHP / Laravel, REST API integration (Django REST, Laravel, Node.js backends), PostgreSQL, MySQL"),
             ("Testing &amp; quality", "Vitest, Playwright (browser QA), accessibility (semantic HTML, keyboard navigation, Lighthouse a11y audits), web performance (Lighthouse, Core Web Vitals), CI/CD (GitHub Actions, Bitbucket Pipelines), ESLint, Prettier"),
-            ("Tooling &amp; languages", "Git, Vercel, Sanity CMS, WordPress, Figma, Claude Code, Cursor · English (fluent), Croatian (native)"),
+            ("Tooling &amp; languages", "Git, Vercel, Sanity CMS, WordPress, Figma (design handoff), Claude Code, Cursor · English (fluent), Croatian (native)"),
         ],
     },
     "fullstack": {
@@ -50,8 +50,8 @@ VARIANTS = {
         "title": "Kristijan Krešić · Software engineer (React / Next.js / TypeScript / Laravel)",
         "headline": "Software engineer · React / Next.js / TypeScript · Laravel",
         "summary": (
-            "Frontend-led full-stack engineer, 4+ years professional (building for the web since 2016). Built six client products in React / "
-            "Next.js / TypeScript and React Native for North American clients in insurance, HIPAA healthcare, telehealth and IoT, "
+            "Frontend-led full-stack engineer, 4+ years professional (building for the web since 2016). Built six client products for North American clients "
+            "in insurance, HIPAA healthcare, telehealth and IoT, mostly in React / Next.js / TypeScript, plus Vue.js / Laravel and React Native; "
             "most recently a public data portal on Next.js 16 / React 19. Owns the frontend end to end and works across "
             "the stack when the team needs it: Laravel controllers and migrations, REST integration over Django and Node.js backends, CMS and payments."
         ),
@@ -60,7 +60,7 @@ VARIANTS = {
             ("Backend", "Laravel / PHP (controllers, migrations), WordPress theme development (PHP), REST API integration (Django REST, Laravel, Node.js backends), PostgreSQL, MySQL, PayPal API, Sanity CMS"),
             ("Mobile", "React Native, BLE / Bluetooth Low Energy integrations"),
             ("Testing &amp; quality", "Vitest, Playwright (browser QA), accessibility (semantic HTML, keyboard navigation, Lighthouse a11y audits), web performance (Lighthouse, Core Web Vitals), CI/CD (GitHub Actions, Bitbucket Pipelines), ESLint, Prettier"),
-            ("Tooling &amp; languages", "Git, Vercel, WordPress, Figma, Claude Code, Cursor · English (fluent), Croatian (native)"),
+            ("Tooling &amp; languages", "Git, Vercel, WordPress, Figma (design handoff), Claude Code, Cursor · English (fluent), Croatian (native)"),
         ],
     },
 }
@@ -72,7 +72,7 @@ PROJECTS = [
         "dates": "Feb 2026 – Jul 2026",
         "bullets": [
             "Built the public discovery UI from scratch, responsive and accessible (semantic HTML, keyboard navigation): search with autocomplete, faceted filters, interactive maps, biomass profiles and Recharts dashboards over a Django REST API.",
-            "Designed the data layer (TanStack Query + URL-synced filter state) so every search is a shareable link and results stay cached across navigation.",
+            "Built the data layer (TanStack Query + URL-synced filter state) so every search is a shareable link and results stay cached across navigation.",
             "Owned the frontend foundation two other developers built on: component system, typed forms (React Hook Form + Zod), Figma-to-code workflow, commit conventions and QA handoff. Reviewed their pull requests.",
         ],
         "stack": "Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · TanStack Query · Zod",

@@ -231,6 +231,8 @@ describe('AnnotatedShot on touch and narrow screens', () => {
     render(<AnnotatedShot src="/x.webp" alt="shot" width={1600} height={1000} annotations={annotations} />);
     expect(document.querySelector('.hint-touch')?.textContent).not.toMatch(/hover/i);
     expect(document.querySelector('.hint-mouse')).toHaveTextContent('Hover, tap or tab through the numbers.');
+    expect(document.querySelector('.hint-mouse')).toHaveTextContent(/^Designed by the team’s designer, built by me\. Hover/);
+    expect(document.querySelector('.hint-touch')).toHaveTextContent(/^Designed by the team’s designer, built by me\. Tap/);
   });
 });
 

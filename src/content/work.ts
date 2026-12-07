@@ -50,7 +50,7 @@ export const WORK: CaseStudy[] = [
     summary:
       'Researchers and companies need to find biomass feedstocks and compare their properties. I built the public discovery UI from a blank repo: search with autocomplete, faceted filters, interactive maps, biomass profiles and analytics dashboards over a Django REST API.',
     highlights: [
-      'Designed the TanStack Query data layer with URL-synced filter state, so every search is a shareable link and results stay cached across navigation.',
+      'Built the TanStack Query data layer with URL-synced filter state, so every search is a shareable link and results stay cached across navigation.',
       'Owned the frontend foundation two other developers built on: the component system, typed forms (React Hook Form + Zod), the Figma-to-code workflow, commit conventions and QA handoff. I also reviewed their pull requests.',
       'Responsive and accessible by default: semantic HTML, keyboard navigation, Recharts dashboards with readable fallbacks.',
     ],
@@ -90,7 +90,7 @@ export const WORK: CaseStudy[] = [
     image: { src: '/images/work/oncallable.webp', alt: 'OnCallable marketing site home page', width: 1600, height: 1000 },
     annotations: [
       { x: 31, y: 26, title: 'Every word is a Sanity document', text: 'Headlines, sections and calls to action are editable content with a page-builder schema; editors publish without a developer deploy.' },
-      { x: 61, y: 10.4, title: 'Sections you can reorder and A/B test', text: 'Each block is a schema type with variants, so marketing runs experiments, popups and redirects from the CMS.' },
+      { x: 61, y: 14, title: 'Sections you can reorder and A/B test', text: 'Each block is a schema type with variants, so marketing runs experiments, popups and redirects from the CMS.' },
       { x: 34, y: 71.5, title: 'Forms defined in the CMS', text: 'Lead capture reads its fields and destination from Sanity; adding a form is content, not code.' },
     ],
     screens: [
@@ -116,12 +116,12 @@ export const WORK: CaseStudy[] = [
     highlights: [
       'BLE device layer with reconnects and retries for connection drops and app backgrounding, tested against a test device.',
       'Authentication and account flows wired to the backend.',
-      'Onboarding with custom animations that explain pairing without a manual.',
+      'Onboarding screens with custom animations.',
     ],
     image: { src: '/images/work/suello.webp', alt: 'Three Suello app screens: adding a plant, the home screen showing a planter as connected, and a plant’s sensor readings', width: 1600, height: 1000 },
     annotations: [
       { x: 37.5, y: 27, title: 'Reminders from device state', text: 'Interface for soil-moisture data over Bluetooth Low Energy (BLE); the phone was to compute watering prompts offline. No prototype sent data.' },
-      { x: 49.6, y: 41.3, title: 'Planter status', text: 'The “Doing well” badge is designed to follow the sensor characteristics subscribed through the BLE layer I built from scratch.' },
+      { x: 49.6, y: 41.3, title: 'Planter status', text: 'The “Doing well” badge is meant to follow the sensor characteristics subscribed through the BLE layer I built from scratch.' },
       { x: 56, y: 66.7, title: 'Connection and battery status', text: 'Reconnect and retry logic handles drops and app backgrounding so pairing and onboarding feel instant. Tested against a test device, not a real planter.' },
     ],
     screens: [
@@ -154,8 +154,8 @@ export const WORK: CaseStudy[] = [
     image: { src: '/images/work/vetster.webp', alt: 'Vetster find-a-vet page with a vet search and species picker', width: 1600, height: 1000 },
     annotations: [
       { x: 40.5, y: 7.8, title: 'Vet-side flows in Vue.js', text: 'Onboarding, profile and account-settings screens shipped inside an established Vue.js codebase with staged releases.' },
-      { x: 29.3, y: 33.3, title: 'Profile data from Laravel', text: 'The vet profile fields are backed by controllers and migrations I wrote, with PostgreSQL underneath.' },
-      { x: 65, y: 55, title: '100k+ users, zero-downtime changes', text: 'Every change went through code review and staged releases on a 24/7 video-consultation platform.' },
+      { x: 29.3, y: 33.3, title: 'Vet profile data from Laravel', text: 'Vets found through this search each have a profile; its fields are backed by controllers and migrations I wrote, with PostgreSQL underneath.' },
+      { x: 65, y: 55, title: 'Shipping on a live 24/7 platform', text: 'Every change went through code review and staged releases on a 24/7 video-consultation platform.' },
     ],
     screens: [
       '“Ask Vetster anything” chat with species, availability and health-issue options',
@@ -186,7 +186,7 @@ export const WORK: CaseStudy[] = [
     annotations: [
       { x: 48.8, y: 35.2, title: 'Phased journey pipeline', text: 'Screening → Facilitation → Integration as typed data tables with status chips; clinics track every client step.' },
       { x: 29.5, y: 40.6, title: 'Multi-party e-signature', text: 'Consent documents move through signer roles with pending/complete states, all on HIPAA-compliant infrastructure.' },
-      { x: 82.5, y: 54, title: 'Scheduling and magic-link authentication', text: 'Sessions sync to calendars; users sign in with JSON Web Token (JWT) magic links instead of passwords.' },
+      { x: 82.5, y: 54, title: 'Session scheduling', text: 'Sessions sync to calendars. Users reach this page through JSON Web Token (JWT) magic links instead of passwords.' },
     ],
     screens: [
       'Naitur forms list: questionnaires and rating scales, each with a Send action',
@@ -215,7 +215,7 @@ export const WORK: CaseStudy[] = [
     image: { src: '/images/work/buddyins.webp', alt: 'BuddyIns agent dashboard with activity feed', width: 1600, height: 1000 },
     annotations: [
       { x: 15.5, y: 19, title: 'Benefit Buddy plan builder', text: 'Create, read, update and delete (CRUD) screens over the Django REST API for building and sharing long-term-care plans.' },
-      { x: 33.8, y: 14.5, title: 'Activity feed and tables', text: 'Data tables with sorting and CSV export so agents can work their book outside the app.' },
+      { x: 33.8, y: 14.5, title: 'Activity feed and tables', text: 'Data tables with sorting and CSV export so agents can work with their client list outside the app.' },
       { x: 20.6, y: 95.5, title: 'PayPal subscriptions gate the tools', text: 'Subscription checkout integrated end to end; the tier on the account unlocks sales tools.' },
     ],
     screens: [
@@ -245,7 +245,7 @@ export const WORK: CaseStudy[] = [
     image: { src: '/images/work/carcatcher.webp', alt: 'car-catcher.de vehicle listing with the bidding panel', width: 1600, height: 1000 },
     plate: true,
     annotations: [
-      { x: 15.5, y: 22, title: 'Condition before the price', text: 'Drive-ready, defects and fixed damage are flagged under the title, ahead of the full damage report further down the page.' },
+      { x: 15.5, y: 22, title: 'Condition flags under the title', text: 'Drive-ready, defects and fixed damage are flagged under the title, ahead of the full damage report further down the page.' },
       { x: 42.5, y: 45.8, title: 'Bidding on a running auction', text: 'The current highest bid, a field for a new bid, a bidding agent and an instant purchase price, with the time left beside the title.' },
       { x: 9.8, y: 77.8, title: 'Vehicle data from the CMS', text: 'Consignor, distance, pickup and transport cost in one row, then the full vehicle-data table, all rendered from CMS content.' },
     ],
