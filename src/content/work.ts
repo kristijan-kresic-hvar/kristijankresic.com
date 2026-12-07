@@ -205,10 +205,11 @@ export const WORK: CaseStudy[] = [
     context: 'US long-term-care insurance platform',
     location: 'US',
     url: 'https://buddyins.com',
-    stack: ['Next.js', 'React', 'Django REST API', 'PayPal API'],
+    stack: ['Next.js', 'React', 'Recharts', 'Django REST API', 'PayPal API'],
     summary:
-      'BuddyIns ran everything by hand in Excel. We moved all of it into a web app where insurance agents manage clients and plans. I built the Next.js frontend over the Django REST API: authentication flows, PayPal subscription checkout, CRUD screens, data tables and CSV export.',
+      'BuddyIns ran everything by hand in Excel. We moved all of it into a web app where insurance agents manage clients and plans. I built the Next.js frontend over the Django REST API: the Benefit Buddy plan comparison, authentication flows, PayPal subscription checkout, CRUD screens, data tables and CSV export.',
     highlights: [
+      'Benefit Buddy: the Excel model rebuilt as a side-by-side plan comparison. Each input change calls the Django REST API and the Recharts charts redraw from the response.',
       'PayPal subscription checkout integrated end to end with the Django REST API.',
       'Authentication flows, CRUD screens and data tables with export for agents.',
     ],
