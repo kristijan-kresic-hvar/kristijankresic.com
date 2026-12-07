@@ -129,7 +129,7 @@ PROJECTS = [
 
 EARLY = [
     ('<strong>amondi GmbH</strong> (Zagreb, hybrid) · Frontend web developer: CMS-driven React apps (car-catcher.de, <a href="https://buildmycareer.de">buildmycareer.de</a>)', "Apr 2022 – Nov 2022"),
-    ('<strong>Reroot</strong> (remote, contract) · Web developer: full redesign of the Agrivi marketing site, a farm-management SaaS (<a href="https://www.agrivi.com">agrivi.com</a> · WordPress, PHP, multilingual)', "Jul 2020 – Mar 2021"),
+    ('<strong>Reroot</strong> (remote, contract) · Web developer: rebuilt the Agrivi marketing site, a farm-management SaaS, from a designer’s design (<a href="https://www.agrivi.com">agrivi.com</a> · WordPress, PHP, multilingual)', "Jul 2020 – Mar 2021"),
     ('<strong>Robinson Restaurant</strong> (Hvar · <a href="https://robinson-hvar.com">robinson-hvar.com</a>) · Freelance web developer: custom WordPress theme from scratch (PHP); the owner reported enquiries up by about 200% after launch', "2019 – 2021"),
 ]
 

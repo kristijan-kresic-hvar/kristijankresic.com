@@ -186,7 +186,7 @@ export const WORK: CaseStudy[] = [
     annotations: [
       { x: 48.8, y: 35.2, title: 'Phased journey pipeline', text: 'Screening → Facilitation → Integration as typed data tables with status chips; clinics track every client step.' },
       { x: 29.5, y: 40.6, title: 'Multi-party e-signature', text: 'Consent documents move through signer roles with pending/complete states, all on HIPAA-compliant infrastructure.' },
-      { x: 82.5, y: 54, title: 'Session scheduling', text: 'Sessions sync to calendars. Users reach this page through JSON Web Token (JWT) magic links instead of passwords.' },
+      { x: 83, y: 3.7, title: 'Magic-link sign-in', text: 'Users sign in with JSON Web Token (JWT) magic links instead of passwords.' },
     ],
     screens: [
       'Naitur forms list: questionnaires and rating scales, each with a Send action',
@@ -276,15 +276,15 @@ export const WORK: CaseStudy[] = [
     slug: 'agrivi',
     client: 'Reroot (contract)',
     title: 'Agrivi marketing site',
-    tagline: 'Full redesign of the marketing site of a farm-management SaaS.',
+    tagline: 'Rebuild of the marketing site of a farm-management SaaS.',
     period: 'Jul 2020 – Mar 2021',
     role: 'Web developer (contract)',
     context: 'Farm-management software',
     location: 'Remote',
     url: 'https://www.agrivi.com',
     stack: ['WordPress', 'PHP', 'Multilingual'],
-    summary: 'I rebuilt Agrivi’s multilingual marketing site on WordPress with a custom theme.',
-    highlights: ['Custom WordPress theme, multilingual content, performance pass.'],
+    summary: 'I rebuilt Agrivi’s multilingual marketing site on WordPress, adapting a purchased theme to the designer’s design.',
+    highlights: ['Purchased WordPress theme adapted to the design, multilingual content, performance pass.'],
     image: { src: '/images/work/agrivi.webp', alt: 'Agrivi marketing site home page, Croatian version', width: 1600, height: 1000 },
     annotations: [],
     screens: [

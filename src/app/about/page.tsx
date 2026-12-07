@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const TIMELINE = [
   { when: 'Jan 2023 – Aug 2026', what: 'Frontend developer, Agilno (remote)', note: 'Embedded in six North American client teams: BioCirV, OnCallable, Suello, Vetster, Naitur, BuddyIns.' },
   { when: 'Apr 2022 – Nov 2022', what: 'Frontend web developer, amondi GmbH (Zagreb, hybrid)', note: 'Car Catcher and BuildMyCareer, two CMS-driven React apps.' },
-  { when: 'Jul 2020 – Mar 2021', what: 'Web developer, Reroot (contract)', note: 'Agrivi marketing site redesign.' },
+  { when: 'Jul 2020 – Mar 2021', what: 'Web developer, Reroot (contract)', note: 'Agrivi marketing site rebuild.' },
   { when: '2019 – 2021', what: 'Freelance web developer, Hvar', note: 'Robinson Restaurant and local businesses.' },
   { when: '2016 – 2018', what: 'Algebra Bernays University, Zagreb', note: 'Certificate programmes: Frontend Development & Graphic Design; PHP & MySQL Backend Development.' },
 ];
