@@ -196,14 +196,14 @@ export const WORK: CaseStudy[] = [
       'JWT magic-link authentication and multi-party e-signature flows for consent documents.',
       'Clinical forms (standard scales), response views, data tables and CSV export.',
     ],
-    image: { src: '/images/work/naitur.webp', alt: 'Naitur journey dashboard with phased activities', width: 1600, height: 1000 },
+    image: { src: '/images/work/naitur.webp', alt: 'Naitur forms list: questionnaires and rating scales, each with a category and a Send action', width: 1600, height: 1000 },
     annotations: [
-      { x: 48.8, y: 35.2, title: 'Phased journey pipeline', text: 'Screening → Facilitation → Integration as typed data tables with status chips; clinics track every client step.' },
-      { x: 29.5, y: 40.6, title: 'Multi-party e-signature', text: 'Consent documents move through signer roles with pending/complete states, all on HIPAA-compliant infrastructure.' },
       { x: 83, y: 3.7, title: 'Magic-link sign-in', text: 'Users sign in with JSON Web Token (JWT) magic links instead of passwords.' },
+      { x: 73.5, y: 24.2, title: 'Data tables', text: 'Sortable columns, search and pagination. Data tables and CSV export were part of the frontend I shipped.' },
+      { x: 52, y: 36.3, title: 'Clinical forms as standard scales', text: 'Questionnaires and rating scales such as the 11D-ASC, the CEQ and the PHQ-9. I built the forms and the views that show a client’s answers.' },
     ],
     screens: [
-      'Naitur forms list: questionnaires and rating scales, each with a Send action',
+      'Naitur client journey dashboard: activities by phase, a pending document and a scheduled session',
       'Naitur response view: a questionnaire answered on a five-point agreement scale',
       'Naitur journey details panel: the clients in a journey and its activities, each tagged with its phase, built together with another developer',
     ],
