@@ -87,7 +87,9 @@ describe('HeroStage', () => {
     fireEvent.scroll(window);
     vi.advanceTimersByTime(100);
     expect(third).toHaveAttribute('data-active', 'false');
-    act(() => vi.advanceTimersByTime(60));
+    act(() => {
+      vi.advanceTimersByTime(60);
+    });
     expect(third).toHaveAttribute('data-active', 'true');
     Reflect.deleteProperty(document, 'elementFromPoint');
   });
