@@ -209,20 +209,20 @@ export const WORK: CaseStudy[] = [
     summary:
       'BuddyIns ran everything by hand in Excel. We moved all of it into a web app where insurance agents manage clients and plans. I built the Next.js frontend over the Django REST API: the Benefit Buddy plan comparison, authentication flows, PayPal subscription checkout, CRUD screens, data tables and CSV export.',
     highlights: [
-      'Benefit Buddy: the Excel model rebuilt as a side-by-side plan comparison. Each input change calls the Django REST API and the Recharts charts redraw from the response.',
+      'Benefit Buddy: the Excel model rebuilt as a side-by-side plan comparison, with a question wizard that prefills a base plan. Each input change calls the Django REST API and the Recharts charts redraw from the response.',
       'PayPal subscription checkout integrated end to end with the Django REST API.',
       'Authentication flows, CRUD screens and data tables with export for agents.',
     ],
-    image: { src: '/images/work/buddyins.webp', alt: 'BuddyIns agent dashboard with activity feed', width: 1600, height: 1000 },
+    image: { src: '/images/work/buddyins.webp', alt: 'Benefit Buddy comparing a Self-Funding plan with Cost of Care: plan inputs, a pie chart and a bar chart', width: 1600, height: 1000 },
     annotations: [
-      { x: 15.5, y: 19, title: 'Benefit Buddy plan builder', text: 'Create, read, update and delete (CRUD) screens over the Django REST API for building and sharing long-term-care plans.' },
-      { x: 33.8, y: 14.5, title: 'Activity feed and tables', text: 'The dashboard’s activity feed, and data tables with sorting and CSV export elsewhere in the app, so agents can work with their client list outside it.' },
-      { x: 20.6, y: 95.5, title: 'PayPal subscriptions gate the tools', text: 'Subscription checkout integrated end to end; the tier on the account unlocks sales tools.' },
+      { x: 50, y: 15.3, title: 'Two plans side by side', text: 'Each module is one plan type, here Self-Funding beside Cost of Care. The + adds another module to compare.' },
+      { x: 4.9, y: 23.8, title: 'Every input goes to the API', text: 'Changing an age, a state or a planning assumption sends the plan to the Django REST API. The frontend only shows what comes back.' },
+      { x: 32, y: 34.4, title: 'Recharts charts from the response', text: 'The pie and bar charts, and the multipliers and totals beside them, are drawn with Recharts from what the API returns.' },
     ],
     screens: [
-      'Benefit Buddy premium view comparing two plans side by side, with charts',
+      'Benefit Buddy wizard: questions with sliders on the left, the plan and its chart they prefill on the right',
       'Benefit Buddy tax-savings table with yearly premiums, cost of care and self-funding',
-      'Benefit Buddy plans page with a table of plans and case-study templates',
+      'BuddyIns agent dashboard with activity feed, announcements and an onboarding checklist',
     ],
     before: { alt: 'The Excel model BuddyIns used before the web app: plan inputs in cells and two pie charts comparing plans', label: 'Before: the Excel model' },
     featured: true,
@@ -238,10 +238,10 @@ export const WORK: CaseStudy[] = [
     location: 'Zagreb, Croatia (hybrid)',
     stack: ['React', 'JavaScript', 'CSS', 'Headless CMS'],
     summary:
-      'car-catcher.de is a used-car auction platform: listings with vehicle data and damage reports, and a step-by-step flow for putting a car up for auction. I built its screens in React from CMS content.',
+      'car-catcher.de is a used-car auction platform: listings with vehicle data and damage reports, and a step-by-step flow for putting a car up for auction. I built the create-auction flow in React, and the listing screens together with another developer, all from CMS content.',
     highlights: [
-      'Vehicle listing, vehicle-data and damage-report screens from CMS content.',
       'The create-auction steps: the vehicle-data form and damage marking on a car diagram.',
+      'Vehicle listing and auction-list screens from CMS content, built together with another developer.',
     ],
     image: { src: '/images/work/carcatcher.webp', alt: 'car-catcher.de vehicle listing with the bidding panel', width: 1600, height: 1000 },
     plate: true,
