@@ -65,6 +65,8 @@ export const WORK: CaseStudy[] = [
       'BioCirV performance overview with key figures, a bar chart and line charts',
       'BioCirV almond hulls profile with a photo, key figures and analysis charts',
       'BioCirV discovery results as a sortable table with three filters applied',
+      'BioCirV landing page with a biomass search above a preview of the discovery results',
+      'BioCirV discovery page on a phone: search and filters, biomass cards, then the pagination and footer',
     ],
     featured: true,
   },
@@ -96,6 +98,9 @@ export const WORK: CaseStudy[] = [
     screens: [
       'OnCallable page for professionals with four benefits and a map of jobs',
       'OnCallable customer page with a map of professionals and three profile cards',
+      'OnCallable home page section with three app screens: booking a job, the fixed price and the matched professional',
+      'OnCallable home page: the frequently asked questions and the eight Ontario cities it serves',
+      'OnCallable customer page on a phone: the top of the page, the list of services and the app download section',
     ],
     featured: true,
   },
@@ -191,6 +196,7 @@ export const WORK: CaseStudy[] = [
     screens: [
       'Naitur forms list: questionnaires and rating scales, each with a Send action',
       'Naitur response view: a questionnaire answered on a five-point agreement scale',
+      'Naitur journey details panel: the clients in a journey and its activities, each tagged with its phase',
     ],
     featured: true,
   },
