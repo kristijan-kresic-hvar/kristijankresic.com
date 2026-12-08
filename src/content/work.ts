@@ -150,10 +150,11 @@ export const WORK: CaseStudy[] = [
     url: 'https://vetster.com',
     stack: ['Vue.js', 'Laravel', 'PHP', 'PostgreSQL'],
     summary:
-      'Vetster connects pet owners with licensed vets over video. I shipped Vue.js features on the vet side (onboarding, profile and account-settings screens) and the Laravel controllers and database migrations behind user and vet profile data.',
+      'Vetster connects pet owners with licensed vets over video. I shipped Vue.js features on the vet side (onboarding, profile and account-settings screens) and the Laravel controllers and database migrations behind user and vet profile data. I also built public marketing pages from the designs.',
     highlights: [
       'Vet onboarding, profile and account-settings screens in Vue.js on a live platform with 100k+ app users.',
       'Laravel controllers and migrations for user and vet profile data: profile fields, onboarding state, account settings.',
+      'Public marketing pages built from the designs: For Vets, Vetster Plus, VetsterRx, Unlimited, offers, Get the app and the page for employers.',
       'Worked inside an established codebase with code review and staged releases.',
     ],
     image: { src: '/images/work/vetster.webp', alt: 'Vetster find-a-vet page with a vet search and species picker', width: 1600, height: 1000 },
@@ -165,6 +166,14 @@ export const WORK: CaseStudy[] = [
     screens: [
       '“Ask Vetster anything” chat with species, availability and health-issue options',
       'Vetster dog-vet page: how online care works and lists of vets',
+      'Vetster For Vets page: a vet at a laptop, a testimonial and a preview of a vet profile',
+      'Vetster Plus page: two pricing cards over a photo and what both ways of paying include',
+      'VetsterRx page: partner pharmacies and three steps from the appointment to picking up a prescription',
+      'Vetster Unlimited page: a chat between a pet owner and a vet, three plans and a list of benefits',
+      'Vetster offers page with six cards of deals and coupons',
+      'Vetster Get the app page: a QR code, the app on a phone and a list of what it does',
+      'Vetster page for employers: partner company logos, testimonials, four benefits and three app screens',
+      'Vetster find-a-vet page on a phone: the vet search, pet services by province and the section for veterinarians',
     ],
     featured: true,
   },
@@ -196,7 +205,7 @@ export const WORK: CaseStudy[] = [
     screens: [
       'Naitur forms list: questionnaires and rating scales, each with a Send action',
       'Naitur response view: a questionnaire answered on a five-point agreement scale',
-      'Naitur journey details panel: the clients in a journey and its activities, each tagged with its phase',
+      'Naitur journey details panel: the clients in a journey and its activities, each tagged with its phase, built together with another developer',
     ],
     featured: true,
   },
