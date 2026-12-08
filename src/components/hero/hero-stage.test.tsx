@@ -44,16 +44,33 @@ describe('HeroStage', () => {
     expect(document.querySelector('.stage-face[data-face="a"] img')).toHaveAttribute('alt', fourth.image?.alt);
   });
 
+  /** A pointer event at a place in the window: the test DOM has no PointerEvent, and React reads the place off the native event. */
+  const moveTo = (el: Element, x: number, y: number) => fireEvent(el, new MouseEvent('pointermove', { bubbles: true, clientX: x, clientY: y }));
+
   it('ignores the pointer just after arriving, while a plate may still be travelling back', () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     render(<HeroStage studies={FEATURED} />);
     const item = within(screen.getByRole('list')).getAllByRole('link')[2];
     if (!item) throw new Error('index item missing');
-    fireEvent.pointerMove(item);
+    moveTo(item, 10, 10);
     expect(item).toHaveAttribute('data-active', 'false');
     vi.advanceTimersByTime(900);
-    fireEvent.pointerMove(item);
+    moveTo(item, 12, 10);
     expect(item).toHaveAttribute('data-active', 'true');
+  });
+
+  it('keeps its project when the page scrolls a row under a pointer that has not moved', () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    render(<HeroStage studies={FEATURED} />);
+    const [, second, third] = within(screen.getByRole('list')).getAllByRole('link');
+    if (!second || !third) throw new Error('index item missing');
+    vi.advanceTimersByTime(900);
+    moveTo(document.body, 200, 300);
+    // What a browser sends a row that scrolls under the pointer: the same event, at the place the pointer already was.
+    moveTo(third, 200, 300);
+    expect(third).toHaveAttribute('data-active', 'false');
+    moveTo(second, 200, 280);
+    expect(second).toHaveAttribute('data-active', 'true');
   });
 
   it('switches the stage to the project whose index item takes focus', () => {

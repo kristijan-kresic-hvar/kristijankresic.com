@@ -103,6 +103,16 @@ export function HeroStage({ studies }: { studies: CaseStudy[] }) {
     return () => clearTimeout(timer);
   }, []);
 
+  /** Where the pointer last was. A page scrolling under a resting pointer sends the rows the same events as a pointer moving onto them, but at the place it already was: those must not choose. */
+  const at = useRef<{ x: number; y: number } | null>(null);
+  useEffect(() => {
+    const move = (e: globalThis.PointerEvent) => {
+      at.current = { x: e.clientX, y: e.clientY };
+    };
+    addEventListener('pointermove', move, { passive: true });
+    return () => removeEventListener('pointermove', move);
+  }, []);
+
   const pick = (i: number) => {
     if (i === active) return;
     setReplaced(active);
@@ -111,7 +121,9 @@ export function HeroStage({ studies }: { studies: CaseStudy[] }) {
   };
   /** Choosing by pointer. Held off just after arriving: a pointer left over the index would swap the project out from under the plate travelling back. A finger chooses by tapping instead. */
   const point = (i: number, e: PointerEvent) => {
-    if (settled.current && e.pointerType !== 'touch') pick(i);
+    const was = at.current;
+    at.current = { x: e.clientX, y: e.clientY };
+    if (settled.current && e.pointerType !== 'touch' && was && (was.x !== e.clientX || was.y !== e.clientY)) pick(i);
   };
   /** The row a finger went down on, when that tap should only put its project on the stage; -1 when the tap opens it. */
   const tapped = useRef(-1);
