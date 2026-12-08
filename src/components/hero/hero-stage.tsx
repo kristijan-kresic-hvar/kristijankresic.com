@@ -34,6 +34,8 @@ const WORDS = STATEMENT.flatMap((part) => part.text.split(' ').map((word) => ({ 
 
 /** Milliseconds after the hero arrives before the pointer may change the project: the plate takes 700 to travel back. */
 const SETTLE = 900;
+/** With no scroll event for this long, the page has stopped and the row under the pointer may be chosen. */
+const LANDED = 150;
 
 /** Where the stage is showing (hero-stage.css): everywhere but the phone layouts. */
 const STAGED = '(min-width: 64rem), (min-width: 40rem) and (min-height: 31.25rem)';
@@ -107,7 +109,7 @@ export function HeroStage({ studies }: { studies: CaseStudy[] }) {
   const at = useRef<{ x: number; y: number } | null>(null);
   useEffect(() => {
     const move = (e: globalThis.PointerEvent) => {
-      at.current = { x: e.clientX, y: e.clientY };
+      if (e.pointerType !== 'touch') at.current = { x: e.clientX, y: e.clientY };
     };
     addEventListener('pointermove', move, { passive: true });
     return () => removeEventListener('pointermove', move);
@@ -121,10 +123,35 @@ export function HeroStage({ studies }: { studies: CaseStudy[] }) {
   };
   /** Choosing by pointer. Held off just after arriving: a pointer left over the index would swap the project out from under the plate travelling back. A finger chooses by tapping instead. */
   const point = (i: number, e: PointerEvent) => {
+    if (e.pointerType === 'touch') return;
     const was = at.current;
     at.current = { x: e.clientX, y: e.clientY };
-    if (settled.current && e.pointerType !== 'touch' && was && (was.x !== e.clientX || was.y !== e.clientY)) pick(i);
+    if (settled.current && was && (was.x !== e.clientX || was.y !== e.clientY)) pick(i);
   };
+  /** The latest `pick`, for the scroll listener below, which outlives a render. */
+  const picker = useRef(pick);
+  useEffect(() => {
+    picker.current = pick;
+  });
+  // Once the page has stopped scrolling, the row left under the resting pointer is chosen: it already shows as pointed at.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const landed = () => {
+      const p = at.current;
+      const item = p && settled.current ? document.elementFromPoint(p.x, p.y)?.closest('.stage-item') : null;
+      const i = item ? Array.from(rail.current?.querySelectorAll('.stage-item') ?? []).indexOf(item) : -1;
+      if (i >= 0) picker.current(i);
+    };
+    const onScroll = () => {
+      clearTimeout(timer);
+      timer = setTimeout(landed, LANDED);
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      removeEventListener('scroll', onScroll);
+    };
+  }, []);
   /** The row a finger went down on, when that tap should only put its project on the stage; -1 when the tap opens it. */
   const tapped = useRef(-1);
   const press = (i: number, e: PointerEvent) => {

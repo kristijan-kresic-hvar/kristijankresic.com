@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { HeroStage } from './hero-stage';
 import { lookedAt } from '@/components/plate';
@@ -71,6 +71,25 @@ describe('HeroStage', () => {
     expect(third).toHaveAttribute('data-active', 'false');
     moveTo(second, 200, 280);
     expect(second).toHaveAttribute('data-active', 'true');
+  });
+
+  it('chooses the row left under the resting pointer once the page has stopped scrolling', () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    render(<HeroStage studies={FEATURED} />);
+    const third = within(screen.getByRole('list')).getAllByRole('link')[2];
+    if (!third) throw new Error('index item missing');
+    vi.advanceTimersByTime(900);
+    moveTo(document.body, 200, 300);
+    // The test DOM has no layout: say which element is at the pointer.
+    Object.defineProperty(document, 'elementFromPoint', { value: () => third, configurable: true });
+    fireEvent.scroll(window);
+    vi.advanceTimersByTime(100);
+    fireEvent.scroll(window);
+    vi.advanceTimersByTime(100);
+    expect(third).toHaveAttribute('data-active', 'false');
+    act(() => vi.advanceTimersByTime(60));
+    expect(third).toHaveAttribute('data-active', 'true');
+    Reflect.deleteProperty(document, 'elementFromPoint');
   });
 
   it('switches the stage to the project whose index item takes focus', () => {
