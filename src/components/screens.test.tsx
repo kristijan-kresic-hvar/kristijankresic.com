@@ -94,6 +94,24 @@ describe('Screens in rows of two', () => {
   });
 });
 
+describe('Screens as a gallery', () => {
+  const five = [...screens, { src: '/d.webp', alt: 'Demo table' }, { src: '/e.webp', alt: 'Demo plans' }];
+
+  it('marks more than four captures as many, and four or fewer not', () => {
+    const { container, rerender } = render(<Screens title="Demo" screens={five} />);
+    const grid = container.querySelector('.sc-grid');
+    expect(grid).toHaveAttribute('data-many');
+    expect(grid).not.toHaveAttribute('data-pair');
+    rerender(<Screens title="Demo" screens={five.slice(0, 4)} />);
+    expect(grid).not.toHaveAttribute('data-many');
+  });
+
+  it('leaves phone captures out of the gallery', () => {
+    const { container } = render(<Screens title="Demo" screens={five} phone />);
+    expect(container.querySelector('.sc-grid')).not.toHaveAttribute('data-many');
+  });
+});
+
 describe('Screens with the lead picture', () => {
   const lead = { src: '/lead.webp', alt: 'Lead' };
 

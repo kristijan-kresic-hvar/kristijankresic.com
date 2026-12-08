@@ -29,7 +29,8 @@ export function zoomScroll(o: { fx: number; fy: number; width: number; height: n
 type Zoom = { i: number; width: number; left: number; top: number };
 
 /**
- * The extra captures of a case study: one large with the rest beside it (two or four sit in rows of two), or, for phone captures,
+ * The extra captures of a case study: one large with the rest beside it (two or four sit in rows of two, more than four in an
+ * even gallery of equal tiles), or, for phone captures,
  * each one whole and side by side. Every capture is a plain link to its file; with JavaScript a
  * click opens it in a lightbox instead. The lightbox is a native dialog, so Escape closes it, focus
  * stays inside it and goes back to the capture that opened it. Its pictures sit on one horizontal
@@ -132,7 +133,12 @@ export function Screens({
 
   return (
     <>
-      <ul className="sc-grid" data-phone={phone || undefined} data-pair={screens.length === 2 || screens.length === 4 || undefined}>
+      <ul
+        className="sc-grid"
+        data-phone={phone || undefined}
+        data-pair={screens.length === 2 || screens.length === 4 || undefined}
+        data-many={(!phone && screens.length > 4) || undefined}
+      >
         {screens.map((s, i) => (
           <li key={s.src} className="rise">
             <a

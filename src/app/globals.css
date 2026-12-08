@@ -1722,6 +1722,45 @@ li + li > .callout {
   }
 }
 
+/* More than four captures: an even gallery of 16:10 tiles showing the top of each picture. One
+   column on phones; two from 640px, with the first tile across when the count is odd; three from
+   1024px on six tracks, with the first row in halves when the count leaves a remainder (five is
+   2 + 3, seven 2 + 2 + 3, eight 2 + 3 + 3). */
+.sc-grid[data-many] {
+  grid-template-columns: 1fr;
+}
+.sc-grid[data-many] li:first-child {
+  grid-column: auto;
+  grid-row: auto;
+}
+.sc-grid[data-many] li .sc-frame {
+  aspect-ratio: 16 / 10;
+  height: auto;
+}
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .sc-grid[data-many] {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sc-grid[data-many] li:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 64rem) {
+  .sc-grid[data-many] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-width: calc(((100svh - var(--nav-h) - 1rem - 2px) * 1.6 + 2px) * 2 + 1rem);
+  }
+  .sc-grid[data-many] li:nth-child(n) {
+    grid-column: span 2;
+  }
+  .sc-grid[data-many] li:first-child:nth-last-child(3n + 2),
+  .sc-grid[data-many] li:first-child:nth-last-child(3n + 2) + li,
+  .sc-grid[data-many] li:first-child:nth-last-child(3n + 1),
+  .sc-grid[data-many] li:first-child:nth-last-child(3n + 1) ~ li:nth-child(-n + 4) {
+    grid-column: span 3;
+  }
+}
+
 /* Lightbox: a native dialog over the whole window, the capture scrolling inside it. */
 .lightbox {
   width: 100vw;
