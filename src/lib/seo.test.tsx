@@ -77,6 +77,8 @@ describe('search metadata of every indexable page', () => {
   });
 
   it('carries the name without diacritics outside structured data', () => {
+    expect(homeMeta.description).toMatch(/^Kristijan Kresic, frontend engineer/);
+    expect(og(homeMeta).description).toBe(homeMeta.description);
     expect(layoutMeta.authors).toEqual([expect.objectContaining({ name: 'Kristijan Kresic' })]);
   });
 });

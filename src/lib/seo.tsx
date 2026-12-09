@@ -9,7 +9,8 @@ export const SITE = 'https://kristijankresic.com';
 export const HOME = {
   title: `${PROFILE.name} · Frontend engineer (React, Next.js, TypeScript)`,
   description:
-    'Frontend engineer in Croatia, available now: 4+ years of professional work, mostly in React, Next.js and TypeScript, most recently for North American clients.',
+    // Starts with the plain spelling so a search typed without diacritics finds the page.
+    `${PROFILE.nameAscii}, frontend engineer in Croatia, available now. 4+ years professional, mostly React, Next.js and TypeScript, lately for North American clients.`,
 };
 
 /** The site's own share card, for pages without a picture of their own. */

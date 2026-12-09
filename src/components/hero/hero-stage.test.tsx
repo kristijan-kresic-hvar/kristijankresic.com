@@ -172,10 +172,7 @@ describe('HeroStage', () => {
     render(<HeroStage studies={FEATURED} />);
     expect(document.querySelector('.hero-status')).toHaveTextContent('Available now Remote EU or US-East overlap');
     expect(screen.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', '#message');
-    // The facts below it now name their CV links the same way, so the hero's own link is picked by its class.
-    const cv = document.querySelector('a.hero-cv');
-    expect(cv).toHaveAccessibleName(/Frontend CV, PDF/);
-    expect(cv).toHaveAttribute('href', PROFILE.cv.frontend);
+    expect(screen.getByRole('link', { name: /Frontend CV, PDF/ })).toHaveAttribute('href', PROFILE.cv.frontend);
   });
 
   it('marks the project the rail has scrolled to as the current one and counts it out of six', () => {

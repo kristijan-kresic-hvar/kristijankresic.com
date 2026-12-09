@@ -43,14 +43,12 @@ export function Facts({ rows = false, className = '' }: { rows?: boolean; classN
         <dt className={term}>CV</dt>
         <dd className={`flex flex-wrap gap-x-5 gap-y-1 ${rows ? '' : 'sm:flex-col'}`}>
           <a href={PROFILE.cv.frontend} target="_blank" rel="noopener" className={link}>
-            {/* Read out of its row, the link says what it is; the hidden text is out of flow, so it adds no gap. */}
-            <span className="sr-only">Frontend CV, PDF</span>
-            <span aria-hidden="true">Frontend, PDF</span>
+            {/* Read out of its row, the link says what it is; the prefix is out of flow, so it adds no gap. */}
+            <span className="sr-only">CV: </span>Frontend, PDF
             <Download />
           </a>
           <a href={PROFILE.cv.fullstack} target="_blank" rel="noopener" className={link}>
-            <span className="sr-only">Full-stack CV, PDF</span>
-            <span aria-hidden="true">Full-stack, PDF</span>
+            <span className="sr-only">CV: </span>Full-stack, PDF
             <Download />
           </a>
         </dd>
