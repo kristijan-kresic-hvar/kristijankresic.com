@@ -186,7 +186,7 @@ export const WORK: CaseStudy[] = [
     client: 'Naitur',
     title: 'Naitur',
     tagline: 'Frontend features for a US-regulated (HIPAA) psilocybin-therapy platform.',
-    short: 'HIPAA frontend, e-signature, magic links',
+    short: 'HIPAA platform: e-signature, magic links',
     period: 'Aug 2023 – Jul 2024',
     role: 'Frontend developer (via Agilno)',
     context: 'Platform for licensed psilocybin-therapy clinics and facilitators',
@@ -227,7 +227,7 @@ export const WORK: CaseStudy[] = [
     url: 'https://buddyins.com',
     stack: ['Next.js', 'React', 'Recharts', 'Django REST API', 'PayPal API'],
     summary:
-      'BuddyIns ran everything by hand in Excel. We moved all of it into a web app where insurance agents manage clients and plans. I built the Next.js frontend over the Django REST API: the Benefit Buddy plan comparison, authentication flows, PayPal subscription checkout, CRUD screens, data tables and CSV export.',
+      'BuddyIns ran everything by hand in Excel. We moved all of it into a web app where insurance agents manage clients and plans. I built the Next.js frontend over the Django REST API: the Benefit Buddy plan comparison, authentication flows, PayPal subscription checkout, CRUD (create, read, update, delete) screens, data tables and CSV export.',
     highlights: [
       'Benefit Buddy: the Excel model rebuilt as a side-by-side plan comparison, with a question wizard that prefills a base plan. Each input change calls the Django REST API and the Recharts charts redraw from the response.',
       'PayPal subscription checkout integrated end to end with the Django REST API.',
