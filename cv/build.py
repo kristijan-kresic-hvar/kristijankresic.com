@@ -33,8 +33,8 @@ VARIANTS = {
         "headline": "Frontend engineer · React / Next.js / TypeScript",
         "summary": (
             "Frontend engineer, 4+ years professional (building for the web since 2016). Built six products for North American clients "
-            "in insurance, healthcare under HIPAA (US health-privacy law), telehealth, IoT, research data and a services marketplace, mostly in React / Next.js / TypeScript, plus Vue.js / Laravel and React Native; "
-            "most recently a public data portal on Next.js 16 / React 19. Owns the frontend end to end: "
+            "in insurance, healthcare under HIPAA (US health-privacy law), telehealth, IoT, research data and a services marketplace, mostly in React / Next.js / TypeScript, plus Vue.js / Laravel and React Native. "
+            "The most recent is a public data portal on Next.js 16 / React 19. Owns the frontend end to end: "
             "architecture, data layer, component system, forms, accessibility, performance and delivery, remote and async with distributed teams."
         ),
         "amondi": 'React apps run from a content management system (CMS): car-catcher.de, <a href="https://buildmycareer.de">buildmycareer.de</a>',
@@ -52,8 +52,8 @@ VARIANTS = {
         "headline": "Software engineer · React / Next.js / TypeScript · Laravel",
         "summary": (
             "Frontend-led full-stack engineer, 4+ years professional (building for the web since 2016). Built six products for North American clients "
-            "in insurance, healthcare under HIPAA (US health-privacy law), telehealth, IoT, research data and a services marketplace, mostly in React / Next.js / TypeScript, plus Vue.js / Laravel and React Native; "
-            "most recently a public data portal on Next.js 16 / React 19. Owns the frontend end to end and works across "
+            "in insurance, healthcare under HIPAA (US health-privacy law), telehealth, IoT, research data and a services marketplace, mostly in React / Next.js / TypeScript, plus Vue.js / Laravel and React Native. "
+            "The most recent is a public data portal on Next.js 16 / React 19. Owns the frontend end to end and works across "
             "the stack when the team needs it: Laravel controllers and migrations, REST integration over Django and Node.js backends, content management systems (CMS) and payments."
         ),
         # The summary above already expands CMS, so the earlier-experience line keeps the short form.
@@ -123,7 +123,7 @@ PROJECTS = [
         "hook": 'US long-term-care insurance platform (<a href="https://buddyins.com">buddyins.com</a>)',
         "dates": "Jan 2023 – Jul 2023",
         "bullets": [
-            "Built the Next.js frontend of the web app that replaced the company’s manual Excel process: the Benefit Buddy plan comparison (Recharts charts that redraw from the API on every input change), authentication flows, PayPal subscription checkout, CRUD screens, data tables and CSV export.",
+            "Built the Next.js frontend of the web app that replaced the company’s manual Excel process: authentication flows, PayPal subscription checkout, CRUD screens, data tables, CSV export and the Benefit Buddy plan comparison. Its Recharts charts redraw from the API on every input change.",
         ],
         "stack": "Next.js · React · Recharts · Django REST API · PayPal API",
     },

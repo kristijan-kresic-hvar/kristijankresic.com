@@ -163,9 +163,9 @@ export const WORK: CaseStudy[] = [
     ],
     image: { src: '/images/work/vetster.webp', alt: 'Vetster For Vets page: a vet at a laptop beside the headline “Practice on your terms” and a Create an account button', width: 1600, height: 1000 },
     annotations: [
-      { x: 85.5, y: 2.7, title: 'Account menu: profile and settings', text: 'For a signed-in vet it opens profile and account settings. I built both ends: the Vue.js screens, and the Laravel controllers and PostgreSQL migrations under their data.' },
-      { x: 53.5, y: 24.5, title: 'One of seven pages from the designs', text: 'I built For Vets and the six marketing pages in the gallery below from the designs. Its Create an account button hands a vet over to the onboarding screens I built.' },
-      { x: 16, y: 45.9, title: 'Create an account starts onboarding', text: 'Built the same way as the profile: Vue.js onboarding screens in front, and Laravel controllers and migrations that save a vet’s onboarding state behind them.' },
+      { x: 85.5, y: 2.7, title: 'Account menu in the header', text: 'Accounts are where I built both ends: the vet profile and account-settings screens in Vue.js, and the Laravel controllers and PostgreSQL migrations behind user and vet profile data.' },
+      { x: 53.5, y: 24.5, title: 'One of seven pages from the designs', text: 'This is the top of For Vets. I built it and the six marketing pages in the gallery below from the designs.' },
+      { x: 16, y: 45.9, title: 'Create an account button', text: 'Onboarding comes after sign-up. I built the vet onboarding screens in Vue.js, and the Laravel controllers and migrations that store a vet’s onboarding state.' },
     ],
     screens: [
       'Vetster Plus page: two pricing cards over a photo and what both ways of paying include',
@@ -290,7 +290,7 @@ export const WORK: CaseStudy[] = [
     location: 'Zagreb, Croatia (hybrid)',
     stack: ['React', 'JavaScript', 'CSS', 'Headless CMS'],
     summary:
-      'buildmycareer.de is a careers portal with a large job-pipeline dashboard behind it, where admins managed jobs and the applications coming in for them. I built the React frontend, with the portal content managed in a CMS.',
+      'buildmycareer.de is a careers portal with a large job-pipeline dashboard behind it, where admins managed jobs and the applications coming in for them. I built the React frontend, with the portal content managed in a content management system (CMS).',
     highlights: ['Job-pipeline dashboard where admins managed jobs and applications.', 'Careers portal frontend with CMS-managed content.'],
     annotations: [],
     screens: [],
