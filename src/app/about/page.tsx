@@ -74,7 +74,7 @@ export default function About() {
               <span className="about-when text-sm leading-6 text-text-muted tabular-nums">{t.when}</span>
               <span>
                 <span className="font-medium text-text-primary">{t.what}</span>
-                <span className="mt-0.5 block text-text-body">{t.note}</span>
+                <span className="mt-0.5 block text-text-body max-lg:text-pretty">{t.note}</span>
               </span>
             </li>
           ))}
