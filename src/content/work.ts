@@ -48,7 +48,7 @@ export const WORK: CaseStudy[] = [
     url: 'https://biocirv.beamcircular.org',
     stack: ['Next.js 16 (App Router)', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'TanStack Query', 'React Hook Form', 'Zod', 'Recharts', 'Django REST API'],
     summary:
-      'Researchers and companies need to find biomass feedstocks and compare their properties. I built the public discovery UI from a blank repo: search with autocomplete, faceted filters, interactive maps, biomass profiles and analytics dashboards over a Django REST API.',
+      'BioCirV is a five-year research initiative in which six institutions collect biomass data in California’s North San Joaquin Valley. The portal makes that data public, so researchers and companies can find feedstocks and compare their properties. I built the discovery UI from a blank repo: search with autocomplete, faceted filters, interactive maps, biomass profiles and analytics dashboards over a Django REST API.',
     highlights: [
       'Built the TanStack Query data layer with URL-synced filter state, so every search is a shareable link and results stay cached across navigation.',
       'Owned the frontend foundation two other developers built on: the component system, typed forms (React Hook Form + Zod), the Figma-to-code workflow, commit conventions and QA handoff. I also reviewed their pull requests.',
@@ -62,10 +62,14 @@ export const WORK: CaseStudy[] = [
       { x: 35.75, y: 76, title: 'The component system others built on', text: 'Typed cards, forms (React Hook Form + Zod) and tables that two other developers extended; I reviewed their pull requests.' },
     ],
     screens: [
-      'BioCirV performance overview with key figures, a bar chart and line charts',
       'BioCirV almond hulls profile with a photo, key figures and analysis charts',
+      'BioCirV conversion data: bioconversion with a choice of microbe, enzyme and pre-treatment above a bar chart, and gasification by reactor type above a temperature chart',
       'BioCirV discovery results as a sortable table with three filters applied',
+      'BioCirV filter panel open beside the results: county, production and composition ranges, with a table and two biomass cards',
+      'BioCirV search autocomplete: typing “all” suggests seven biomass types with the matching letters in bold',
+      'BioCirV advanced search panel with three groups of criteria: regional production, characterization data and conversion data',
       'BioCirV landing page with a biomass search above a preview of the discovery results',
+      'BioCirV landing page further down: the About section beside a map of San Joaquin, Stanislaus and Merced counties',
       'BioCirV discovery page on a phone: search and filters, biomass cards, then the pagination and footer',
     ],
     featured: true,
@@ -131,8 +135,8 @@ export const WORK: CaseStudy[] = [
     ],
     screens: [
       'Suello profile screen with settings and help menus',
-      'Suello add-plant screen with search and a list of common plants',
       'Suello plant screen with a “Needs more light” badge and sensor readings',
+      'Suello plant screen scrolled down: an insight with Done and Remind me later, care tips by topic and the connected planter',
     ],
     phone: true,
     featured: true,
@@ -206,6 +210,7 @@ export const WORK: CaseStudy[] = [
       'Naitur client journey dashboard: activities by phase, a pending document and a scheduled session',
       'Naitur response view: a questionnaire answered on a five-point agreement scale',
       'Naitur journey details panel: the clients in a journey and its activities, each tagged with its phase, built together with another developer',
+      'Naitur sign-in screen: an email field and a Get Sign In Link button, with no password field',
     ],
     featured: true,
   },
