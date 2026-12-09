@@ -28,12 +28,12 @@ export const metadata: Metadata = {
     template: `%s · ${PROFILE.name}`,
   },
   description:
-    'I’m a frontend engineer in Croatia, available now, with 4+ years of professional work in React, Next.js and TypeScript, most recently for North American clients. I build in React Native too.',
+    'I’m a frontend engineer in Croatia, available now, with 4+ years of professional work, mostly in React, Next.js and TypeScript, most recently for North American clients. I build in React Native too.',
   openGraph: {
     type: 'website',
     siteName: PROFILE.name,
     title: `${PROFILE.name} · Frontend engineer`,
-    description: 'I have spent 4+ years shipping production web apps with React, Next.js and TypeScript, and building in React Native. I am available now.',
+    description: 'I have spent 4+ years shipping production web apps, mostly with React, Next.js and TypeScript, and building in React Native. I am available now.',
     images: [{ url: '/images/og.png', width: 1200, height: 630, alt: `${PROFILE.name}, frontend engineer` }],
   },
   twitter: { card: 'summary_large_image' },
