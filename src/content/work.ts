@@ -57,9 +57,9 @@ export const WORK: CaseStudy[] = [
     outcome: 'Shipped as the public face of the platform. The team still builds on that foundation.',
     image: { src: '/images/work/biocirv.webp', alt: 'BioCirV Data Portal discovery page with biomass cards and filters', width: 1600, height: 1000 },
     annotations: [
-      { x: 39.8, y: 35.3, title: 'Search over a Django REST API', text: 'Debounced autocomplete; the query lives in the URL, so every search is a shareable link and TanStack Query serves repeats from cache.' },
+      { x: 39.8, y: 35.3, title: 'Search with autocomplete', text: 'Debounced autocomplete over the Django REST API suggests biomass types as you type, with the matching letters in bold. The query is kept in the URL, so a search can be shared.' },
       { x: 5.6, y: 37.1, title: 'Faceted filters as URL state', text: 'Filter combinations are serialised into the address bar and restored on load; no global store, no stale results after navigation.' },
-      { x: 35.75, y: 76, title: 'The component system others built on', text: 'Typed cards, forms (React Hook Form + Zod) and tables that two other developers extended; I reviewed their pull requests.' },
+      { x: 35.75, y: 76, title: 'Biomass card from the component system', text: 'One typed card component for every biomass: its tags, three key figures and a link to the profile, in semantic HTML that works by keyboard. Part of the component system I owned as lead.' },
     ],
     screens: [
       'BioCirV almond hulls profile with a photo, key figures and analysis charts',
@@ -95,7 +95,7 @@ export const WORK: CaseStudy[] = [
     ],
     image: { src: '/images/work/oncallable.webp', alt: 'OnCallable marketing site home page', width: 1600, height: 1000 },
     annotations: [
-      { x: 31, y: 26, title: 'Every word is a Sanity document', text: 'Headlines, sections and calls to action are editable content with a page-builder schema; editors publish without a developer deploy.' },
+      { x: 31, y: 26, title: 'Every line of copy is in Sanity', text: 'Headlines, sections and calls to action are editable content with a page-builder schema; editors publish without a developer deploy.' },
       { x: 61, y: 14, title: 'Sections you can reorder and A/B test', text: 'Each block is a schema type with variants, so marketing runs experiments, popups and redirects from the CMS.' },
       { x: 34, y: 71.5, title: 'Forms defined in the CMS', text: 'Lead capture reads its fields and destination from Sanity; adding a form is content, not code.' },
     ],
@@ -131,7 +131,7 @@ export const WORK: CaseStudy[] = [
     annotations: [
       { x: 37.5, y: 27, title: 'Reminders from device state', text: 'Interface for soil-moisture data over Bluetooth Low Energy (BLE); the phone was to compute watering prompts offline. No prototype sent data.' },
       { x: 49.6, y: 41.3, title: 'Planter status', text: 'The “Doing well” badge is meant to follow the sensor characteristics subscribed through the BLE layer I built from scratch.' },
-      { x: 56, y: 66.7, title: 'Connection and battery status', text: 'Reconnect and retry logic handles drops and app backgrounding so pairing and onboarding feel instant. Tested against a test device, not a real planter.' },
+      { x: 56, y: 66.7, title: 'Connection and battery status', text: 'Online is meant to follow the connection state of my BLE layer, which reconnects and retries after drops and app backgrounding. Tested against a test device, never a real planter.' },
     ],
     screens: [
       'Suello profile screen with settings and help menus',
@@ -161,23 +161,19 @@ export const WORK: CaseStudy[] = [
       'Public marketing pages built from the designs: For Vets, Vetster Plus, VetsterRx, Unlimited, offers, Get the app and the page for employers.',
       'Worked inside an established codebase with code review and staged releases.',
     ],
-    image: { src: '/images/work/vetster.webp', alt: 'Vetster find-a-vet page with a vet search and species picker', width: 1600, height: 1000 },
+    image: { src: '/images/work/vetster.webp', alt: 'Vetster For Vets page: a vet at a laptop beside the headline “Practice on your terms” and a Create an account button', width: 1600, height: 1000 },
     annotations: [
-      { x: 40.5, y: 7.8, title: 'Vet-side flows in Vue.js', text: 'Onboarding, profile and account-settings screens shipped inside an established Vue.js codebase with staged releases.' },
-      { x: 29.3, y: 33.3, title: 'Vet profile data from Laravel', text: 'Vets found through this search each have a profile; its fields are backed by controllers and migrations I wrote, with PostgreSQL underneath.' },
-      { x: 65, y: 55, title: 'Shipping on a live 24/7 platform', text: 'Every change went through code review and staged releases on a 24/7 video-consultation platform.' },
+      { x: 85.5, y: 2.7, title: 'Account data in Laravel', text: 'Behind the account menu: Laravel controllers and migrations I wrote for user and vet profile data, from profile fields to onboarding state, stored in PostgreSQL.' },
+      { x: 53.5, y: 24.5, title: 'Marketing page built from the designs', text: 'I built For Vets and the six other public marketing pages in the gallery from the designs, in an established codebase where every change went through code review and staged releases.' },
+      { x: 16, y: 45.9, title: 'Where vet onboarding starts', text: 'Create an account leads a vet into onboarding. I built the vet-side onboarding, profile and account-settings screens in Vue.js, on a live platform with 100k+ app users.' },
     ],
     screens: [
-      '“Ask Vetster anything” chat with species, availability and health-issue options',
-      'Vetster dog-vet page: how online care works and lists of vets',
-      'Vetster For Vets page: a vet at a laptop, a testimonial and a preview of a vet profile',
       'Vetster Plus page: two pricing cards over a photo and what both ways of paying include',
       'VetsterRx page: partner pharmacies and three steps from the appointment to picking up a prescription',
       'Vetster Unlimited page: a chat between a pet owner and a vet, three plans and a list of benefits',
       'Vetster offers page with six cards of deals and coupons',
       'Vetster Get the app page: a QR code, the app on a phone and a list of what it does',
       'Vetster page for employers: partner company logos, testimonials, four benefits and three app screens',
-      'Vetster find-a-vet page on a phone: the vet search, pet services by province and the section for veterinarians',
     ],
     featured: true,
   },
@@ -202,8 +198,8 @@ export const WORK: CaseStudy[] = [
     ],
     image: { src: '/images/work/naitur.webp', alt: 'Naitur forms list: questionnaires and rating scales, each with a category and a Send action', width: 1600, height: 1000 },
     annotations: [
-      { x: 83, y: 3.7, title: 'Magic-link sign-in', text: 'Users sign in with JSON Web Token (JWT) magic links instead of passwords.' },
-      { x: 73.5, y: 24.2, title: 'Data tables', text: 'Sortable columns, search and pagination. Data tables and CSV export were part of my frontend work.' },
+      { x: 87, y: 3.7, title: 'Signed in by magic link', text: 'This session began from an emailed sign-in link carrying a JSON Web Token (JWT), with no password. The sign-in screen is in the gallery below.' },
+      { x: 73.5, y: 24.2, title: 'Data tables', text: 'Sortable columns, search and pagination with a page-size picker, here over 42 forms. I built the data tables and their CSV export.' },
       { x: 52, y: 36.3, title: 'Clinical forms as standard scales', text: 'Questionnaires and rating scales such as the 11D-ASC, the CEQ and the PHQ-9. I built the forms and the views that show a client’s answers.' },
     ],
     screens: [
