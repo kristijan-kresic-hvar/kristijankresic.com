@@ -33,10 +33,11 @@ VARIANTS = {
         "headline": "Frontend engineer · React / Next.js / TypeScript",
         "summary": (
             "Frontend engineer, 4+ years professional (building for the web since 2016). Built six products for North American clients "
-            "in insurance, HIPAA healthcare, telehealth, IoT, research data and a services marketplace, mostly in React / Next.js / TypeScript, plus Vue.js / Laravel and React Native; "
+            "in insurance, healthcare under HIPAA (US health-privacy law), telehealth, IoT, research data and a services marketplace, mostly in React / Next.js / TypeScript, plus Vue.js / Laravel and React Native; "
             "most recently a public data portal on Next.js 16 / React 19. Owns the frontend end to end: "
             "architecture, data layer, component system, forms, accessibility, performance and delivery, remote and async with distributed teams."
         ),
+        "amondi": 'React apps run from a content management system (CMS): car-catcher.de, <a href="https://buildmycareer.de">buildmycareer.de</a>',
         "skills": [
             ("Frontend", "React, Next.js (App Router, SSR/SSG), TypeScript, JavaScript, Vue.js, Tailwind CSS, HTML5, CSS3, TanStack Query, React Hook Form, Zod, Recharts, Astro"),
             ("Mobile", "React Native, BLE / Bluetooth Low Energy integrations"),
@@ -51,10 +52,12 @@ VARIANTS = {
         "headline": "Software engineer · React / Next.js / TypeScript · Laravel",
         "summary": (
             "Frontend-led full-stack engineer, 4+ years professional (building for the web since 2016). Built six products for North American clients "
-            "in insurance, HIPAA healthcare, telehealth, IoT, research data and a services marketplace, mostly in React / Next.js / TypeScript, plus Vue.js / Laravel and React Native; "
+            "in insurance, healthcare under HIPAA (US health-privacy law), telehealth, IoT, research data and a services marketplace, mostly in React / Next.js / TypeScript, plus Vue.js / Laravel and React Native; "
             "most recently a public data portal on Next.js 16 / React 19. Owns the frontend end to end and works across "
-            "the stack when the team needs it: Laravel controllers and migrations, REST integration over Django and Node.js backends, CMS and payments."
+            "the stack when the team needs it: Laravel controllers and migrations, REST integration over Django and Node.js backends, content management systems (CMS) and payments."
         ),
+        # The summary above already expands CMS, so the earlier-experience line keeps the short form.
+        "amondi": 'CMS-driven React apps (car-catcher.de, <a href="https://buildmycareer.de">buildmycareer.de</a>)',
         "skills": [
             ("Frontend", "React, Next.js (App Router, SSR/SSG), TypeScript, JavaScript, Vue.js, Tailwind CSS, HTML5, CSS3, TanStack Query, React Hook Form, Zod, Recharts, Astro"),
             ("Backend", "Laravel / PHP (controllers, migrations), WordPress theme development (PHP), REST API integration (Django REST, Laravel, Node.js backends), PostgreSQL, MySQL, PayPal API, Sanity CMS"),
@@ -83,7 +86,7 @@ PROJECTS = [
         "dates": "Jan 2026 – Jul 2026",
         "bullets": [
             "Moved a hard-coded marketing site onto Sanity in about two weeks; editors now ship pages, sections, popups, redirects and A/B tests themselves, with zero developer deploys for content.",
-            "Set up SEO and answer-engine optimisation with structured FAQ data (JSON-LD).",
+            "Set up search engine optimisation (SEO) and answer-engine optimisation with structured FAQ data (JSON-LD).",
         ],
         "stack": "Next.js 14 · TypeScript · Tailwind CSS · Sanity",
     },
@@ -111,7 +114,7 @@ PROJECTS = [
         "hook": 'platform for licensed psilocybin-therapy clinics (US, HIPAA · <a href="https://naitur.ai">naitur.ai</a>)',
         "dates": "Aug 2023 – Jul 2024",
         "bullets": [
-            "Built frontend features for a US-regulated platform (100+ facilitators and 15+ clinics onboarded in its first week): JWT magic-link authentication, multi-party e-signature flows, data tables, export and analytics on HIPAA-compliant infrastructure.",
+            "Built frontend features for a US-regulated platform (100+ facilitators and 15+ clinics onboarded in its first week): JSON Web Token (JWT) magic-link authentication, multi-party e-signature flows, data tables, export and analytics on HIPAA-compliant infrastructure.",
         ],
         "stack": "React · TypeScript · REST API (Node.js backend)",
     },
@@ -127,7 +130,7 @@ PROJECTS = [
 ]
 
 EARLY = [
-    ('<strong>amondi GmbH</strong> (Zagreb, hybrid) · Frontend web developer: CMS-driven React apps (car-catcher.de, <a href="https://buildmycareer.de">buildmycareer.de</a>)', "Apr 2022 – Nov 2022"),
+    ('<strong>amondi GmbH</strong> (Zagreb, hybrid) · Frontend web developer: {amondi}', "Apr 2022 – Nov 2022"),
     ('<strong>Reroot</strong> (remote, contract) · Web developer: rebuilt the Agrivi marketing site, a farm-management SaaS, from a designer’s design (<a href="https://www.agrivi.com">agrivi.com</a> · WordPress, PHP, multilingual)', "Jul 2020 – Mar 2021"),
     ('<strong>Robinson Restaurant</strong> (Hvar · <a href="https://robinson-hvar.com">robinson-hvar.com</a>) · Freelance web developer: custom WordPress theme from scratch (PHP); the owner reported enquiries up by about 200% after launch', "2019 – 2021"),
 ]
@@ -151,7 +154,7 @@ def project_html(p):
 def build(v):
     projects = "".join(project_html(p) for p in PROJECTS)
     early = "\n".join(
-        f'  <div class="early row"><span class="what">{w}</span><span class="dates">{d}</span></div>' for w, d in EARLY
+        f'  <div class="early row"><span class="what">{w.replace("{amondi}", v["amondi"])}</span><span class="dates">{d}</span></div>' for w, d in EARLY
     )
     skills = "\n".join(f'  <p class="skill-row"><span class="cat">{c}:</span> {s}</p>' for c, s in v["skills"])
     return f"""<!doctype html>

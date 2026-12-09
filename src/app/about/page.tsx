@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const TIMELINE = [
   { when: 'Jan 2023 – Aug 2026', what: 'Frontend developer, Agilno (remote)', note: 'Embedded in six North American client teams: BioCirV, OnCallable, Suello, Vetster, Naitur, BuddyIns.' },
-  { when: 'Apr 2022 – Nov 2022', what: 'Frontend web developer, amondi GmbH (Zagreb, hybrid)', note: 'Car Catcher and BuildMyCareer, two CMS-driven React apps.' },
+  { when: 'Apr 2022 – Nov 2022', what: 'Frontend web developer, amondi GmbH (Zagreb, hybrid)', note: 'Car Catcher and BuildMyCareer, two React apps run from a content management system (CMS).' },
   { when: 'Jul 2020 – Mar 2021', what: 'Web developer, Reroot (contract)', note: 'Agrivi marketing site rebuild.' },
   { when: '2019 – 2021', what: 'Freelance web developer, Hvar', note: 'Robinson Restaurant and local businesses.' },
   { when: '2016 – 2018', what: 'Algebra Bernays University, Zagreb', note: 'Certificate programmes: Frontend Development & Graphic Design; PHP & MySQL Backend Development.' },
@@ -43,7 +43,7 @@ export default function About() {
           <p className="text-lead text-text-secondary">
             I&rsquo;ve been building for the web since {PROFILE.since} and shipping professionally for {PROFILE.yearsProfessional}{' '}
             years. For the last three and a half of those I was at Agilno, a product agency, embedded in six North American client
-            teams across insurance, HIPAA healthcare, telehealth, IoT, research data and a services marketplace.
+            teams across insurance, healthcare under HIPAA (US health-privacy law), telehealth, IoT, research data and a services marketplace.
           </p>
           <p>
             The pattern repeats: join a team, own the frontend end to end, leave behind a foundation other people can build on. On

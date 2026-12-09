@@ -90,13 +90,13 @@ export const WORK: CaseStudy[] = [
       'The marketing site was hard-coded, so every copy change needed a developer deploy. I moved it onto Sanity with a page-builder schema: editors now ship pages, sections, popups, redirects and A/B tests themselves.',
     highlights: [
       'Replatformed the whole site in about two weeks without a content freeze.',
-      'Set up SEO and answer-engine optimisation: structured FAQ data (JSON-LD), per-page metadata and clean URLs.',
+      'Set up search engine optimisation (SEO) and answer-engine optimisation: structured FAQ data (JSON-LD), per-page metadata and clean URLs.',
       'Zero developer deploys for content since launch.',
     ],
     image: { src: '/images/work/oncallable.webp', alt: 'OnCallable marketing site home page', width: 1600, height: 1000 },
     annotations: [
       { x: 31, y: 26, title: 'Every line of copy is in Sanity', text: 'Headlines, sections and calls to action are editable content with a page-builder schema; editors publish without a developer deploy.' },
-      { x: 61, y: 14, title: 'Sections you can reorder and A/B test', text: 'Each block is a schema type with variants, so marketing runs experiments, popups and redirects from the CMS.' },
+      { x: 61, y: 14, title: 'Sections you can reorder and A/B test', text: 'Each block is a schema type with variants, so marketing runs experiments, popups and redirects from the content management system (CMS).' },
       { x: 34, y: 71.5, title: 'Forms defined in the CMS', text: 'Lead capture reads its fields and destination from Sanity; adding a form is content, not code.' },
     ],
     screens: [
@@ -163,9 +163,9 @@ export const WORK: CaseStudy[] = [
     ],
     image: { src: '/images/work/vetster.webp', alt: 'Vetster For Vets page: a vet at a laptop beside the headline “Practice on your terms” and a Create an account button', width: 1600, height: 1000 },
     annotations: [
-      { x: 85.5, y: 2.7, title: 'Account data in Laravel', text: 'Behind the account menu: Laravel controllers and migrations I wrote for user and vet profile data, from profile fields to onboarding state, stored in PostgreSQL.' },
-      { x: 53.5, y: 24.5, title: 'Marketing page built from the designs', text: 'I built For Vets and the six other public marketing pages in the gallery from the designs, in an established codebase where every change went through code review and staged releases.' },
-      { x: 16, y: 45.9, title: 'Where vet onboarding starts', text: 'Create an account leads a vet into onboarding. I built the vet-side onboarding, profile and account-settings screens in Vue.js, on a live platform with 100k+ app users.' },
+      { x: 85.5, y: 2.7, title: 'Account menu: profile and settings', text: 'For a signed-in vet it opens profile and account settings. I built both ends: the Vue.js screens, and the Laravel controllers and PostgreSQL migrations under their data.' },
+      { x: 53.5, y: 24.5, title: 'One of seven pages from the designs', text: 'I built For Vets and the six marketing pages in the gallery below from the designs. Its Create an account button hands a vet over to the onboarding screens I built.' },
+      { x: 16, y: 45.9, title: 'Create an account starts onboarding', text: 'Built the same way as the profile: Vue.js onboarding screens in front, and Laravel controllers and migrations that save a vet’s onboarding state behind them.' },
     ],
     screens: [
       'Vetster Plus page: two pricing cards over a photo and what both ways of paying include',
@@ -181,8 +181,8 @@ export const WORK: CaseStudy[] = [
     slug: 'naitur',
     client: 'Naitur',
     title: 'Naitur',
-    tagline: 'Frontend features for a US-regulated (HIPAA) psilocybin-therapy platform.',
-    short: 'HIPAA platform: e-signature, magic links',
+    tagline: 'Frontend features for a psilocybin-therapy platform under HIPAA (US health-privacy law).',
+    short: 'HIPAA (US health law), e-signing, magic links',
     period: 'Aug 2023 – Jul 2024',
     role: 'Frontend developer (via Agilno)',
     context: 'Platform for licensed psilocybin-therapy clinics and facilitators',
@@ -198,7 +198,7 @@ export const WORK: CaseStudy[] = [
     ],
     image: { src: '/images/work/naitur.webp', alt: 'Naitur forms list: questionnaires and rating scales, each with a category and a Send action', width: 1600, height: 1000 },
     annotations: [
-      { x: 87, y: 3.7, title: 'Signed in by magic link', text: 'This session began from an emailed sign-in link carrying a JSON Web Token (JWT), with no password. The sign-in screen is in the gallery below.' },
+      { x: 87, y: 3.7, title: 'Account menu after a magic-link sign-in', text: 'Users sign in from an emailed link carrying a JSON Web Token (JWT), with no password; the sign-in screen is in the gallery below.' },
       { x: 73.5, y: 24.2, title: 'Data tables', text: 'Sortable columns, search and pagination with a page-size picker, here over 42 forms. I built the data tables and their CSV export.' },
       { x: 52, y: 36.3, title: 'Clinical forms as standard scales', text: 'Questionnaires and rating scales such as the 11D-ASC, the CEQ and the PHQ-9. I built the forms and the views that show a client’s answers.' },
     ],
@@ -249,7 +249,7 @@ export const WORK: CaseStudy[] = [
     slug: 'carcatcher',
     client: 'amondi GmbH',
     title: 'Car Catcher',
-    tagline: 'An online car-auction platform, built as a CMS-driven React app.',
+    tagline: 'An online car-auction platform: a React app run from a content management system (CMS).',
     period: 'Apr 2022 – Nov 2022',
     role: 'Frontend web developer',
     context: 'Media & IT development agency',
