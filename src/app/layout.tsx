@@ -6,6 +6,7 @@ import { Nav } from '@/components/nav';
 import { PageFade } from '@/components/page-fade';
 import { Reveals } from '@/components/reveals';
 import { PROFILE } from '@/content/profile';
+import { HOME, SITE, SITE_IMAGE } from '@/lib/seo';
 import './globals.css';
 
 const geist = Geist({ subsets: ['latin', 'latin-ext'], variable: '--font-geist', display: 'swap' });
@@ -22,19 +23,20 @@ const BEACON = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
 export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#0a0a0b' };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://kristijankresic.com'),
+  metadataBase: new URL(SITE),
   title: {
-    default: `${PROFILE.name} · Frontend engineer (React / Next.js / TypeScript)`,
+    default: HOME.title,
     template: `%s · ${PROFILE.name}`,
   },
-  description:
-    'I’m a frontend engineer in Croatia, available now, with 4+ years of professional work, mostly in React, Next.js and TypeScript, most recently for North American clients. I build in React Native too.',
+  description: HOME.description,
+  // The name without diacritics, as recruiters type it, so a search for "Kresic" finds the site.
+  authors: [{ name: PROFILE.nameAscii, url: `${SITE}/about/` }],
   openGraph: {
     type: 'website',
     siteName: PROFILE.name,
-    title: `${PROFILE.name} · Frontend engineer`,
-    description: 'I have spent 4+ years shipping production web apps, mostly with React, Next.js and TypeScript, and building in React Native. I am available now.',
-    images: [{ url: '/images/og.png', width: 1200, height: 630, alt: `${PROFILE.name}, frontend engineer` }],
+    title: HOME.title,
+    description: HOME.description,
+    images: [SITE_IMAGE],
   },
   twitter: { card: 'summary_large_image' },
   // Already dark: asks the Dark Reader extension not to recolour it.

@@ -10,6 +10,7 @@ import { Plate, plateMorph } from '@/components/plate';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from '@/components/icons';
 import { Screens } from '@/components/screens';
 import { EARLIER, FEATURED, WORK, getCaseStudy, hasPlate, type CaseStudy } from '@/content/work';
+import { JsonLd, breadcrumbLd, caseStudyImage, caseStudyTitle, pageMetadata } from '@/lib/seo';
 
 type Params = { slug: string };
 
@@ -21,13 +22,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) return {};
-  return {
-    title: study.title,
-    description: study.tagline,
-    // Each page is its own canonical address. The share image stays the site's PNG: LinkedIn does not take WebP.
-    alternates: { canonical: `/work/${study.slug}/` },
-    openGraph: { title: study.title, description: study.tagline, url: `/work/${study.slug}/`, images: ['/images/og.png'] },
-  };
+  // Each page is its own canonical address, and its share card is its own lead picture as JPEG (LinkedIn does not take WebP).
+  return pageMetadata({ title: caseStudyTitle(study), description: study.description, path: `/work/${study.slug}/`, image: caseStudyImage(study) });
 }
 
 /** Stands in for a picture that does not exist: the site's own depth chart, labelled as such. Never a mock screen. */
@@ -69,6 +65,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
 
   return (
     <article className="from-top">
+      <JsonLd data={breadcrumbLd(study)} />
       <Container className="pt-6 sm:pt-8">
         <nav aria-label="Projects" className="cs-slate">
           <Link href="/#work">

@@ -1,5 +1,7 @@
 export const PROFILE = {
   name: 'Kristijan Krešić',
+  /** The name as recruiters type it, without diacritics, so a search for it finds the site. */
+  nameAscii: 'Kristijan Kresic',
   headline: 'Frontend engineer',
   stackLine: 'React · Next.js · TypeScript',
   email: 'kristijan.kresic.dev@gmail.com',

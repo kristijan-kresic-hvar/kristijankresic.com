@@ -30,5 +30,7 @@ for variant in frontend fullstack; do
     --virtual-time-budget=2000 \
     --print-to-pdf="$OUT" \
     "file://$PWD/$variant.html"
+  # Chrome sets the PDF title from <title> but writes no author; PDFKit adds it (macOS only).
+  if command -v swift >/dev/null 2>&1; then swift set-author.swift "$OUT" "Kristijan Krešić"; fi
   echo "Rendered $OUT"
 done

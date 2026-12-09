@@ -6,12 +6,14 @@ import { HeroStage } from '@/components/hero/hero-stage';
 import { ArrowRight } from '@/components/icons';
 import { PROFILE } from '@/content/profile';
 import { FEATURED, EARLIER } from '@/content/work';
+import { HOME, HOME_LD, JsonLd, pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = { alternates: { canonical: '/' } };
+export const metadata: Metadata = pageMetadata({ ...HOME, path: '/' });
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={HOME_LD} />
       <HeroStage studies={FEATURED} />
 
       <section aria-labelledby="practice-title" className="practice border-t border-border-subtle py-20 lg:py-32">

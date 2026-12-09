@@ -3,6 +3,8 @@ export type CaseStudy = {
   client: string;
   title: string;
   tagline: string;
+  /** The search-result and share-card description of the case study: 110 to 160 characters, naming the role and the project. */
+  description: string;
   /** One line for image captions on the landing wall. */
   short?: string;
   period: string;
@@ -40,6 +42,7 @@ export const WORK: CaseStudy[] = [
     client: 'BioCirV',
     title: 'BioCirV Data Portal',
     tagline: 'A public biomass-discovery platform, built from scratch on Next.js 16 / React 19.',
+    description: 'Frontend lead on the BioCirV Data Portal, a public biomass-discovery platform I built from scratch on Next.js 16, React 19 and TypeScript.',
     short: 'Next.js 16 data portal, from scratch',
     period: 'Feb 2026 – Jul 2026',
     role: 'Frontend lead (via Agilno)',
@@ -79,6 +82,7 @@ export const WORK: CaseStudy[] = [
     client: 'OnCallable',
     title: 'OnCallable',
     tagline: 'A hard-coded marketing site moved onto Sanity in about two weeks, so editors publish without a developer.',
+    description: 'Frontend developer on OnCallable: I moved a hard-coded marketing site onto Sanity CMS in about two weeks, so editors publish pages without a developer.',
     short: 'Sanity replatform in about two weeks',
     period: 'Jan 2026 – Jul 2026',
     role: 'Frontend developer (via Agilno)',
@@ -113,6 +117,7 @@ export const WORK: CaseStudy[] = [
     client: 'Suello',
     title: 'Suello companion app',
     tagline: 'A React Native app for a Bluetooth smart planter, built from scratch.',
+    description: 'Mobile developer on Suello: a React Native companion app for a Bluetooth smart planter, built from scratch, with the Bluetooth Low Energy device layer.',
     short: 'React Native and a Bluetooth device layer',
     period: 'Apr 2025 – Nov 2025',
     role: 'Mobile developer (via Agilno)',
@@ -146,6 +151,7 @@ export const WORK: CaseStudy[] = [
     client: 'Vetster',
     title: 'Vetster',
     tagline: 'Vue.js features and Laravel backend work on a 24/7 pet-telehealth platform with 100k+ app users.',
+    description: 'Full-stack developer on Vetster, a 24/7 pet-telehealth platform with 100k+ app users: Vue.js features, Laravel backend work and public marketing pages.',
     short: 'Vue.js features and Laravel backend, 100k+ users',
     period: 'Jul 2024 – Apr 2025',
     role: 'Full-stack developer (via Agilno)',
@@ -182,6 +188,7 @@ export const WORK: CaseStudy[] = [
     client: 'Naitur',
     title: 'Naitur',
     tagline: 'Frontend features for a psilocybin-therapy platform under HIPAA (US health-privacy law).',
+    description: 'Frontend developer on Naitur, a psilocybin-therapy platform under HIPAA: magic-link sign-in, e-signature flows, clinical forms and data tables in React.',
     short: 'HIPAA (US health law), e-signing, magic links',
     period: 'Aug 2023 – Jul 2024',
     role: 'Frontend developer (via Agilno)',
@@ -215,6 +222,7 @@ export const WORK: CaseStudy[] = [
     client: 'BuddyIns',
     title: 'BuddyIns',
     tagline: 'A Next.js frontend for a long-term-care insurance platform, over a Django REST API with PayPal subscription payments.',
+    description: 'Frontend developer on BuddyIns: the Next.js frontend of a long-term-care insurance platform, with plan comparison charts and PayPal subscription payments.',
     short: 'Next.js over Django, PayPal subscriptions',
     period: 'Jan 2023 – Jul 2023',
     role: 'Frontend developer (via Agilno)',
@@ -250,6 +258,7 @@ export const WORK: CaseStudy[] = [
     client: 'amondi GmbH',
     title: 'Car Catcher',
     tagline: 'An online car-auction platform: a React app run from a content management system (CMS).',
+    description: 'Frontend web developer on Car Catcher, an online car-auction platform: I built the create-auction flow in React, run from a content management system.',
     period: 'Apr 2022 – Nov 2022',
     role: 'Frontend web developer',
     context: 'Media & IT development agency',
@@ -284,6 +293,7 @@ export const WORK: CaseStudy[] = [
     client: 'amondi GmbH',
     title: 'BuildMyCareer',
     tagline: 'A careers portal and the job-pipeline dashboard behind it, built in React.',
+    description: 'Frontend web developer on BuildMyCareer: the React frontend of a careers portal and the job-pipeline dashboard behind it, with content from a CMS.',
     period: 'Apr 2022 – Nov 2022',
     role: 'Frontend web developer',
     context: 'Media & IT development agency',
@@ -301,6 +311,7 @@ export const WORK: CaseStudy[] = [
     client: 'Reroot (contract)',
     title: 'Agrivi marketing site',
     tagline: 'Rebuild of the marketing site of a farm-management SaaS.',
+    description: 'Web developer on the Agrivi marketing site: a multilingual WordPress rebuild for a farm-management software company, adapting a bought theme to the design.',
     period: 'Jul 2020 – Mar 2021',
     role: 'Web developer (contract)',
     context: 'Farm-management software',
@@ -323,6 +334,7 @@ export const WORK: CaseStudy[] = [
     client: 'Robinson Restaurant',
     title: 'Robinson Restaurant',
     tagline: 'A custom WordPress theme for a beach restaurant; the owner reported enquiries up by about 200%.',
+    description: 'Freelance web developer for Robinson Restaurant on Hvar: a custom WordPress theme I designed and built. The owner reported enquiries up by about 200%.',
     period: '2019 – 2021',
     role: 'Freelance web developer',
     context: 'Island beach restaurant',

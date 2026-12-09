@@ -8,8 +8,8 @@ describe('Facts', () => {
     render(<Facts />);
     expect(screen.getByText('Available now')).toBeInTheDocument();
     expect(screen.getByText('Hvar, Croatia')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Frontend, PDF/ })).toHaveAttribute('href', PROFILE.cv.frontend);
-    expect(screen.getByRole('link', { name: /Full-stack, PDF/ })).toHaveAttribute('href', PROFILE.cv.fullstack);
+    expect(screen.getByRole('link', { name: /Frontend CV, PDF/ })).toHaveAttribute('href', PROFILE.cv.frontend);
+    expect(screen.getByRole('link', { name: /Full-stack CV, PDF/ })).toHaveAttribute('href', PROFILE.cv.fullstack);
     expect(screen.getByRole('link', { name: PROFILE.email })).toHaveAttribute('href', `mailto:${PROFILE.email}`);
     expect(screen.getByRole('link', { name: /GitHub/ })).toHaveAttribute('href', PROFILE.github);
     expect(screen.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', PROFILE.linkedin);

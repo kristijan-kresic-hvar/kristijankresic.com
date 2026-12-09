@@ -3,12 +3,13 @@ import Image from 'next/image';
 import { Container } from '@/components/container';
 import { Facts } from '@/components/facts';
 import { PROFILE } from '@/content/profile';
+import { ABOUT_LD, JsonLd, pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'About',
-  description: 'I am a frontend engineer based on Hvar, Croatia, with 4+ years of professional work, building for the web since 2016.',
-  alternates: { canonical: '/about/' },
-};
+export const metadata: Metadata = pageMetadata({
+  title: `About ${PROFILE.name}, frontend engineer in Croatia`,
+  description: `${PROFILE.name} is a frontend engineer on Hvar, Croatia, with 4+ years of professional work, building for the web since 2016. Open to remote and hybrid roles.`,
+  path: '/about/',
+});
 
 const TIMELINE = [
   { when: 'Jan 2023 – Aug 2026', what: 'Frontend developer, Agilno (remote)', note: 'Embedded in six North American client teams: BioCirV, OnCallable, Suello, Vetster, Naitur, BuddyIns.' },
@@ -21,6 +22,7 @@ const TIMELINE = [
 export default function About() {
   return (
     <Container className="about-page pt-10 pb-20 sm:pt-16 lg:pb-28">
+      <JsonLd data={ABOUT_LD} />
       {/* One grid: the statement, the portrait running down beside it and into the text, the text set in from the edge. */}
       <div className="about-intro grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-12">
         <h1 className="text-display leading-[1.04] font-semibold tracking-tighter lg:col-span-8 lg:pt-10">

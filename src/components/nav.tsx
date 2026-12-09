@@ -75,6 +75,7 @@ export function Nav() {
                 className={`${tone} ${l.always ? '' : 'hidden sm:inline'}`}
               >
                 {l.label}
+                {l.href.endsWith('.pdf') && <span className="sr-only"> (frontend, PDF)</span>}
               </Link>
             ),
           )}
