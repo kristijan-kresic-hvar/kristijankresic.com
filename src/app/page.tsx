@@ -52,7 +52,7 @@ export default function Home() {
               <Link href="/about/" className="link inline-flex items-center gap-2 text-text-primary">
                 More about me <ArrowRight />
               </Link>
-              <span className="text-sm text-text-muted">Six teams so far: insurance, HIPAA healthcare, telehealth and IoT.</span>
+              <span className="text-sm text-text-muted">Six teams so far, including insurance, HIPAA healthcare and IoT.</span>
             </p>
           </div>
         </Container>

@@ -43,7 +43,7 @@ export default function About() {
           <p className="text-lead text-text-secondary">
             I&rsquo;ve been building for the web since {PROFILE.since} and shipping professionally for {PROFILE.yearsProfessional}{' '}
             years. For the last three and a half of those I was at Agilno, a product agency, embedded in six North American client
-            teams across insurance, HIPAA healthcare, telehealth and IoT.
+            teams across insurance, HIPAA healthcare, telehealth, IoT, research data and a services marketplace.
           </p>
           <p>
             The pattern repeats: join a team, own the frontend end to end, leave behind a foundation other people can build on. On

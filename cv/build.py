@@ -33,7 +33,7 @@ VARIANTS = {
         "headline": "Frontend engineer · React / Next.js / TypeScript",
         "summary": (
             "Frontend engineer, 4+ years professional (building for the web since 2016). Built six client products for North American clients "
-            "in insurance, HIPAA healthcare, telehealth and IoT, mostly in React / Next.js / TypeScript, plus Vue.js / Laravel and React Native; "
+            "in insurance, HIPAA healthcare, telehealth, IoT, research data and a services marketplace, mostly in React / Next.js / TypeScript, plus Vue.js / Laravel and React Native; "
             "most recently a public data portal on Next.js 16 / React 19. Owns the frontend end to end: "
             "architecture, data layer, component system, forms, accessibility, performance and delivery, remote and async with distributed teams."
         ),
@@ -51,7 +51,7 @@ VARIANTS = {
         "headline": "Software engineer · React / Next.js / TypeScript · Laravel",
         "summary": (
             "Frontend-led full-stack engineer, 4+ years professional (building for the web since 2016). Built six client products for North American clients "
-            "in insurance, HIPAA healthcare, telehealth and IoT, mostly in React / Next.js / TypeScript, plus Vue.js / Laravel and React Native; "
+            "in insurance, HIPAA healthcare, telehealth, IoT, research data and a services marketplace, mostly in React / Next.js / TypeScript, plus Vue.js / Laravel and React Native; "
             "most recently a public data portal on Next.js 16 / React 19. Owns the frontend end to end and works across "
             "the stack when the team needs it: Laravel controllers and migrations, REST integration over Django and Node.js backends, CMS and payments."
         ),
@@ -111,8 +111,7 @@ PROJECTS = [
         "hook": 'platform for licensed psilocybin-therapy clinics (US, HIPAA · <a href="https://naitur.ai">naitur.ai</a>)',
         "dates": "Aug 2023 – Jul 2024",
         "bullets": [
-            "Shipped the responsive frontend for a US-regulated platform (100+ facilitators and 15+ clinics onboarded in its first week).",
-            "Built JWT magic-link authentication, multi-party e-signature flows, data tables, export and analytics on HIPAA-compliant infrastructure.",
+            "Built frontend features for a US-regulated platform (100+ facilitators and 15+ clinics onboarded in its first week): JWT magic-link authentication, multi-party e-signature flows, data tables, export and analytics on HIPAA-compliant infrastructure.",
         ],
         "stack": "React · TypeScript · REST API (Node.js backend)",
     },

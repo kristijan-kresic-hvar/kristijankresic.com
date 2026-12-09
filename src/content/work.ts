@@ -185,7 +185,7 @@ export const WORK: CaseStudy[] = [
     slug: 'naitur',
     client: 'Naitur',
     title: 'Naitur',
-    tagline: 'The frontend of a US-regulated (HIPAA) psilocybin-therapy platform.',
+    tagline: 'Frontend features for a US-regulated (HIPAA) psilocybin-therapy platform.',
     short: 'HIPAA frontend, e-signature, magic links',
     period: 'Aug 2023 – Jul 2024',
     role: 'Frontend developer (via Agilno)',
@@ -194,7 +194,7 @@ export const WORK: CaseStudy[] = [
     url: 'https://naitur.ai',
     stack: ['React', 'TypeScript', 'REST API (Node.js backend)', 'HIPAA-compliant infrastructure'],
     summary:
-      'Clinics and facilitators run screening, sessions and follow-ups on Naitur. I shipped the responsive frontend: JWT magic-link authentication, multi-party e-signature flows, data tables, export and analytics on HIPAA-compliant infrastructure.',
+      'Clinics and facilitators run screening, sessions and follow-ups on Naitur. I built features of the responsive frontend: JWT magic-link authentication, multi-party e-signature flows, data tables, export and analytics on HIPAA-compliant infrastructure.',
     highlights: [
       '100+ facilitators and 15+ clinics onboarded in the platform’s first week.',
       'JWT magic-link authentication and multi-party e-signature flows for consent documents.',
@@ -203,7 +203,7 @@ export const WORK: CaseStudy[] = [
     image: { src: '/images/work/naitur.webp', alt: 'Naitur forms list: questionnaires and rating scales, each with a category and a Send action', width: 1600, height: 1000 },
     annotations: [
       { x: 83, y: 3.7, title: 'Magic-link sign-in', text: 'Users sign in with JSON Web Token (JWT) magic links instead of passwords.' },
-      { x: 73.5, y: 24.2, title: 'Data tables', text: 'Sortable columns, search and pagination. Data tables and CSV export were part of the frontend I shipped.' },
+      { x: 73.5, y: 24.2, title: 'Data tables', text: 'Sortable columns, search and pagination. Data tables and CSV export were part of my frontend work.' },
       { x: 52, y: 36.3, title: 'Clinical forms as standard scales', text: 'Questionnaires and rating scales such as the 11D-ASC, the CEQ and the PHQ-9. I built the forms and the views that show a client’s answers.' },
     ],
     screens: [
