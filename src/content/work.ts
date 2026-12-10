@@ -208,8 +208,7 @@ export const WORK: CaseStudy[] = [
     annotations: [
       { x: 87, y: 3.7, title: 'Account menu after a magic-link sign-in', text: 'Users sign in from an emailed link carrying a JSON Web Token (JWT), with no password; the sign-in screen is in the gallery below.' },
       { x: 73.5, y: 24.2, title: 'Data tables', text: 'Sortable columns, search and pagination with a page-size picker, here over 42 forms. I built the data tables and their CSV export.' },
-      // \u2060 (word joiner) keeps the code from breaking at its hyphen on narrow columns.
-      { x: 52, y: 36.3, title: 'Clinical forms as standard scales', text: 'Questionnaires and rating scales such as the 11D-ASC, the CEQ and the PHQ-\u20609. I built the forms and the views that show a client’s answers.' },
+      { x: 52, y: 36.3, title: 'Clinical forms as standard scales', text: 'Questionnaires and rating scales such as the 11D-ASC, the CEQ and the PHQ-9. I built the forms and the views that show a client’s answers.' },
     ],
     screens: [
       'Naitur client journey dashboard: activities by phase, a pending document and a scheduled session',
@@ -335,7 +334,7 @@ export const WORK: CaseStudy[] = [
     slug: 'robinson',
     client: 'Robinson Restaurant',
     title: 'Robinson Restaurant',
-    tagline: 'A custom WordPress theme for a beach restaurant; its owner reported enquiries up by about 200%.',
+    tagline: 'A custom WordPress theme for a beach restaurant; the owner reported enquiries up by about 200%.',
     description: 'Freelance web developer for Robinson Restaurant on Hvar: a custom WordPress theme I designed and built. The owner reported enquiries up by about 200%.',
     period: '2019 – 2021',
     role: 'Freelance web developer',
