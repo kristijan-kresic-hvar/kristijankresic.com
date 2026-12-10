@@ -2137,6 +2137,38 @@ html:has(.lightbox[open]) {
     margin: 0;
     font-size: var(--text-title);
   }
+  /* With the arrow out of the row the name is plain text, so it can balance its lines. */
+  .cs-next-title {
+    display: block;
+    text-wrap: balance;
+  }
+}
+/* Under the desktop and on touch screens no line ends on one short word. These blocks are not `p`,
+   so they miss the site-wide `pretty`. */
+@media (max-width: 63.99rem), (hover: none) and (pointer: coarse) {
+  .cs-next-tag,
+  .ew-tag,
+  .facts dd,
+  .cs-credits dd,
+  .cs-side dd,
+  .cs-chart-note > span,
+  .about-timeline li > :last-child {
+    text-wrap: pretty;
+  }
+}
+/* The notes too, except where a landscape window under 1024px sets them in a narrow column beside
+   the picture: there WebKit's `pretty` pulls their lines under 28 characters. */
+@media (max-width: 63.99rem) and (orientation: portrait), (min-width: 64rem) and (hover: none) and (pointer: coarse) {
+  .callout > span {
+    text-wrap: pretty;
+  }
+}
+/* The highlights too, but not on a small phone: there the column is so narrow that WebKit's
+   `pretty` pulls their lines under 28 characters. */
+@media (min-width: 23.44rem) and (max-width: 63.99rem), (min-width: 23.44rem) and (hover: none) and (pointer: coarse) {
+  .cs-proof li {
+    text-wrap: pretty;
+  }
 }
 /* Touch with the plate beside the name: no hover, so the arrow runs to the plate once, after the
    block has risen into view. A block the reveal script never held back shows the arrow arrived. */
