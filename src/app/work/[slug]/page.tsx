@@ -178,7 +178,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
           </div>
           {study.highlights.length === 1 ? (
             // One point is a statement, not a list: set at title size so it holds its half of the page.
-            <p className="ruled rise max-w-[22ch] text-title sm:max-lg:max-w-[36ch] leading-[1.12] font-semibold tracking-tight text-text-primary">
+            <p className="ruled rise max-w-[22ch] text-title max-[25rem]:text-balance sm:max-lg:max-w-[36ch] leading-[1.12] font-semibold tracking-tight text-text-primary">
               {study.highlights[0]}
             </p>
           ) : (

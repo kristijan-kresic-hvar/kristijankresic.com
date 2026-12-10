@@ -94,7 +94,8 @@ export const WORK: CaseStudy[] = [
       'The marketing site was hard-coded, so every copy change needed a developer deploy. I moved it onto Sanity with a page-builder schema: editors now ship pages, sections, popups, redirects and A/B tests themselves.',
     highlights: [
       'Replatformed the whole site in about two weeks without a content freeze.',
-      'Set up search engine optimisation (SEO) and answer-engine optimisation: structured FAQ data (JSON-LD), per-page metadata and clean URLs.',
+      // \u2060 (word joiner) keeps the code from breaking at its hyphen on narrow columns.
+      'Set up search engine optimisation (SEO) and answer-engine optimisation: structured FAQ data (JSON-\u2060LD), per-page metadata and clean URLs.',
       'Zero developer deploys for content since launch.',
     ],
     image: { src: '/images/work/oncallable.webp', alt: 'OnCallable marketing site home page', width: 1600, height: 1000 },
@@ -207,7 +208,8 @@ export const WORK: CaseStudy[] = [
     annotations: [
       { x: 87, y: 3.7, title: 'Account menu after a magic-link sign-in', text: 'Users sign in from an emailed link carrying a JSON Web Token (JWT), with no password; the sign-in screen is in the gallery below.' },
       { x: 73.5, y: 24.2, title: 'Data tables', text: 'Sortable columns, search and pagination with a page-size picker, here over 42 forms. I built the data tables and their CSV export.' },
-      { x: 52, y: 36.3, title: 'Clinical forms as standard scales', text: 'Questionnaires and rating scales such as the 11D-ASC, the CEQ and the PHQ-9. I built the forms and the views that show a client’s answers.' },
+      // \u2060 (word joiner) keeps the code from breaking at its hyphen on narrow columns.
+      { x: 52, y: 36.3, title: 'Clinical forms as standard scales', text: 'Questionnaires and rating scales such as the 11D-ASC, the CEQ and the PHQ-\u20609. I built the forms and the views that show a client’s answers.' },
     ],
     screens: [
       'Naitur client journey dashboard: activities by phase, a pending document and a scheduled session',
