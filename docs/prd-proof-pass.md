@@ -76,7 +76,7 @@ Checked on the static export in `out/` after `npm run build`, not on source.
 
 ## M4: text cannot break the layout
 
-- L1. `npm run -s check:layout` (full: every page, both engines, stress on) reports no finding outside the accepted list: `p.end-where` at 87 to 90 characters with a mouse; About bio; About Timeline; Earlier work; `a.lead-open` on agrivi and robinson with a mouse.
+- L1. `npm run -s check:layout` (full: every page, both engines, stress on) reports no finding outside the accepted list: `p.end-where` at 87 to 90 characters with a mouse; About bio; About Timeline; Earlier work; `a.lead-open` on agrivi and robinson with a mouse. Accepted by the owner on 2026-12-10, asked after the first critic round of this milestone: the lead picture on agrivi and robinson at 2560x800 with touch filling 45% of its column ("Accept it"); the Robinson tagline in WebKit at 1024 px with a mouse running 27 characters, with the tagline's words unchanged ("Old words, accept").
 - L2. No page scrolls sideways at any width from 320 to 1600 px in either engine, with the real text and with the sweep's stress text.
 - L3. Every case study, the home page and About are read as screenshots at 390x844, 430x932, 768x1024, 820x1180, 1024x768 (touch) and 1180x820 (touch), in Chromium and WebKit. Recorded in `.gauntlet/proof/layout.md`, one line per page and size: fine, or what is wrong. Defects named there are fixed or carried to `.gauntlet/open-facts.md` under R5.
 - L4. No heading or paragraph ends with a single short word on its own line at 390 px where a `text-wrap` setting the site already uses would prevent it; no line of body text is under 20 or over 85 characters at tablet and phone sizes outside the accepted list.
