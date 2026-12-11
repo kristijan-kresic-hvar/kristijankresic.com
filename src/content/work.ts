@@ -170,9 +170,9 @@ export const WORK: CaseStudy[] = [
     ],
     image: { src: '/images/work/vetster.webp', alt: 'Vetster For Vets page: a vet at a laptop beside the headline “Practice on your terms” and a Create an account button', width: 1600, height: 1000 },
     annotations: [
-      { x: 85.5, y: 2.7, title: 'Account menu in the header', text: 'Accounts are where I built both ends: the vet profile and account-settings screens in Vue.js, and the Laravel controllers and PostgreSQL migrations behind user and vet profile data.' },
-      { x: 53.5, y: 24.5, title: 'One of seven pages from the designs', text: 'This is the top of For Vets. I built it and the six marketing pages in the gallery below from the designs.' },
-      { x: 16, y: 45.9, title: 'Create an account button', text: 'Onboarding comes after sign-up. I built the vet onboarding screens in Vue.js, and the Laravel controllers and migrations that store a vet’s onboarding state.' },
+      { x: 88, y: 6.5, title: 'The data behind a vet’s account', text: 'Behind every vet account: the Laravel controllers and PostgreSQL migrations I wrote for user and vet profile data, covering profile fields, onboarding state and account settings.' },
+      { x: 58, y: 23, title: 'Seven public pages on a live platform', text: 'I built this page and six more marketing pages from the designs, inside an established codebase with code review and staged releases. The platform has 100k+ app users.' },
+      { x: 11.5, y: 45.9, title: 'Vet onboarding in Vue.js', text: 'Onboarding comes after sign-up. I built the vet onboarding, profile and account-settings screens in Vue.js on the live platform. They are not pictured.' },
     ],
     screens: [
       'Vetster Plus page: two pricing cards over a photo and what both ways of paying include',
