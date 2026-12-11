@@ -108,14 +108,8 @@ export function HeroStage({ studies }: { studies: CaseStudy[] }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only where the hero opens: after that the rail leads
   }, []);
 
-  /** False just after the hero arrives, so the pointer can be ignored while a plate may still be travelling back. */
+  /** False just after the hero arrives and while the opening plays, so the pointer can be ignored while a plate may still be travelling. */
   const settled = useRef(false);
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      settled.current = true;
-    }, SETTLE);
-    return () => clearTimeout(timer);
-  }, []);
 
   /** Where the pointer last was. A page scrolling under a resting pointer sends the rows the same events as a pointer moving onto them, but at the place it already was: those must not choose. */
   const at = useRef<{ x: number; y: number } | null>(null);
@@ -149,15 +143,35 @@ export function HeroStage({ studies }: { studies: CaseStudy[] }) {
   useEffect(() => {
     picker.current = pick;
   });
-  // Once the page has stopped scrolling, the row left under the resting pointer is chosen: it already shows as pointed at.
+  /** Chooses the row left under the resting pointer: it already shows as pointed at. */
+  const landed = () => {
+    const p = at.current;
+    const item = p && settled.current ? document.elementFromPoint(p.x, p.y)?.closest('.stage-item') : null;
+    const i = item ? Array.from(rail.current?.querySelectorAll('.stage-item') ?? []).indexOf(item) : -1;
+    if (i >= 0) picker.current(i);
+  };
+  // Held off while the opening plays as well: a plate chosen then waits unseen under the count and pops in as it ends.
+  // A row pointed at meanwhile is chosen once the opening is over.
+  useEffect(() => {
+    const hero = statement.current?.closest<HTMLElement>('.hero');
+    const watch = new MutationObserver(() => {
+      if (hero?.dataset.opening === 'play') return;
+      watch.disconnect();
+      settled.current = true;
+      landed();
+    });
+    const timer = setTimeout(() => {
+      if (hero?.dataset.opening === 'play') watch.observe(hero, { attributes: true, attributeFilter: ['data-opening'] });
+      else settled.current = true;
+    }, SETTLE);
+    return () => {
+      clearTimeout(timer);
+      watch.disconnect();
+    };
+  }, []);
+  // Once the page has stopped scrolling, the row left under the resting pointer is chosen.
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const landed = () => {
-      const p = at.current;
-      const item = p && settled.current ? document.elementFromPoint(p.x, p.y)?.closest('.stage-item') : null;
-      const i = item ? Array.from(rail.current?.querySelectorAll('.stage-item') ?? []).indexOf(item) : -1;
-      if (i >= 0) picker.current(i);
-    };
     const onScroll = () => {
       clearTimeout(timer);
       timer = setTimeout(landed, LANDED);

@@ -49,6 +49,7 @@ describe('HeroStage', () => {
 
   it('ignores the pointer just after arriving, while a plate may still be travelling back', () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    sessionStorage.setItem(OPENING_KEY, '1'); // back from a case study: the opening has played
     render(<HeroStage studies={FEATURED} />);
     const item = within(screen.getByRole('list')).getAllByRole('link')[2];
     if (!item) throw new Error('index item missing');
@@ -61,6 +62,7 @@ describe('HeroStage', () => {
 
   it('keeps its project when the page scrolls a row under a pointer that has not moved', () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    sessionStorage.setItem(OPENING_KEY, '1'); // back from a case study: the opening has played
     render(<HeroStage studies={FEATURED} />);
     const [, second, third] = within(screen.getByRole('list')).getAllByRole('link');
     if (!second || !third) throw new Error('index item missing');
@@ -75,6 +77,7 @@ describe('HeroStage', () => {
 
   it('chooses the row left under the resting pointer once the page has stopped scrolling', () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    sessionStorage.setItem(OPENING_KEY, '1'); // back from a case study: the opening has played
     render(<HeroStage studies={FEATURED} />);
     const third = within(screen.getByRole('list')).getAllByRole('link')[2];
     if (!third) throw new Error('index item missing');
@@ -89,6 +92,25 @@ describe('HeroStage', () => {
     expect(third).toHaveAttribute('data-active', 'false');
     act(() => {
       vi.advanceTimersByTime(60);
+    });
+    expect(third).toHaveAttribute('data-active', 'true');
+    Reflect.deleteProperty(document, 'elementFromPoint');
+  });
+
+  it('holds the pointer off while the opening plays, then chooses the row it was left on', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    render(<HeroStage studies={FEATURED} />);
+    const third = within(screen.getByRole('list')).getAllByRole('link')[2];
+    if (!third) throw new Error('index item missing');
+    expect(document.querySelector<HTMLElement>('.hero')?.dataset.opening).toBe('play');
+    vi.advanceTimersByTime(1000);
+    moveTo(document.body, 200, 300);
+    moveTo(third, 200, 310);
+    expect(third).toHaveAttribute('data-active', 'false');
+    Object.defineProperty(document, 'elementFromPoint', { value: () => third, configurable: true });
+    await act(async () => {
+      vi.advanceTimersByTime(600);
+      await Promise.resolve();
     });
     expect(third).toHaveAttribute('data-active', 'true');
     Reflect.deleteProperty(document, 'elementFromPoint');
