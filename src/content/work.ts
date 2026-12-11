@@ -135,14 +135,14 @@ export const WORK: CaseStudy[] = [
     ],
     image: { src: '/images/work/suello.webp', alt: 'Three Suello app screens: adding a plant, the home screen showing a planter as connected, and a plant’s sensor readings', width: 1600, height: 1000 },
     annotations: [
-      { x: 37.5, y: 27, title: 'Reminders from device state', text: 'Interface for soil-moisture data over Bluetooth Low Energy (BLE); the phone was to compute watering prompts offline. No prototype sent data.' },
-      { x: 49.6, y: 41.3, title: 'Planter status', text: 'The “Doing well” badge is meant to follow the sensor characteristics subscribed through the BLE layer I built from scratch.' },
-      { x: 56, y: 66.7, title: 'Connection and battery status', text: 'Online is meant to follow the connection state of my BLE layer, which reconnects and retries after drops and app backgrounding. Tested against a test device, never a real planter.' },
+      { x: 48.5, y: 18.5, title: 'Sign-in and account flows', text: 'The home screen greets a signed-in user. I built authentication and the account flows in React Native and wired them to the backend.' },
+      { x: 95.5, y: 72, title: 'Screens built ahead of the hardware', text: 'I built the app’s screens from the designs, and onboarding with custom animations. The sensor tiles show sample readings: the project ended before a hardware prototype was ready.' },
+      { x: 49.5, y: 74, title: 'Bluetooth layer, built from scratch', text: 'I built the Bluetooth Low Energy pairing and device layer. It reconnects and retries after connection drops and app backgrounding. Tested against a test device, never a real planter.' },
     ],
     screens: [
       'Suello profile screen with settings and help menus',
-      'Suello plant screen with a “Needs more light” badge and sensor readings',
       'Suello plant screen scrolled down: an insight with Done and Remind me later, care tips by topic and the connected planter',
+      'Suello plant screen with a “Needs more light” badge and sensor readings',
     ],
     phone: true,
     featured: true,
