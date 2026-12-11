@@ -114,3 +114,12 @@ The owner asked the same day for the notes, pictures and recruiter read to be im
 - K1 after the amendment: for M4 and M5 the look at rest is compared with a build of the commit where the content milestones ended (served beside :4100 by the orchestrator), not with :4100, because text and pictures changed on purpose in between. For M2 and M3 nothing changes.
 - K11 after the amendment: wording changes belong to the content PRD only. No task of this PRD changes a word.
 - Phones and tablets matter more than the desktop (the owner's words: "we care more about mobile and tablets than desktop but everything should work nicely"). Where a fix has to choose, the touch shapes win and the desktop must still work.
+
+### Added to M3 by the owner, 2026-12-11
+
+> i also noticed on mobile hero opening and closing animation of image is not as smooth as on desktop it kinda flashes rather than moves, is it because mobile has different layout or ?
+
+Cause, from the inventory (rows P1 at lines 204 to 208): in the rail layouts (phones, and short landscape windows) the hero stage is `display: none`, and only the stage's active picture carries the shared name `plate-<slug>`. So a tap on a rail plate has no picture to travel from: the case study's lead fades in alone for 320 ms over the browser's 250 ms fade of the old page, and the way back does the same. The wider layouts travel for 700 ms.
+
+- A8. In the rail layouts a tap on a rail plate makes that plate's picture travel into the case study's lead, and the "All work" link makes it travel back to the same plate on the rail, with the timing and easing the wider layouts already use, in Chromium and WebKit. The rail is at the place the visitor left it when the picture lands. Under reduced motion nothing travels. Browser back and forward stay as they are (no transition; on a phone the browser's own swipe animation plays there).
+- A9. Nothing about the travel on the wider layouts changes (K1, K2).
