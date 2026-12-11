@@ -93,7 +93,7 @@ export const WORK: CaseStudy[] = [
     summary:
       'The marketing site was hard-coded, so every copy change needed a developer deploy. I moved it onto Sanity with a page-builder schema: editors now ship pages, sections, popups, redirects and A/B tests themselves.',
     highlights: [
-      'Replatformed the whole site in about two weeks without a content freeze.',
+      'Moved the whole site onto Sanity CMS in about two weeks without a content freeze.',
       // \u2060 (word joiner) keeps the code from breaking at its hyphen on narrow columns.
       'Set up search engine optimisation (SEO) and answer-engine optimisation: structured FAQ data (JSON-\u2060LD), per-page metadata and clean URLs.',
       'Zero developer deploys for content since launch.',
@@ -188,7 +188,7 @@ export const WORK: CaseStudy[] = [
     slug: 'naitur',
     client: 'Naitur',
     title: 'Naitur',
-    tagline: 'Frontend features for a psilocybin-therapy platform under HIPAA (US health-privacy law).',
+    tagline: 'React frontend features for a psilocybin-therapy platform under HIPAA (US health-privacy law).',
     description: 'Frontend developer on Naitur, a psilocybin-therapy platform under HIPAA: magic-link sign-in, e-signature flows, clinical forms and data tables in React.',
     short: 'HIPAA (US health law), e-signing, magic links',
     period: 'Aug 2023 – Jul 2024',
@@ -200,10 +200,10 @@ export const WORK: CaseStudy[] = [
     summary:
       'Clinics and facilitators run screening, sessions and follow-ups on Naitur. I built features of the responsive frontend: JWT magic-link authentication, multi-party e-signature flows, data tables, export and analytics on HIPAA-compliant infrastructure.',
     highlights: [
-      '100+ facilitators and 15+ clinics onboarded in the platform’s first week.',
       'JWT magic-link authentication and multi-party e-signature flows for consent documents.',
       'Clinical forms (standard scales), response views, data tables and CSV export.',
     ],
+    outcome: '100+ facilitators and 15+ clinics onboarded in the platform’s first week.',
     image: { src: '/images/work/naitur.webp', alt: 'Naitur forms list with the sign-in screen laid over it: standard clinical scales, each with a category and a Send action, and an email field with a Get Sign In Link button', width: 1600, height: 1000 },
     annotations: [
       { x: 89, y: 93.5, title: 'Sign-in without a password', text: 'I built the frontend of the magic-link sign-in: enter an email and get a link carrying a JSON Web Token (JWT). There is no password field on this screen.' },
@@ -257,7 +257,7 @@ export const WORK: CaseStudy[] = [
     slug: 'carcatcher',
     client: 'amondi GmbH',
     title: 'Car Catcher',
-    tagline: 'An online car-auction platform: a React app run from a content management system (CMS).',
+    tagline: 'An online car-auction platform: I built its create-auction flow in React, with content from a content management system (CMS).',
     description: 'Frontend web developer on Car Catcher, an online car-auction platform: I built the create-auction flow in React, run from a content management system.',
     period: 'Apr 2022 – Nov 2022',
     role: 'Frontend web developer',
@@ -267,7 +267,7 @@ export const WORK: CaseStudy[] = [
     summary:
       'car-catcher.de is a used-car auction platform: listings with vehicle data and damage reports, and a step-by-step flow for putting a car up for auction. I built the create-auction flow in React, and the listing screens together with another developer, all from CMS content.',
     highlights: [
-      'The create-auction steps: the vehicle-data form and damage marking on a car diagram.',
+      'Built the create-auction steps: the vehicle-data form and damage marking on a car diagram.',
       'Vehicle listing and auction-list screens from CMS content, built together with another developer.',
     ],
     image: { src: '/images/work/carcatcher.webp', alt: 'car-catcher.de create-auction step 4: a car outline with + markers for damage, and the reported entries below', width: 1600, height: 1000 },
@@ -310,7 +310,7 @@ export const WORK: CaseStudy[] = [
     slug: 'agrivi',
     client: 'Reroot (contract)',
     title: 'Agrivi marketing site',
-    tagline: 'Rebuild of the marketing site of a farm-management SaaS.',
+    tagline: 'WordPress rebuild of the marketing site of a farm-management SaaS.',
     description: 'Web developer on the Agrivi marketing site: a multilingual WordPress rebuild for a farm-management software company, adapting a bought theme to the design.',
     period: 'Jul 2020 – Mar 2021',
     role: 'Web developer (contract)',
