@@ -102,7 +102,7 @@ export const WORK: CaseStudy[] = [
     annotations: [
       { x: 33.5, y: 26, title: 'Hard-coded site, moved in two weeks', text: 'Every line here used to need a developer deploy. I moved the whole site onto Sanity in about two weeks, without a content freeze. Editors have published on their own since launch.' },
       { x: 55, y: 18, title: 'Sections you can reorder and A/B test', text: 'This hero is one of the blocks editors build pages from. Each block is a Sanity schema type with variants, so marketing runs A/B tests, popups and redirects without a developer.' },
-      { x: 61.5, y: 6.5, title: 'Set up for search and answer engines', text: 'I set the site up for search and answer engines: every page in this menu has its own metadata and a clean URL, and the FAQ is published as structured data (JSON-\u2060LD).' },
+      { x: 61.5, y: 6.5, title: 'Set up for search and answer engines', text: 'I gave every page in this menu its own metadata and a clean URL, and published the FAQ as structured data (JSON-\u2060LD).' },
     ],
     screens: [
       'OnCallable page for professionals with four benefits and a map of jobs',
@@ -135,7 +135,7 @@ export const WORK: CaseStudy[] = [
     ],
     image: { src: '/images/work/suello.webp', alt: 'Three Suello app screens: adding a plant, the home screen showing a planter as connected, and a plant’s sensor readings', width: 1600, height: 1000 },
     annotations: [
-      { x: 48.5, y: 18.5, title: 'Sign-in and account flows', text: 'The home screen greets a signed-in user. I built authentication and the account flows in React Native and wired them to the backend.' },
+      { x: 52, y: 18.5, title: 'Sign-in and account flows', text: 'The home screen greets a signed-in user. I built authentication and the account flows in React Native and wired them to the backend.' },
       { x: 95.5, y: 72, title: 'Screens built ahead of the hardware', text: 'I built the app’s screens from the designs, and onboarding with custom animations. The sensor tiles show sample readings: the project ended before a hardware prototype was ready.' },
       { x: 49.5, y: 74, title: 'Bluetooth layer, built from scratch', text: 'I built the Bluetooth Low Energy pairing and device layer. It reconnects and retries after connection drops and app backgrounding. Tested against a test device, never a real planter.' },
     ],
@@ -170,7 +170,7 @@ export const WORK: CaseStudy[] = [
     ],
     image: { src: '/images/work/vetster.webp', alt: 'Vetster For Vets page: a vet at a laptop beside the headline “Practice on your terms” and a Create an account button', width: 1600, height: 1000 },
     annotations: [
-      { x: 88, y: 6.5, title: 'The data behind a vet’s account', text: 'Behind every vet account: the Laravel controllers and PostgreSQL migrations I wrote for user and vet profile data, covering profile fields, onboarding state and account settings.' },
+      { x: 88, y: 6.5, title: 'The data behind a vet’s account', text: 'I wrote the Laravel controllers and PostgreSQL migrations for user and vet profile data: profile fields, onboarding state and account settings.' },
       { x: 58, y: 23, title: 'Seven public pages on a live platform', text: 'I built this page and six more marketing pages from the designs, inside an established codebase with code review and staged releases. The platform has 100k+ app users.' },
       { x: 11.5, y: 45.9, title: 'Vet onboarding in Vue.js', text: 'Onboarding comes after sign-up. I built the vet onboarding, profile and account-settings screens in Vue.js on the live platform. They are not pictured.' },
     ],
