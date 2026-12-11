@@ -48,6 +48,30 @@ describe('glide', () => {
     vi.unstubAllGlobals();
   });
 
+  it('lets a second tap on the link that started the glide go on to its place, while a touch elsewhere stops it', () => {
+    window.dispatchEvent(new Event('scrollend'));
+    const to = vi.fn();
+    vi.stubGlobal('scrollTo', to);
+    document.body.innerHTML = '<a href="#message"><span>Email me</span></a>';
+    const link = document.querySelector('a') as HTMLElement;
+    link.getBoundingClientRect = () => new DOMRect(0, 400, 100, 40);
+    link.addEventListener('click', (e) => {
+      glide(e);
+      e.preventDefault();
+    });
+    link.querySelector('span')?.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+    const touch = (x: number, y: number) => {
+      const t = new Event('touchstart');
+      Object.defineProperty(t, 'touches', { value: [{ clientX: x, clientY: y }] });
+      window.dispatchEvent(t);
+    };
+    touch(50, 420); // the same place again: the link that was there
+    expect(to).not.toHaveBeenCalled();
+    touch(50, 700); // somewhere else: the visitor stops the glide
+    expect(to).toHaveBeenCalledWith({ top: window.scrollY, behavior: 'instant' });
+    vi.unstubAllGlobals();
+  });
+
   it('glides to the top for a bar link to the page already on screen, dropping the hash and keeping the router state', () => {
     window.dispatchEvent(new Event('scrollend'));
     const to = vi.fn();

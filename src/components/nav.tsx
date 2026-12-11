@@ -36,7 +36,11 @@ export function glide(e: MouseEvent) {
     for (const type of TAKE_OVER) removeEventListener(type, stop, true);
     removeEventListener('scrollend', done);
   };
-  const stop = () => {
+  // The same link tapped again soon (its box as it was, in the window) asks for the same place: the glide goes on.
+  const box = link.getBoundingClientRect();
+  const stop = (ev: Event) => {
+    const touch = 'touches' in ev ? (ev as TouchEvent).touches[0] : undefined;
+    if (touch && ev.timeStamp - e.timeStamp < REPEAT && touch.clientX >= box.left && touch.clientX <= box.right && touch.clientY >= box.top && touch.clientY <= box.bottom) return;
     done();
     scrollTo({ top: scrollY, behavior: 'instant' });
   };
