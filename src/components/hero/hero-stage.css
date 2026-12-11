@@ -840,13 +840,15 @@
     .hero[data-plates='count'] :is(.stage-index li, .hero-facts > *) {
       animation: none;
     }
-    /* The rail's plates rise in after the status line, 40 ms apart, ending inside the 1100 ms; only the first four
-       can be on screen. The first only moves (open-grow as a plain shift): its picture is the phone's largest paint
-       and is never held invisible. The switch is the `rail-rise` class on the rail in hero-stage.tsx. */
-    .hero[data-plates='count'] .rail-rise li:nth-child(-n + 4) {
+    /* The rail's plates rise in after the status line, 40 ms apart, ending inside the 1100 ms. Only the plates on
+       screen when the opening starts take part: opening.ts marks them data-seen, so plates off to the side join only
+       where the window is wide enough to show them, and none do where the rail starts below the window. The first
+       only moves (open-grow as a plain shift): its picture is the phone's largest paint and is never held invisible.
+       The switch is the `rail-rise` class on the rail in hero-stage.tsx. */
+    .hero[data-plates='count'] .rail-rise li[data-seen] {
       animation: open-rise calc(440 * var(--t)) var(--ease-out) calc((560 + var(--i) * 40) * var(--t)) backwards;
     }
-    .hero[data-plates='count'] .rail-rise li:first-child {
+    .hero[data-plates='count'] .rail-rise li[data-seen]:first-child {
       --open-x: 0px;
       --open-y: 0.75rem;
       --open-s: 1;

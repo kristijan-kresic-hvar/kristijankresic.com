@@ -16,7 +16,8 @@ export const OPENING_WAIT = 1000;
  * rest of the hero back, and tells the CSS where the centred tile sits relative to the stage.
  * Then one of two things brings the rest in, marked by `data-plates`:
  *   "count"  the plate images are loaded (or there is no stage at this width): the full sequence
- *            runs for `ms`, always at full speed
+ *            runs for `ms`, always at full speed (in the rail layouts only the plates marked
+ *            `data-seen`, the ones on screen as it starts, take part)
  *   "late"   they were not loaded within `wait`: no count, the rest just rises in over half of `ms`
  * It ends by setting `data-opening="done"`, at once on the first click, key or scroll.
  * A layout whose CSS timeline is shorter than `ms` (phones) says so itself, as `--open-ms` on the hero.
@@ -61,6 +62,10 @@ export function startOpening(key: string, ms: number, wait: number): void {
     timer = setTimeout(end, how === 'count' ? length : length / 2);
   };
   for (const type of skips) addEventListener(type, end, { capture: true, passive: true });
+  for (const li of root.querySelectorAll<HTMLElement>('.rail-rise li')) {
+    const box = li.getBoundingClientRect();
+    if (box.right > 0 && box.left < innerWidth && box.bottom > 0 && box.top < innerHeight) li.dataset.seen = '';
+  }
   root.dataset.opening = 'play';
 
   const images = staged ? Array.from(root.querySelectorAll<HTMLImageElement>('.stage-face img')) : [];

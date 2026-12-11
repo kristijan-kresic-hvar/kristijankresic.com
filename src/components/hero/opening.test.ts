@@ -149,6 +149,20 @@ describe('startOpening', () => {
     vi.unstubAllGlobals();
   });
 
+  it('marks only the rail plates on screen as it starts, so the rest never animate out of sight', () => {
+    vi.stubGlobal('innerWidth', 390);
+    vi.stubGlobal('innerHeight', 844);
+    const at = (left: number, top: number) => ({ left, top, right: left + 260, bottom: top + 180 }) as DOMRect;
+    const boxes = [at(16, 500), at(330, 500), at(646, 500), at(16, 900), at(-300, 500)];
+    hero()?.insertAdjacentHTML('beforeend', `<ol class="rail-rise">${'<li></li>'.repeat(boxes.length)}</ol>`);
+    const items = Array.from(document.querySelectorAll<HTMLElement>('.rail-rise li'));
+    items.forEach((li, i) => vi.spyOn(li, 'getBoundingClientRect').mockReturnValue(boxes[i] as DOMRect));
+    startOpening(OPENING_KEY, OPENING_MS, OPENING_WAIT);
+    // in full, peeking at the right edge, off to the right, below the window, off to the left
+    expect(items.map((li) => li.hasAttribute('data-seen'))).toEqual([true, true, false, false, false]);
+    vi.unstubAllGlobals();
+  });
+
   it('still works as the standalone text the page inlines', () => {
     // The page runs this function from its source text before React loads, so it cannot lean on imports.
     // eslint-disable-next-line @typescript-eslint/no-implied-eval -- evaluating our own function source is the point of the test
