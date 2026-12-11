@@ -251,7 +251,7 @@ export function HeroStage({ studies }: { studies: CaseStudy[] }) {
       </p>
 
       {/* The rail only scrolls on phones, and there the project it has scrolled to is the current one. */}
-      <ol ref={rail} className="stage-index" onScroll={(e) => pick(plateAt(e.currentTarget, e.currentTarget.scrollLeft))}>
+      <ol ref={rail} className="stage-index rail-rise" onScroll={(e) => pick(plateAt(e.currentTarget, e.currentTarget.scrollLeft))}>
         {studies.map((study, i) => (
           <li key={study.slug} style={{ '--i': i } as CSSProperties}>
             <Link

@@ -840,6 +840,18 @@
     .hero[data-plates='count'] :is(.stage-index li, .hero-facts > *) {
       animation: none;
     }
+    /* The rail's plates rise in after the status line, 40 ms apart, ending inside the 1100 ms; only the first four
+       can be on screen. The first only moves (open-grow as a plain shift): its picture is the phone's largest paint
+       and is never held invisible. The switch is the `rail-rise` class on the rail in hero-stage.tsx. */
+    .hero[data-plates='count'] .rail-rise li:nth-child(-n + 4) {
+      animation: open-rise calc(440 * var(--t)) var(--ease-out) calc((560 + var(--i) * 40) * var(--t)) backwards;
+    }
+    .hero[data-plates='count'] .rail-rise li:first-child {
+      --open-x: 0px;
+      --open-y: 0.75rem;
+      --open-s: 1;
+      animation-name: open-grow;
+    }
   }
   .hero[data-opening='play'] :is(.hero-status, .hero-action) {
     animation: open-fade calc(420 * var(--t)) var(--ease-standard) calc(560 * var(--t)) backwards;
