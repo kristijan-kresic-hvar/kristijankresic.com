@@ -138,3 +138,5 @@ Today the rail layouts switch the rise off for the rail's items during the openi
 - A12. The stagger does not cost speed: the speed milestone measures the phone LCP with and without it. If the rail's first picture is the LCP element and the stagger delays it by more than 100 ms, the first plate keeps its place in the stagger by movement only (it is painted from the start), and both numbers go to the owner.
 
 The owner on A11 and A12: "if it hurts lcp too bad, dont do it then". So the order of fallbacks in A12 is: the stagger as designed if it costs 100 ms of phone LCP or less; else the first plate by movement only; and if that still costs more than 100 ms, the stagger is taken out again and the rail stays as it was. The numbers go to the owner in every case.
+
+The owner, asked whether 100 ms is the right line: "stricter". The line in A12 is now 50 ms of phone LCP, taken as the median of five Lighthouse runs with the stagger against the median of five without it. A smaller line would sit inside the run-to-run spread of the measurement.
