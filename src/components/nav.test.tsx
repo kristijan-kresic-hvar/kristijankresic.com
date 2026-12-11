@@ -48,6 +48,23 @@ describe('glide', () => {
     vi.unstubAllGlobals();
   });
 
+  it('glides to the top for a bar link to the page already on screen, dropping the hash and keeping the router state', () => {
+    window.dispatchEvent(new Event('scrollend'));
+    const to = vi.fn();
+    vi.stubGlobal('scrollTo', to);
+    history.replaceState({ __NA: true, tree: 'about' }, '', '/about/#x');
+    document.body.innerHTML = '<header><a href="/about/"><span>About</span></a></header>';
+    const e = new MouseEvent('click', { bubbles: true, cancelable: true });
+    document.querySelector('span')?.addEventListener('click', glide);
+    document.querySelector('span')?.dispatchEvent(e);
+    expect(e.defaultPrevented).toBe(true);
+    expect(to).toHaveBeenCalledWith({ top: 0 });
+    expect(document.documentElement.dataset.glide).toBe('');
+    expect(location.pathname + location.hash).toBe('/about/');
+    expect(history.state).toEqual({ __NA: true, tree: 'about' });
+    vi.unstubAllGlobals();
+  });
+
   it('leaves links to other pages alone, so the router and the restore on Back stay instant', () => {
     click('<a href="/about/"><span>About</span></a>');
     expect(document.documentElement.dataset.glide).toBeUndefined();

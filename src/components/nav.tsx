@@ -16,13 +16,17 @@ const LINKS = [
 const TAKE_OVER = ['wheel', 'touchstart', 'keydown'];
 
 /**
- * Click listener (capture, on the document) that lets the scroll an in-page link starts glide:
+ * Click listener (capture, on the document) that lets the scroll an in-page link starts glide, and
+ * glides to the top for a bar link to the page already on screen:
  * `html[data-glide]` turns smooth scrolling on in globals.css. It is removed in the next task;
  * the glide already under way keeps going, and a scroll restore on reload or Back stays instant.
  * The history entry the jump adds gets the router's state of the page it was made on.
  */
 export function glide(e: MouseEvent) {
-  if (!(e.target instanceof Element) || !e.target.closest('a[href^="#"]')) return;
+  const link = e.target instanceof Element ? e.target.closest('a') : null;
+  // A bar link to the page already on screen (the name on the landing, About on About) glides it to its top.
+  const here = link?.closest('header') && !link.target && link.hash === '' && link.origin + link.pathname === location.origin + location.pathname;
+  if (!link || !(here || link.matches('a[href^="#"]'))) return;
   const html = document.documentElement;
   const state: unknown = history.state;
   html.dataset.glide = '';
@@ -38,6 +42,11 @@ export function glide(e: MouseEvent) {
   };
   for (const type of TAKE_OVER) addEventListener(type, stop, { capture: true, passive: true });
   addEventListener('scrollend', done);
+  if (here) {
+    e.preventDefault(); // the router would leave the page where it is
+    history.replaceState(history.state, '', location.pathname + location.search);
+    scrollTo({ top: 0 }); // smooth through html[data-glide], at once under reduced motion
+  }
   setTimeout(() => {
     delete html.dataset.glide;
     // The jump's new history entry has no router state, so Back to it from another page made Next.js
