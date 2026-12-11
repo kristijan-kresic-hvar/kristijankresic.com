@@ -241,7 +241,8 @@ export function measure(o) {
       for (const x of all) bySize.set(x.fs, (bySize.get(x.fs) || 0) + x.t.nodeValue.length);
       const main = [...bySize].sort((p, q) => q[1] - p[1])[0];
       const own = main ? all.filter((x) => x.fs === main[0]) : [];
-      const chars = own.reduce((s, x) => s + x.t.nodeValue.replace(/\s+/g, ' ').length, 0);
+      // Zero-width characters (the word joiner in US-East) take no room on the line.
+      const chars = own.reduce((s, x) => s + x.t.nodeValue.replace(/\s+/g, ' ').replace(/[\u200B-\u200D\u2060\uFEFF]/g, '').length, 0);
       if (!own.length || chars < 60 || own[0].fs > 21) continue;
       const m = measureFault(lineStats(own.flatMap((x) => x.rects), chars, own[0].fs / 2));
       if (m) say('V5', b, m, 'measure');
