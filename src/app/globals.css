@@ -2123,12 +2123,16 @@ html:has(.lightbox[open]) {
     mix-blend-mode: screen;
   }
   .cs-next:is(:hover, :focus-visible) .cs-next-plate {
-    --sweep: 130%;
     border-color: var(--color-accent);
-    /* Leaving has no transition for the band, so it resets out of sight instead of sweeping back. */
-    transition:
-      border-color var(--duration-normal) var(--ease-standard) 400ms,
-      --sweep 1200ms var(--ease-standard) 600ms;
+    transition: border-color var(--duration-normal) var(--ease-standard) 400ms;
+  }
+  /* The band moves on the layers that draw it: with a registered property in the plate's own list, WebKit
+     showed the edge lit all through its 400 ms wait. Leaving has no transition for the band, so it resets
+     out of sight instead of sweeping back. */
+  .cs-next:is(:hover, :focus-visible) .cs-next-plate::before,
+  .cs-next:is(:hover, :focus-visible) .cs-next-plate::after {
+    --sweep: 130%;
+    transition: --sweep 1200ms var(--ease-standard) 600ms;
   }
 }
 /* Under 1024 the plate sits below the name and a long name would wrap the arrow onto a line of its
