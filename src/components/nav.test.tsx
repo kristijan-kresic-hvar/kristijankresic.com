@@ -34,6 +34,20 @@ describe('glide', () => {
     expect(history.state).toEqual({ __NA: true, tree: 'page' });
   });
 
+  it('stops the glide where it is when the visitor wheels, and leaves the wheel alone once it has ended', () => {
+    window.dispatchEvent(new Event('scrollend')); // ends the glides of the tests above, which never scrolled
+    const to = vi.fn();
+    vi.stubGlobal('scrollTo', to);
+    click('<a href="#message"><span>Email me</span></a>');
+    window.dispatchEvent(new Event('wheel'));
+    expect(to).toHaveBeenCalledWith({ top: window.scrollY, behavior: 'instant' });
+    click('<a href="#message"><span>Email me</span></a>');
+    window.dispatchEvent(new Event('scrollend'));
+    window.dispatchEvent(new Event('wheel'));
+    expect(to).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
+  });
+
   it('leaves links to other pages alone, so the router and the restore on Back stay instant', () => {
     click('<a href="/about/"><span>About</span></a>');
     expect(document.documentElement.dataset.glide).toBeUndefined();

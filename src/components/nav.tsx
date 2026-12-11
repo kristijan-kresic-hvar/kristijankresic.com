@@ -12,6 +12,9 @@ const LINKS = [
   { href: PROFILE.cv.frontend, label: 'CV', always: false },
 ];
 
+/** Inputs that end a glide under way. */
+const TAKE_OVER = ['wheel', 'touchstart', 'keydown'];
+
 /**
  * Click listener (capture, on the document) that lets the scroll an in-page link starts glide:
  * `html[data-glide]` turns smooth scrolling on in globals.css. It is removed in the next task;
@@ -23,6 +26,18 @@ export function glide(e: MouseEvent) {
   const html = document.documentElement;
   const state: unknown = history.state;
   html.dataset.glide = '';
+  // A wheel, touch or key during the glide is the visitor taking over; both engines would carry their smooth scroll on.
+  // shortcut: a jump that does not scroll sends no scrollend, so these wait for the next input, where scrolling to the place the page is already at changes nothing.
+  const done = () => {
+    for (const type of TAKE_OVER) removeEventListener(type, stop, true);
+    removeEventListener('scrollend', done);
+  };
+  const stop = () => {
+    done();
+    scrollTo({ top: scrollY, behavior: 'instant' });
+  };
+  for (const type of TAKE_OVER) addEventListener(type, stop, { capture: true, passive: true });
+  addEventListener('scrollend', done);
   setTimeout(() => {
     delete html.dataset.glide;
     // The jump's new history entry has no router state, so Back to it from another page made Next.js
