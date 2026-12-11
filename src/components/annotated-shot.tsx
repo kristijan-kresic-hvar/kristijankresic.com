@@ -3,7 +3,7 @@
 import { getImageProps } from 'next/image';
 import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, ViewTransition } from 'react';
 import { lookedAt, plateMorph } from '@/components/plate';
-import { cameBack, transitioning } from '@/lib/arrival';
+import { cameBack, transitioning, whileRestoring } from '@/lib/arrival';
 import { OPEN_LEAD } from '@/components/screens';
 import type { Annotation } from '@/content/work';
 
@@ -151,13 +151,22 @@ export function AnnotatedShot({
   const track = useRef(() => {});
   const pic = useRef<HTMLImageElement>(null);
   const [ready, setReady] = useState(false);
-  /** Reached by Back or Forward: the markers and lines were seen already and stand at rest. */
-  const [still] = useState(cameBack);
+  /** Reached by Back or Forward, or a reload that put back a place down the page: the markers and lines were seen already and stand at rest. */
+  const [still, setStill] = useState(cameBack);
   /** True only while hydrating server HTML: the inline script must not be rendered on the client. */
   const fromServer = useSyncExternalStore(
     noop,
     () => false,
     () => true,
+  );
+
+  // A reload at the top has no place to put back and plays the entrance; part-way down it was seen.
+  useIsoLayoutEffect(
+    () =>
+      whileRestoring(() => {
+        if (scrollY > 0) setStill(true);
+      }),
+    [],
   );
 
   // Tell the hero which project to open on when the visitor goes back.

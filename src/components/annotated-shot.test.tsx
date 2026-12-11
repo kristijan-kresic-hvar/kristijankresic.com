@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { AnnotatedShot, currentAt, GAP, hitArea, jumpTo, PINNED, SIDE } from './annotated-shot';
 import { readFileSync } from 'node:fs';
 import { renderToString } from 'react-dom/server';
@@ -303,5 +303,69 @@ describe('marker arrival', () => {
     expect(frames).toContain('transform: scale(0.7)');
     expect(frames).not.toMatch(/(^|[\s;{])scale:/);
     expect(css).toMatch(/\.marker:not\(\.marker-static\)\[data-active='true'\] \{\n {2}scale: 1\.15;/);
+  });
+});
+
+describe('markers at rest on a return', () => {
+  const shot = () => {
+    const { container, unmount } = render(<AnnotatedShot src="/x.webp" alt="shot" width={1600} height={1000} annotations={annotations} />);
+    return { el: container.querySelector('.shot') as HTMLElement, unmount };
+  };
+  const load = (type: string, y: number) => {
+    vi.stubGlobal('performance', { getEntriesByType: () => [{ type }], now: () => 0 });
+    vi.stubGlobal('scrollY', y);
+  };
+
+  it('stand at rest after Back or Forward, and play on the next arrival by a click', () => {
+    dispatchEvent(new PopStateEvent('popstate'));
+    let s = shot();
+    expect(s.el).toHaveAttribute('data-still');
+    s.unmount();
+    document.body.click();
+    s = shot();
+    expect(s.el).not.toHaveAttribute('data-still');
+    s.unmount();
+  });
+
+  it('stand at rest on a reload that puts back a place down the page, and play on one at the top or a first visit', () => {
+    // a link or a typed address part-way down (a #hash) is a first look
+    load('navigate', 270);
+    let s = shot();
+    expect(s.el).not.toHaveAttribute('data-still');
+    s.unmount();
+
+    // a reload at the top: nothing to put back
+    load('reload', 0);
+    s = shot();
+    expect(s.el).not.toHaveAttribute('data-still');
+    s.unmount();
+
+    // a reload already at its place when scripts run (Chromium)
+    load('reload', 270);
+    s = shot();
+    expect(s.el).toHaveAttribute('data-still');
+    s.unmount();
+
+    // a reload that paints the top and then jumps to its place (WebKit)
+    load('reload', 0);
+    s = shot();
+    vi.stubGlobal('scrollY', 270);
+    act(() => {
+      dispatchEvent(new Event('scroll'));
+    });
+    expect(s.el).toHaveAttribute('data-still');
+    s.unmount();
+
+    // once the visitor has touched the page, a scroll is theirs
+    load('reload', 0);
+    s = shot();
+    dispatchEvent(new Event('touchstart'));
+    vi.stubGlobal('scrollY', 270);
+    act(() => {
+      dispatchEvent(new Event('scroll'));
+    });
+    expect(s.el).not.toHaveAttribute('data-still');
+    s.unmount();
+    vi.unstubAllGlobals();
   });
 });

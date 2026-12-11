@@ -2,15 +2,12 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
+import { whileRestoring } from '@/lib/arrival';
 
 /** Pixels a block must be inside the window before it is revealed. Small enough that the last block on a page gets there. */
 const INSIDE = 64;
 /** Milliseconds between blocks that arrive together, so a row comes in one after another. */
 const STAGGER = 90;
-/** Inputs that mean the visitor is moving the page themselves. */
-const INPUTS = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
-/** Set by the first of those inputs on this document; from then on every scroll is the visitor's. */
-let touched = false;
 
 /**
  * Hides every `.rise` block that is still below the window and reveals each one once, when it
@@ -47,30 +44,15 @@ export function armReveals(): () => void {
     el.dataset.wait = '';
     watcher.observe(el);
   }
-  // A scroll on a reload or history load before any wheel, touch, key or pointer input is the browser
-  // putting back the saved place (WebKit paints the top first and jumps at load): what lands in view was seen.
-  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-  const restoring = !touched && (nav?.type === 'reload' || nav?.type === 'back_forward');
-  const showLanded = () => {
+  // A restored place on a reload or history load: what lands in view was seen.
+  const stop = whileRestoring(() => {
     for (const el of document.querySelectorAll<HTMLElement>('.rise[data-wait]')) {
       if (el.getBoundingClientRect().top >= innerHeight) continue;
       delete el.dataset.wait;
       watcher.unobserve(el);
       for (const run of el.getAnimations({ subtree: true })) run.finish();
     }
-  };
-  const onInput = () => {
-    touched = true;
-    stop();
-  };
-  const stop = () => {
-    removeEventListener('scroll', showLanded);
-    for (const type of INPUTS) removeEventListener(type, onInput, true);
-  };
-  if (restoring) {
-    addEventListener('scroll', showLanded, { passive: true });
-    for (const type of INPUTS) addEventListener(type, onInput, { capture: true, passive: true });
-  }
+  });
   return () => {
     stop();
     watcher.disconnect();
