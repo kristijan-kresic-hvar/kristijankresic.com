@@ -106,3 +106,11 @@ Measured with Lighthouse 13 on the production build (`npm run build`, then http:
 - Z1. `npm run check` exits 0. The quick layout sweep passes with only accepted findings.
 - Z2. Final critic over the whole phase: every criterion above, on its own measurements and not on the implementers' records.
 - Z3. `.gauntlet/open-facts.md` holds every question for the owner that this pass raised.
+
+## Amendment, 2026-12-11 (after the owner widened the job)
+
+The owner asked the same day for the notes, pictures and recruiter read to be improved too (`docs/prd-content-pass.md`, phase 8). Order of work: M2 and M3 of this PRD, then M1 and M2 of the content PRD, then M4 here (speed, with the pictures final), then M3 of the content PRD, then M5 and Finish here.
+
+- K1 after the amendment: for M4 and M5 the look at rest is compared with a build of the commit where the content milestones ended (served beside :4100 by the orchestrator), not with :4100, because text and pictures changed on purpose in between. For M2 and M3 nothing changes.
+- K11 after the amendment: wording changes belong to the content PRD only. No task of this PRD changes a word.
+- Phones and tablets matter more than the desktop (the owner's words: "we care more about mobile and tablets than desktop but everything should work nicely"). Where a fix has to choose, the touch shapes win and the desktop must still work.
