@@ -817,7 +817,14 @@ body {
 .cf-note[aria-invalid='true'] {
   border-bottom-color: var(--color-accent-text);
 }
-.cf-errors p,
+/* The blanks' errors stand inside the sentence, so they drop its weight and tracking. */
+.cf-errors,
+.cf-errors > * {
+  display: block;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.cf-errors > *,
 .cf-failed p {
   margin-top: 0.5rem;
   font-size: 0.875rem;
@@ -920,16 +927,17 @@ body {
     overflow-wrap: anywhere;
   }
   .end-where,
-  .cf-errors p,
+  .cf-errors > *,
   .cf-failed p {
     font-size: var(--text-phone-body);
   }
+  /* Margins, not a gap: an empty error row must take no space. */
   .cf-say {
     display: grid;
-    gap: 1.25rem;
     line-height: 1.4;
   }
   .cf-part {
+    margin-top: 1.25rem;
     display: grid;
     gap: 0.5rem;
     font-size: 0.875rem;

@@ -116,6 +116,31 @@ describe('ContactForm', () => {
     expect(screen.getByRole('textbox', { name: 'I’m your name' })).toHaveAccessibleDescription('Add your name.');
   });
 
+  it('renders each blank’s error once, in its own alert, in the grid row under its blank', () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const { container } = render(<ContactForm />);
+    fireEvent.change(screen.getByRole('textbox', { name: 'Reach me at your email' }), { target: { value: 'ana@' } });
+    send();
+    expect(fetchMock).not.toHaveBeenCalled();
+    const sentence = container.querySelector('.cf-say');
+    for (const [text, field, row] of [
+      ['Add your name.', 'I’m your name', '3'],
+      ['Add a full email address, such as name@example.com.', 'Reach me at your email', '7'],
+    ] as const) {
+      const error = screen.getByText(text);
+      const alert = error.closest('[role="alert"]');
+      expect(screen.getAllByText(text)).toHaveLength(1);
+      expect(alert).toHaveTextContent(new RegExp(`^${text.replace(/\./g, '\\.')}$`));
+      expect(alert).toHaveStyle({ gridRow: row });
+      expect(sentence).toContainElement(error);
+      expect(screen.getByRole('textbox', { name: field })).toHaveAccessibleDescription(text);
+    }
+    expect(screen.getAllByText('Write a few words about what you need.')).toHaveLength(1);
+    expect(sentence).not.toHaveTextContent(/what you need/);
+    expect(screen.getByRole('textbox', { name: 'I’m your name' })).toHaveFocus();
+  });
+
   it.each([
     ['the service fails', () => reply(502, { ok: false, error: 'send_failed' }), /did not go through/],
     ['the network is down', () => Promise.reject(new TypeError('Failed to fetch')), /did not go through/],

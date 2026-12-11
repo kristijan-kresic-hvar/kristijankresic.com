@@ -157,16 +157,14 @@ export function ContactForm() {
           />
           <span className="cf-stop">.</span>
         </span>
+        {/* One alert per blank, rendered once: below the sentence it reads as a list; on a phone the
+            sentence's grid puts each one in the row under its own blank (rows 3, 5, 7). */}
+        {['name', 'intent', 'email'].map((name, i) => (
+          <span key={name} role="alert" className="cf-errors" style={{ gridRow: 3 + 2 * i }}>
+            {invalid.includes(name) && <span id={`cf-${name}-error`}>{FIELD_ERRORS[name]}</span>}
+          </span>
+        ))}
       </p>
-      <div role="alert" className="cf-errors">
-        {invalid
-          .filter((name) => name !== 'message')
-          .map((name) => (
-            <p key={name} id={`cf-${name}-error`}>
-              {FIELD_ERRORS[name] ?? 'Check this field.'}
-            </p>
-          ))}
-      </div>
       <label htmlFor="cf-message" className="cf-ask">
         What do you need?
       </label>
