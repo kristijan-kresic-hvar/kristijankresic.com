@@ -3,7 +3,7 @@
 import { getImageProps } from 'next/image';
 import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, ViewTransition } from 'react';
 import { lookedAt, plateMorph } from '@/components/plate';
-import { cameBack } from '@/lib/arrival';
+import { cameBack, transitioning } from '@/lib/arrival';
 import { OPEN_LEAD } from '@/components/screens';
 import type { Annotation } from '@/content/work';
 
@@ -246,6 +246,11 @@ export function AnnotatedShot({
       if (was && !mq.matches) setCurrent(null);
       was = mq.matches;
       if (!mq.matches || held.current !== null || !pin.current) return;
+      // Arriving by a page transition the first note lights once the page is there, not under the transition.
+      if (transitioning()) {
+        later();
+        return;
+      }
       setCurrent(currentAt(annotations.map((_, i) => head(i)), pin.current.getBoundingClientRect().bottom, window.innerHeight));
     };
     function later() {

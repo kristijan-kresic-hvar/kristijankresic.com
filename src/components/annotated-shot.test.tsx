@@ -179,6 +179,19 @@ describe('AnnotatedShot on touch and narrow screens', () => {
     expect(screen.getByRole('button', { name: '1. Search' })).toHaveAttribute('data-active', 'true');
   });
 
+  it('where the picture pins, lights the first note only once the page transition is over', async () => {
+    const mm = vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({ matches: query === PINNED, media: query }) as MediaQueryList);
+    let moving = true;
+    const vt = vi.spyOn(document.documentElement, 'matches').mockImplementation((sel) => sel === ':active-view-transition' && moving);
+    render(<AnnotatedShot src="/x.webp" alt="shot" width={1600} height={1000} annotations={annotations} />);
+    await new Promise((r) => requestAnimationFrame(r));
+    expect(document.getElementById('callout-0')).not.toHaveAttribute('aria-current');
+    moving = false;
+    await waitFor(() => expect(document.getElementById('callout-0')).toHaveAttribute('aria-current', 'true'));
+    vt.mockRestore();
+    mm.mockRestore();
+  });
+
   it('drops the pair the scroll lit when a rotation takes the page out of the pinned layout', async () => {
     let pinned = true;
     const mm = vi.spyOn(window, 'matchMedia').mockImplementation(

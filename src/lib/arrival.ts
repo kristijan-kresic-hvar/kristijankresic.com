@@ -18,3 +18,15 @@ if (typeof window !== 'undefined') {
  * entrances at rest at once (S4, S8): the visitor has seen them already.
  */
 export const cameBack = () => traversed;
+
+/**
+ * True while a page transition is on screen. Something that lights or moves on arrival waits for its
+ * end, so it is not hidden under the transition's layer. False where the selector is unknown.
+ */
+export function transitioning() {
+  try {
+    return document.documentElement.matches(':active-view-transition');
+  } catch {
+    return false;
+  }
+}
