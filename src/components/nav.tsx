@@ -46,22 +46,36 @@ export function glide(e: MouseEvent) {
   });
 }
 
+/** Box of the link last clicked: the one that started a page transition, if one runs. */
+let started: DOMRect | undefined;
+
 /**
  * Click listener (capture, on the document) that hands a click taken by a page transition to the
  * link under the pointer. The transition's layer covers the page then, and the bar is its own
  * layer arriving on About, so the click lands on the document and the visitor's choice was lost.
  * The bar wins where it is; an open dialog covers the page; a block still waiting to rise is unseen.
+ * Only a link to a page or a place is handed the click, never one that opens a new tab, a file or the
+ * lightbox. The tap on the link that started the transition, repeated while it runs, does nothing.
  */
 export function navThrough(e: MouseEvent) {
-  if (e.target !== document.documentElement && e.target !== document.body) return;
+  const html = document.documentElement;
   // A hidden link (the CV on phones) has an empty box at 0,0.
-  const under = (el: Element) => {
-    const r = el.getBoundingClientRect();
-    return r.width > 0 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-  };
+  const under = (r: DOMRect) => r.width > 0 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+  // It was answered, and what the arriving page shows there (a study's lead, which opens the lightbox) was not asked for.
+  if (started && under(started) && CSS.supports('selector(:active-view-transition)') && html.matches(':active-view-transition')) {
+    e.preventDefault();
+    e.stopPropagation();
+    return;
+  }
+  if (e.target !== html && e.target !== document.body) {
+    started = e.target instanceof Element ? e.target.closest('a[href]')?.getBoundingClientRect() : undefined;
+    return;
+  }
   const bar = document.querySelector('.site-nav');
-  const scope = document.querySelector('dialog[open]') ?? (bar && under(bar) ? bar : document);
-  const link = [...scope.querySelectorAll<HTMLElement>('a[href]')].find((a) => !a.closest('[data-wait]') && under(a));
+  const scope = document.querySelector('dialog[open]') ?? (bar && under(bar.getBoundingClientRect()) ? bar : document);
+  const link = [...scope.querySelectorAll<HTMLElement>('a:is([href^="/"], [href^="#"]):not([target], [download])')].find(
+    (a) => !a.closest('[data-wait]') && under(a.getBoundingClientRect()),
+  );
   link?.click();
 }
 

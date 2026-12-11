@@ -65,9 +65,16 @@ describe('navThrough', () => {
     name.addEventListener('click', other);
     about.addEventListener('click', followed);
     document.addEventListener('click', navThrough, true);
-    return { followed, other, about };
+    // jsdom knows no view transitions: the page stands still unless a test says one runs.
+    vi.stubGlobal('CSS', { supports: () => true });
+    const vt = vi.spyOn(document.documentElement, 'matches').mockReturnValue(false);
+    return { followed, other, about, vt };
   }
-  afterEach(() => document.removeEventListener('click', navThrough, true));
+  afterEach(() => {
+    document.removeEventListener('click', navThrough, true);
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
 
   it('gives a click that a page transition took off the bar to the link under the pointer', () => {
     const { followed, other } = setUp();
@@ -113,5 +120,48 @@ describe('navThrough', () => {
     expect(other).not.toHaveBeenCalled();
     about.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 620, clientY: 30 }));
     expect(followed).toHaveBeenCalledTimes(1);
+  });
+
+  it('hands such a click only to a link to a page or a place, never to one that opens a tab, a file or the lightbox', () => {
+    setUp();
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      '<main><a class="lead-open" href="/images/work/a.webp" target="_blank">Lead</a><a href="/cv.pdf" download>CV</a><a href="mailto:a@b.c">Mail</a></main>',
+    );
+    const opened = vi.fn((e: Event) => e.preventDefault());
+    for (const a of document.querySelectorAll<HTMLElement>('main a')) {
+      a.getBoundingClientRect = () => DOMRect.fromRect({ x: 0, y: 300, width: 400, height: 100 });
+      a.addEventListener('click', opened);
+    }
+    document.documentElement.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 150, clientY: 350 }));
+    expect(opened).not.toHaveBeenCalled();
+  });
+
+  it('lets the tap that started a page transition, repeated while it runs, do nothing on the arriving page', () => {
+    const { followed, vt } = setUp();
+    const next = document.createElement('a');
+    next.href = '/work/b/';
+    next.getBoundingClientRect = () => DOMRect.fromRect({ x: 0, y: 300, width: 400, height: 200 });
+    next.addEventListener('click', (e) => e.preventDefault());
+    document.body.append(next);
+    next.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 200, clientY: 400 }));
+    // The arriving study's lead now lies there, and the transition runs.
+    next.replaceWith(Object.assign(document.createElement('a'), { className: 'lead-open', href: '/images/work/b.webp' }));
+    const lead = document.querySelector('.lead-open') as HTMLElement;
+    lead.getBoundingClientRect = () => DOMRect.fromRect({ x: 0, y: 250, width: 400, height: 300 });
+    const opened = vi.fn((e: Event) => e.preventDefault());
+    lead.addEventListener('click', opened);
+    vt.mockReturnValue(true);
+    const again = new MouseEvent('click', { bubbles: true, cancelable: true, clientX: 200, clientY: 400 });
+    lead.dispatchEvent(again);
+    expect(opened).not.toHaveBeenCalled();
+    expect(again.defaultPrevented).toBe(true);
+    // Elsewhere the click is the visitor's: the bar's About is still handed its click.
+    document.documentElement.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 620, clientY: 30 }));
+    expect(followed).toHaveBeenCalledTimes(1);
+    // Once the transition is over the same place is the arriving page's again.
+    vt.mockReturnValue(false);
+    lead.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 200, clientY: 400 }));
+    expect(opened).toHaveBeenCalledTimes(1);
   });
 });
