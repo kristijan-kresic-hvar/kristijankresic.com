@@ -123,3 +123,7 @@ Cause, from the inventory (rows P1 at lines 204 to 208): in the rail layouts (ph
 
 - A8. In the rail layouts a tap on a rail plate makes that plate's picture travel into the case study's lead, and the "All work" link makes it travel back to the same plate on the rail, with the timing and easing the wider layouts already use, in Chromium and WebKit. The rail is at the place the visitor left it when the picture lands. Under reduced motion nothing travels. Browser back and forward stay as they are (no transition; on a phone the browser's own swipe animation plays there).
 - A9. Nothing about the travel on the wider layouts changes (K1, K2).
+
+The owner, asked which motion he meant: "i mean the animation of screenshot when you go back and forth". So A8 is the one.
+
+- A10. Browser back and forward between the landing and a case study (the back button, not only the "All work" link): tried once in Q4. If the picture can travel there with a small change, without playing on top of the browser's own swipe animation (`hasUAVisualTransition` on the popstate event says when the browser has already animated) and with the scroll place of A5 kept, it does, in every layout. If not, back and forward stay an instant swap, the reason goes to `.gauntlet/motion/owner-look.md` with what was tried, and A10 counts as met by that record.
