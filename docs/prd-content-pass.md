@@ -13,6 +13,8 @@ Later the same day:
 
 > it is important that everything is profesional and production ready before publishing.
 
+> also add a step of checking if we need to prolongue case studies or current lenght and information are enough for HR's I am leaning toward its enough, but want to hear your opinion. Are our case studies too short ?
+
 Speed, Lighthouse and motion are phase 7. This phase covers the rest: the notes, the pictures, what a recruiter gets and how fast, and a sweep of every page on every screen for anything broken.
 
 Launch date: the LinkedIn post goes out on Tuesday 2026-12-15. Everything here is finished and pushed by Sunday 2026-12-13.
@@ -70,6 +72,7 @@ Notes and lead pictures are judged together, because a note can only point at wh
 - H4. Highlights lead with what he did and end with the result; within a study the strongest comes first. Jargon a recruiter would not know is explained once or replaced, without losing the term a hiring developer searches for.
 - H5. The CV PDF and the site agree on every role, period, title and number. If this phase changes a line the CV repeats, the CV source changes with it and the PDF is rebuilt.
 - H6. Titles, descriptions, share images and JSON-LD still agree with the pages after the changes (the SEO checks of the proof pass still hold).
+- H8. Length check: `.gauntlet/content/recruiter.md` says for each case study whether its length and information are enough, judged by the questions the two readers ask. A recruiter: what the product was, his role, when, the stack, the result. A hiring developer: the size of the team and his part in it, what he built, the hardest part or the decision he made, the result. The default is that the current length stays (the owner leans that way). A study is lengthened only where one of these questions has no answer on the page and the owner's facts hold the answer, and then by one sentence in an existing field. A question the facts cannot answer goes to `.gauntlet/open-facts.md`; no study grows a new section.
 - H7. Facts a recruiter looks for that the site does not have (availability, notice period, preferred role, work permit, languages) are listed in `.gauntlet/open-facts.md` as questions; nothing is guessed.
 
 ## M3: nothing breaks on any screen
