@@ -282,3 +282,13 @@ describe('hitArea (markers close together)', () => {
     expect(hitArea([{ x: 0, y: 0 }, { x: 18, y: 45 }], 0, 24)).toEqual([[0, 0], [48, 0], [48, 40.5], [29.25, 48], [0, 48]]);
   });
 });
+
+describe('marker arrival', () => {
+  it('grows by transform, so a marker lit mid-arrival (scale transition) does not cut its growth short', () => {
+    const css = readFileSync('src/app/globals.css', 'utf8');
+    const frames = /@keyframes marker-in \{([^}]*\})\s*\}/.exec(css)?.[1] ?? '';
+    expect(frames).toContain('transform: scale(0.7)');
+    expect(frames).not.toMatch(/(^|[\s;{])scale:/);
+    expect(css).toMatch(/\.marker:not\(\.marker-static\)\[data-active='true'\] \{\n {2}scale: 1\.15;/);
+  });
+});

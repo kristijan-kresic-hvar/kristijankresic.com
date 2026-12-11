@@ -1198,10 +1198,12 @@ li + li > .callout {
     animation-play-state: paused;
   }
 }
+/* transform, not scale: a marker lit mid-arrival transitions its scale, and a running transition
+   overrides an animation of the same property, so the arrival's growth would jump. The two multiply. */
 @keyframes marker-in {
   from {
     opacity: 0;
-    scale: 0.7;
+    transform: scale(0.7);
   }
 }
 
