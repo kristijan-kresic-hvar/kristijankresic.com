@@ -1,8 +1,22 @@
 import { getImageProps } from 'next/image';
+import { preload } from 'react-dom';
 import type { CaseStudy } from '@/content/work';
 
 /** A 1px transparent GIF: what a plate that is hidden at this width loads in place of its picture. */
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+
+/** The layouts where the hero stage is hidden and the rail of plates stands in for it (hero-stage.css). */
+const RAILED = '(max-width: 39.99rem), (max-width: 63.99rem) and (max-height: 31.24rem)';
+
+/**
+ * Where a priority plate is the one on screen above 48rem (below it every plate takes the 960px file,
+ * so one preload covers both): the rail's in the rail layouts, the stage's elsewhere. The preloads ask
+ * for the very file the picture's `srcset` and `sizes` will pick, and only where that picture is shown.
+ */
+const WIDE_LEAD = {
+  rail: '(min-width: 48.01rem) and (max-width: 63.99rem) and (max-height: 31.24rem)',
+  stage: '(min-width: 48.01rem) and (min-height: 31.25rem), (min-width: 64rem)',
+};
 
 /**
  * A project's lead image: a 16:10 plate cut from the Figma design export, the same size and crop
@@ -29,6 +43,12 @@ export function Plate({
   className?: string;
 }) {
   const base = `/images/work/${study.slug}-plate`;
+  const srcSet = `${base}-sm.webp 960w, ${base}.webp 1920w`;
+  if (priority) {
+    // As a one-file srcset, not a bare href: React sends a bare high-priority href as an HTTP header, which a static export drops.
+    preload(`${base}-sm.webp`, { as: 'image', fetchPriority: 'high', imageSrcSet: `${base}-sm.webp`, media: '(max-width: 48rem)' });
+    preload(`${base}.webp`, { as: 'image', fetchPriority: 'high', imageSrcSet: srcSet, imageSizes: sizes, media: wideOnly ? WIDE_LEAD.stage : WIDE_LEAD.rail });
+  }
   const { props } = getImageProps({
     src: `${base}.webp`,
     alt: study.image?.alt ?? '',
@@ -39,9 +59,9 @@ export function Plate({
   });
   return (
     <picture>
-      {wideOnly && <source media="(max-width: 39.99rem), (max-width: 63.99rem) and (max-height: 31.24rem)" srcSet={BLANK} />}
+      {wideOnly && <source media={RAILED} srcSet={BLANK} />}
       <source media="(max-width: 48rem)" srcSet={`${base}-sm.webp`} />
-      <img {...props} srcSet={`${base}-sm.webp 960w, ${base}.webp 1920w`} sizes={sizes} alt={study.image?.alt ?? ''} draggable={false} className={`block aspect-[16/10] w-full object-cover ${className}`} />
+      <img {...props} srcSet={srcSet} sizes={sizes} alt={study.image?.alt ?? ''} draggable={false} className={`block aspect-[16/10] w-full object-cover ${className}`} />
     </picture>
   );
 }

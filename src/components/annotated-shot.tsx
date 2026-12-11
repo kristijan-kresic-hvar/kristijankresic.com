@@ -1,6 +1,7 @@
 'use client';
 
 import { getImageProps } from 'next/image';
+import { preload } from 'react-dom';
 import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, ViewTransition } from 'react';
 import { lookedAt, plateMorph } from '@/components/plate';
 import { cameBack, transitioning, whileRestoring } from '@/lib/arrival';
@@ -323,14 +324,20 @@ export function AnnotatedShot({
   // the picture is drawn at (a plain desktop screen), and the full one otherwise.
   const { props } = getImageProps({ src, alt, width, height, loading: 'eager', fetchPriority: 'high', decoding: 'sync' });
   const half = small ?? src.replace('.webp', '-card.webp');
+  const srcSet = `${half} ${String(small ? 960 : 800)}w, ${src} ${String(width)}w`;
+  const sizes = '(min-width: 64rem) 62vw, 94vw';
+  // Told to the browser in the head, before it meets the <img>: the same file the <source> or srcset below will pick.
+  // The phone one as a one-file srcset: React would send a bare href as an HTTP header, which a static export drops.
+  preload(half, { as: 'image', fetchPriority: 'high', imageSrcSet: half, media: '(max-width: 40rem)' });
+  preload(src, { as: 'image', fetchPriority: 'high', imageSrcSet: srcSet, imageSizes: sizes, media: '(min-width: 40.01rem)' });
   const picture = (
     <div className="overflow-hidden rounded-lg border border-border-default bg-bg-elev-1">
       <picture>
         <source media="(max-width: 40rem)" srcSet={half} />
         <img
           {...props}
-          srcSet={`${half} ${String(small ? 960 : 800)}w, ${src} ${String(width)}w`}
-          sizes="(min-width: 64rem) 62vw, 94vw"
+          srcSet={srcSet}
+          sizes={sizes}
           ref={pic}
           alt={alt}
           className="w-full"
