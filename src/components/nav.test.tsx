@@ -69,6 +69,21 @@ describe('glide', () => {
     expect(to).not.toHaveBeenCalled();
     touch(50, 700); // somewhere else: the visitor stops the glide
     expect(to).toHaveBeenCalledWith({ top: window.scrollY, behavior: 'instant' });
+    // and that touch only stops it: its tap opens nothing the glide carried under the finger.
+    const end = () => {
+      const t = new Event('touchend', { cancelable: true });
+      window.dispatchEvent(t);
+      return t.defaultPrevented;
+    };
+    expect(end()).toBe(true);
+    expect(end()).toBe(false); // once
+    // Long after the tap (a time past any real clock value) a touch still stops the glide, and its tap is the visitor's.
+    link.querySelector('span')?.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+    const late = new Event('touchstart');
+    Object.defineProperties(late, { touches: { value: [{ clientX: 50, clientY: 700 }] }, timeStamp: { value: 1e15 } });
+    window.dispatchEvent(late);
+    expect(to).toHaveBeenCalledTimes(2);
+    expect(end()).toBe(false);
     vi.unstubAllGlobals();
   });
 
@@ -301,6 +316,30 @@ describe('navThrough', () => {
     arrive();
     tap(lead, 200, 400, 100, 0);
     expect(opened).toHaveBeenCalledTimes(2);
+  });
+
+  it('drops a repeat of a tap that started a glide, whatever the glide carried under the finger, for 700 ms', () => {
+    setUp();
+    document.removeEventListener('click', navThrough, true);
+    document.addEventListener('click', glide, true); // before navThrough, as the bar adds them
+    document.addEventListener('click', navThrough, true);
+    now += 1e4;
+    const chip = Object.assign(document.createElement('a'), { href: '#message' });
+    chip.getBoundingClientRect = () => DOMRect.fromRect({ x: 100, y: 380, width: 200, height: 40 });
+    chip.addEventListener('click', (e) => e.preventDefault()); // jsdom cannot jump
+    const plate = Object.assign(document.createElement('a'), { href: '/work/b/' });
+    plate.getBoundingClientRect = () => DOMRect.fromRect({ x: 0, y: 300, width: 400, height: 200 });
+    const opened = vi.fn((e: Event) => e.preventDefault());
+    plate.addEventListener('click', opened);
+    document.body.append(chip);
+    tap(chip, 200, 400, 0);
+    chip.replaceWith(plate); // the glide carried a plate under the finger; the page is the same
+    expect(tap(plate, 200, 400, 150).defaultPrevented).toBe(true);
+    expect(opened).not.toHaveBeenCalled();
+    tap(plate, 200, 400, 700); // a deliberate tap later belongs to what is there
+    expect(opened).toHaveBeenCalledTimes(1);
+    document.removeEventListener('click', glide, true);
+    window.dispatchEvent(new Event('scrollend'));
   });
 
   it('asks the browser nothing about view transitions, so one without them is as safe', () => {

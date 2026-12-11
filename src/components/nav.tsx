@@ -40,7 +40,11 @@ export function glide(e: MouseEvent) {
   const box = link.getBoundingClientRect();
   const stop = (ev: Event) => {
     const touch = 'touches' in ev ? (ev as TouchEvent).touches[0] : undefined;
-    if (touch && ev.timeStamp - e.timeStamp < REPEAT && touch.clientX >= box.left && touch.clientX <= box.right && touch.clientY >= box.top && touch.clientY <= box.bottom) return;
+    const soon = ev.timeStamp - e.timeStamp < REPEAT;
+    if (touch && soon && touch.clientX >= box.left && touch.clientX <= box.right && touch.clientY >= box.top && touch.clientY <= box.bottom) return;
+    // A touch that stops the glide soon after the tap only stops it, as on a phone's own scrolling: the glide may
+    // have carried a link under the finger that the visitor never saw there. A drag ends uncancelable and is left alone.
+    if (touch && soon) addEventListener('touchend', (end) => end.preventDefault(), { capture: true, once: true, passive: false });
     done();
     scrollTo({ top: scrollY, behavior: 'instant' });
   };
@@ -62,8 +66,8 @@ export function glide(e: MouseEvent) {
 /** How soon after a tap the next one at the same place is the same tap again, in ms: as long as the longest page transition, a plate's journey. */
 const REPEAT = 700;
 
-/** The link last tapped: its box in the window, when, and the page it was on. */
-let last: { box: DOMRect; t: number; path: string } | undefined;
+/** The link last tapped: its box in the window, when, the page it was on, and whether it started a glide. */
+let last: { box: DOMRect; t: number; path: string; glide: boolean } | undefined;
 
 /**
  * Click listener (capture, on the document) for a tap that arrives while or just after a tap on a
@@ -73,6 +77,8 @@ let last: { box: DOMRect; t: number; path: string } | undefined;
  *   (a lead that opens the lightbox, a note marker, another link) was not asked for. The wait is
  *   short on purpose: the new page shows some 50 ms after the tap, and nobody sees a page, picks
  *   something on it and taps it in the 650 ms left. After it the place is the arriving page's.
+ * - The same when the tap started a glide on its page: the glide may carry another link (a rail plate)
+ *   under the finger, and a double tap on Email me asked for the form, not for that link.
  * - Every other tap is the visitor's. Over the bar always: its links stay where they are on every
  *   page, also when the tapped link's box ran under it. On the page it was tapped on, too: the same
  *   link again asks for the same page, and a hero row is chosen by one tap and opened by the next.
@@ -90,7 +96,7 @@ export function navThrough(e: MouseEvent) {
   const under = (r: DOMRect) => r.width > 0 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
   const bar = document.querySelector('.site-nav');
   const onBar = !!bar && under(bar.getBoundingClientRect());
-  if (e.detail && !onBar && last && location.pathname !== last.path && e.timeStamp - last.t < REPEAT && under(last.box)) {
+  if (e.detail && !onBar && last && (location.pathname !== last.path || last.glide) && e.timeStamp - last.t < REPEAT && under(last.box)) {
     last.t = e.timeStamp; // a third tap is a repeat of the second
     e.preventDefault();
     e.stopPropagation();
@@ -104,7 +110,7 @@ export function navThrough(e: MouseEvent) {
       (a) => !a.closest('[data-wait]') && under(a.getBoundingClientRect()),
     );
   } else if (e.detail && e.target instanceof Element) link = e.target.closest<HTMLElement>('a[href]');
-  if (link) last = { box: link.getBoundingClientRect(), t: e.timeStamp, path: location.pathname };
+  if (link) last = { box: link.getBoundingClientRect(), t: e.timeStamp, path: location.pathname, glide: 'glide' in html.dataset };
   if (covered) link?.click();
 }
 
