@@ -137,31 +137,141 @@ describe('navThrough', () => {
     expect(opened).not.toHaveBeenCalled();
   });
 
-  it('lets the tap that started a page transition, repeated while it runs, do nothing on the arriving page', () => {
-    const { followed, vt } = setUp();
+  // The rule for a tap that follows a tap on a link. Times are the events' own, so each test sets them:
+  // past any real clock value, so the clicks of the tests above are long ago.
+  let now = 1e14;
+  function tap(el: Element, x: number, y: number, after: number, detail = 1) {
+    now += after;
+    const e = new MouseEvent('click', { bubbles: true, cancelable: true, clientX: x, clientY: y, detail });
+    Object.defineProperty(e, 'timeStamp', { value: now });
+    el.dispatchEvent(e);
+    return e;
+  }
+  /** A study with the next-project block tapped at 200,400, and the lead the arriving study shows there. */
+  function study() {
+    const made = setUp();
+    now += 1e4;
+    history.replaceState(null, '', '/work/a/');
+    const bar = document.querySelector('header') as HTMLElement;
+    bar.getBoundingClientRect = () => DOMRect.fromRect({ x: 0, y: 0, width: 1000, height: 60 });
     const next = document.createElement('a');
     next.href = '/work/b/';
-    next.getBoundingClientRect = () => DOMRect.fromRect({ x: 0, y: 300, width: 400, height: 200 });
+    next.getBoundingClientRect = () => DOMRect.fromRect({ x: 0, y: 300, width: 1000, height: 200 });
     next.addEventListener('click', (e) => e.preventDefault());
-    document.body.append(next);
-    next.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 200, clientY: 400 }));
-    // The arriving study's lead now lies there, and the transition runs.
-    next.replaceWith(Object.assign(document.createElement('a'), { className: 'lead-open', href: '/images/work/b.webp' }));
-    const lead = document.querySelector('.lead-open') as HTMLElement;
-    lead.getBoundingClientRect = () => DOMRect.fromRect({ x: 0, y: 250, width: 400, height: 300 });
+    const lead = Object.assign(document.createElement('a'), { className: 'lead-open', href: '/images/work/b.webp', target: '_blank' });
+    lead.getBoundingClientRect = () => DOMRect.fromRect({ x: 0, y: 250, width: 1000, height: 300 });
     const opened = vi.fn((e: Event) => e.preventDefault());
     lead.addEventListener('click', opened);
+    document.body.append(next);
+    /** The page changes: the address, and the lead where the block was. */
+    const arrive = () => {
+      history.pushState(null, '', '/work/b/');
+      next.replaceWith(lead);
+    };
+    return { ...made, next, lead, opened, arrive };
+  }
+  afterEach(() => history.replaceState(null, '', '/'));
+
+  it('lets a tap repeated on the arriving page, less than 700 ms after the one before, do nothing', () => {
+    const { next, lead, opened, arrive, vt } = study();
+    tap(next, 200, 400, 0);
+    arrive();
+    // No transition runs (reduced motion, or a browser without them): the rule is the same.
+    const second = tap(lead, 200, 400, 100);
+    expect(second.defaultPrevented).toBe(true);
+    // A third tap repeats the second: 700 ms after the first, 600 after the one before it, while a transition runs or not.
     vt.mockReturnValue(true);
-    const again = new MouseEvent('click', { bubbles: true, cancelable: true, clientX: 200, clientY: 400 });
-    lead.dispatchEvent(again);
+    const third = tap(lead, 220, 380, 600);
+    expect(third.defaultPrevented).toBe(true);
     expect(opened).not.toHaveBeenCalled();
-    expect(again.defaultPrevented).toBe(true);
-    // Elsewhere the click is the visitor's: the bar's About is still handed its click.
-    document.documentElement.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 620, clientY: 30 }));
-    expect(followed).toHaveBeenCalledTimes(1);
-    // Once the transition is over the same place is the arriving page's again.
-    vt.mockReturnValue(false);
-    lead.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 200, clientY: 400 }));
+    // 700 ms after the last tap the place is the arriving page's, transition or not: the lead opens at the first tap.
+    const own = tap(lead, 200, 400, 700);
     expect(opened).toHaveBeenCalledTimes(1);
+    expect(own.defaultPrevented).toBe(true); // by the lead's own listener here
+  });
+
+  it('drops such a repeat that a page transition took, instead of handing it to a link the arriving page has there', () => {
+    const { next, arrive } = study();
+    tap(next, 200, 400, 0);
+    arrive();
+    const row = document.createElement('a');
+    row.href = '/work/c/';
+    row.getBoundingClientRect = () => DOMRect.fromRect({ x: 0, y: 350, width: 1000, height: 100 });
+    const followed = vi.fn((e: Event) => e.preventDefault());
+    row.addEventListener('click', followed);
+    document.body.append(row);
+    tap(document.documentElement, 200, 400, 150);
+    expect(followed).not.toHaveBeenCalled();
+    tap(document.documentElement, 200, 400, 700);
+    expect(followed).toHaveBeenCalledTimes(1);
+  });
+
+  it('remembers the link a taken click was handed to, so its repeat does nothing either', () => {
+    const { followed, opened, lead } = study();
+    document.body.append(lead);
+    const about = document.querySelector('a[href="/about/"]') as HTMLElement;
+    about.getBoundingClientRect = () => DOMRect.fromRect({ x: 100, y: 300, width: 200, height: 100 }); // a link of the page body here
+    tap(document.documentElement, 150, 350, 0);
+    expect(followed).toHaveBeenCalledTimes(1);
+    history.pushState(null, '', '/about/');
+    expect(tap(lead, 150, 350, 200).defaultPrevented).toBe(true);
+    expect(opened).not.toHaveBeenCalled();
+  });
+
+  it('always lets the bar have its tap, also where the tapped link ran under it', () => {
+    const { next, followed, arrive, vt } = study();
+    vt.mockReturnValue(true); // a transition runs
+    next.getBoundingClientRect = () => DOMRect.fromRect({ x: 0, y: 0, width: 1000, height: 500 });
+    tap(next, 200, 300, 0);
+    arrive();
+    // Taken by the transition: handed to About.
+    tap(document.documentElement, 620, 30, 80);
+    expect(followed).toHaveBeenCalledTimes(1);
+    // Not taken: About gets it itself.
+    const about = document.querySelector('a[href="/about/"]') as HTMLElement;
+    expect(tap(about, 620, 30, 80).defaultPrevented).toBe(true); // by the link's own listener
+    expect(followed).toHaveBeenCalledTimes(2);
+  });
+
+  it('drops nothing while the page is the one the link was tapped on: before it changes, and after Back', () => {
+    const { next, arrive } = study();
+    const again = vi.fn();
+    next.addEventListener('click', again);
+    tap(next, 200, 400, 0);
+    // Still the old page (a slow network, or a hero row that one tap chooses and the next opens).
+    tap(next, 200, 400, 150);
+    expect(again).toHaveBeenCalledTimes(2);
+    arrive();
+    history.replaceState(null, '', '/work/a/'); // Back
+    document.body.append(next);
+    tap(next, 200, 400, 150);
+    expect(again).toHaveBeenCalledTimes(3);
+  });
+
+  it('leaves a click without a pointer alone (Enter, click()): it is no repeat and no later tap is a repeat of it', () => {
+    const { next, lead, opened, arrive } = study();
+    tap(next, 200, 400, 0, 0); // Enter: WebKit gives it the middle of the link as its place
+    arrive();
+    tap(lead, 200, 400, 100);
+    expect(opened).toHaveBeenCalledTimes(1);
+    history.replaceState(null, '', '/work/a/');
+    lead.replaceWith(next);
+    tap(next, 200, 400, 1000);
+    arrive();
+    tap(lead, 200, 400, 100, 0);
+    expect(opened).toHaveBeenCalledTimes(2);
+  });
+
+  it('asks the browser nothing about view transitions, so one without them is as safe', () => {
+    const { next, lead, opened, arrive } = study();
+    vi.stubGlobal('CSS', undefined);
+    const matches = vi.spyOn(document.documentElement, 'matches');
+    tap(next, 200, 400, 0);
+    arrive();
+    expect(tap(lead, 200, 400, 100).defaultPrevented).toBe(true);
+    expect(opened).not.toHaveBeenCalled();
+    tap(lead, 200, 400, 700);
+    expect(opened).toHaveBeenCalledTimes(1);
+    expect(matches).not.toHaveBeenCalled();
   });
 });

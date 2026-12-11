@@ -46,37 +46,53 @@ export function glide(e: MouseEvent) {
   });
 }
 
-/** Box of the link last clicked: the one that started a page transition, if one runs. */
-let started: DOMRect | undefined;
+/** How soon after a tap the next one at the same place is the same tap again, in ms: as long as the longest page transition, a plate's journey. */
+const REPEAT = 700;
+
+/** The link last tapped: its box in the window, when, and the page it was on. */
+let last: { box: DOMRect; t: number; path: string } | undefined;
 
 /**
- * Click listener (capture, on the document) that hands a click taken by a page transition to the
- * link under the pointer. The transition's layer covers the page then, and the bar is its own
- * layer arriving on About, so the click lands on the document and the visitor's choice was lost.
- * The bar wins where it is; an open dialog covers the page; a block still waiting to rise is unseen.
- * Only a link to a page or a place is handed the click, never one that opens a new tab, a file or the
- * lightbox. The tap on the link that started the transition, repeated while it runs, does nothing.
+ * Click listener (capture, on the document) for a tap that arrives while or just after a tap on a
+ * link changed the page. One rule, the same with and without a page transition:
+ * - Once the page is another one, a tap inside the box of the link last tapped, less than REPEAT ms
+ *   after the tap before it, is that tap again and does nothing: what the arriving page shows there
+ *   (a lead that opens the lightbox, a note marker, another link) was not asked for. The wait is
+ *   short on purpose: the new page shows some 50 ms after the tap, and nobody sees a page, picks
+ *   something on it and taps it in the 650 ms left. After it the place is the arriving page's.
+ * - Every other tap is the visitor's. Over the bar always: its links stay where they are on every
+ *   page, also when the tapped link's box ran under it. On the page it was tapped on, too: the same
+ *   link again asks for the same page, and a hero row is chosen by one tap and opened by the next.
+ * - A page transition's layer may cover the page and take the click (it lands on html or body, and
+ *   the bar is its own layer arriving on About). It is handed to the link to a page or a place under
+ *   the pointer, never to one that opens a new tab, a file or the lightbox. The bar wins where it is;
+ *   an open dialog covers the page; a block still waiting to rise is unseen.
+ * Enter on a link and click() give a click without a pointer (detail 0): never a repeat, never remembered.
+ * The box stays in window coordinates through a scroll, because the arriving page jumping to its top is
+ * the very case; Back returns to the page of the tap, where nothing is dropped.
  */
 export function navThrough(e: MouseEvent) {
   const html = document.documentElement;
   // A hidden link (the CV on phones) has an empty box at 0,0.
   const under = (r: DOMRect) => r.width > 0 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-  // It was answered, and what the arriving page shows there (a study's lead, which opens the lightbox) was not asked for.
-  if (started && under(started) && CSS.supports('selector(:active-view-transition)') && html.matches(':active-view-transition')) {
+  const bar = document.querySelector('.site-nav');
+  const onBar = !!bar && under(bar.getBoundingClientRect());
+  if (e.detail && !onBar && last && location.pathname !== last.path && e.timeStamp - last.t < REPEAT && under(last.box)) {
+    last.t = e.timeStamp; // a third tap is a repeat of the second
     e.preventDefault();
     e.stopPropagation();
     return;
   }
-  if (e.target !== html && e.target !== document.body) {
-    started = e.target instanceof Element ? e.target.closest('a[href]')?.getBoundingClientRect() : undefined;
-    return;
-  }
-  const bar = document.querySelector('.site-nav');
-  const scope = document.querySelector('dialog[open]') ?? (bar && under(bar.getBoundingClientRect()) ? bar : document);
-  const link = [...scope.querySelectorAll<HTMLElement>('a:is([href^="/"], [href^="#"]):not([target], [download])')].find(
-    (a) => !a.closest('[data-wait]') && under(a.getBoundingClientRect()),
-  );
-  link?.click();
+  const covered = e.target === html || e.target === document.body;
+  let link: HTMLElement | null | undefined;
+  if (covered) {
+    const scope = document.querySelector('dialog[open]') ?? (onBar ? bar : document);
+    link = [...scope.querySelectorAll<HTMLElement>('a:is([href^="/"], [href^="#"]):not([target], [download])')].find(
+      (a) => !a.closest('[data-wait]') && under(a.getBoundingClientRect()),
+    );
+  } else if (e.detail && e.target instanceof Element) link = e.target.closest<HTMLElement>('a[href]');
+  if (link) last = { box: link.getBoundingClientRect(), t: e.timeStamp, path: location.pathname };
+  if (covered) link?.click();
 }
 
 export function Nav() {
