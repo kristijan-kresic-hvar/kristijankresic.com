@@ -37,6 +37,12 @@ const SETTLE = 900;
 /** With no scroll event for this long, the page has stopped and the row under the pointer may be chosen. */
 const LANDED = 150;
 
+/** Milliseconds a plate takes to dissolve in (700 in hero-stage.css), and a little over so it has landed. */
+const LANDS = 750;
+
+/** What is on the stage: the plates lying on it, the one on top last, and the ones withdrawing from above them, lowest first. */
+type Deck = { stack: number[]; out: number[] };
+
 /** Where the stage is showing (hero-stage.css): everywhere but the phone layouts. */
 const STAGED = '(min-width: 64rem), (min-width: 40rem) and (min-height: 31.25rem)';
 
@@ -61,15 +67,21 @@ function returningTo(studies: CaseStudy[]): number {
 /**
  * Hero as a stage. One project plate holds most of the screen and the index beside it chooses
  * which of the six it shows. The plate is a board lying on two more boards: choosing a project
- * dissolves it in over the one it replaces (CSS). On phones the index is a rail of the six plates
+ * dissolves it in over the one it replaces (CSS), and a choice made while one is still arriving
+ * never cuts that move short. On phones the index is a rail of the six plates
  * instead, under a status line and one action that only phones show. Server HTML is the finished hero; the opening sequence,
  * the tilt and the reactive type are added on top by script and CSS, and none of them run under
  * reduced motion.
  */
 export function HeroStage({ studies }: { studies: CaseStudy[] }) {
-  const [active, setActive] = useState(() => returningTo(studies));
-  /** The project the active one replaced, kept under it while it dissolves in; -1 before any choice. */
-  const [replaced, setReplaced] = useState(-1);
+  const [deck, setDeck] = useState<Deck>(() => ({ stack: [returningTo(studies)], out: [] }));
+  const active = deck.stack[deck.stack.length - 1] ?? 0;
+  // Once the plate on top has landed, everything else is put away: the next one then dissolves in from nothing.
+  useEffect(() => {
+    if (deck.stack.length + deck.out.length === 1) return;
+    const timer = setTimeout(() => setDeck((d) => ({ stack: d.stack.slice(-1), out: [] })), LANDS);
+    return () => clearTimeout(timer);
+  }, [deck]);
   const statement = useRef<HTMLHeadingElement>(null);
   const stage = useRef<HTMLAnchorElement>(null);
   const rail = useRef<HTMLOListElement>(null);
@@ -117,8 +129,12 @@ export function HeroStage({ studies }: { studies: CaseStudy[] }) {
 
   const pick = (i: number) => {
     if (i === active) return;
-    setReplaced(active);
-    setActive(i);
+    setDeck(({ stack, out }) => {
+      const under = stack.indexOf(i);
+      // Still on the stage under a plate that has not landed: the ones above withdraw the way they came.
+      if (under >= 0) return { stack: stack.slice(0, under + 1), out: [...stack.slice(under + 1), ...out] };
+      return { stack: [...stack, i], out: out.filter((o) => o !== i) };
+    });
     lookedAt(studies[i]?.slug ?? '');
   };
   /** Choosing by pointer. Held off just after arriving: a pointer left over the index would swap the project out from under the plate travelling back. A finger chooses by tapping instead. */
@@ -250,20 +266,25 @@ export function HeroStage({ studies }: { studies: CaseStudy[] }) {
           <span className="stage-deck" />
           <div className="stage-tilt">
             <div className="stage-plate">
-              {studies.map((study, i) => (
-                // Every plate keeps its name while the hero is mounted: React pairs only transitions that were named
-                // when they mounted. `share` picks the one that travels into the case study, the project the link opens.
-                <ViewTransition key={study.slug} {...plateMorph(study.slug)} share={i === active ? 'plate-morph' : 'none'}>
-                  <div
-                    className="stage-face"
-                    data-face={i === active ? 'a' : i === replaced ? 'b' : undefined}
-                    style={{ '--i': i } as CSSProperties}
-                  >
-                    {/* The first plate is what the opening lands on and what a late opening shows, so it must not arrive last. */}
-                    <Plate study={study} sizes="(min-width: 64rem) 61vw, 94vw" eager priority={i === 0} wideOnly />
-                  </div>
-                </ViewTransition>
-              ))}
+              {studies.map((study, i) => {
+                const depth = deck.stack.indexOf(i);
+                const leaving = deck.out.indexOf(i);
+                return (
+                  // Every plate keeps its name while the hero is mounted: React pairs only transitions that were named
+                  // when they mounted. `share` picks the one that travels into the case study, the project the link opens.
+                  <ViewTransition key={study.slug} {...plateMorph(study.slug)} share={i === active ? 'plate-morph' : 'none'}>
+                    <div
+                      className="stage-face"
+                      data-face={i === active ? 'a' : depth >= 0 ? 'b' : leaving >= 0 ? 'out' : undefined}
+                      // Stacked in the order they arrived, the withdrawing ones above them all.
+                      style={{ '--i': i, zIndex: depth >= 0 ? depth : leaving >= 0 ? deck.stack.length + leaving : undefined } as CSSProperties}
+                    >
+                      {/* The first plate is what the opening lands on and what a late opening shows, so it must not arrive last. */}
+                      <Plate study={study} sizes="(min-width: 64rem) 61vw, 94vw" eager priority={i === 0} wideOnly />
+                    </div>
+                  </ViewTransition>
+                );
+              })}
             </div>
             <span className="stage-caption" aria-hidden="true">
               <span className="stage-n">

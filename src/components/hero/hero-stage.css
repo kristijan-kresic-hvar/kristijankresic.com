@@ -612,8 +612,8 @@
    A board in a perspective box, lying on two more boards that sit a little askew and throw the
    shadow. `.stage` holds the pose (lean and light, the same numbers as REST in motion.ts) and the
    script moves it with the pointer. `.stage-tilt` leans; `.stage-plate` is the board, flat, with
-   the six project images stacked on it: the one that is up ([data-face='a']), the one it just
-   replaced ('b'), the rest hidden. */
+   the six project images stacked on it: the one that is up ([data-face='a']), the ones still
+   under it until it has landed ('b'), any withdrawing from above it ('out'), the rest hidden. */
 .stage {
   --rx: 2.5deg;
   --ry: 4.5deg;
@@ -669,11 +669,8 @@
   visibility: hidden;
   isolation: isolate; /* keeps the light's z-index and blend inside this face */
 }
-.stage-face[data-face] {
+.stage-face:is([data-face='a'], [data-face='b']) {
   visibility: visible;
-}
-.stage-face[data-face='a'] {
-  z-index: 1;
 }
 .stage-face picture {
   display: contents;
@@ -684,25 +681,33 @@
   aspect-ratio: auto;
 }
 /* Choosing a project: the new image dissolves in along the band of light, over the one it
-   replaces, and settles a little as it lands. Only once something has been replaced, so never on
-   load. The replaced image is whole underneath for the whole move, however fast the index is raked. */
+   replaces, and settles a little as it lands. Both are transitions, so a move that is interrupted
+   carries on from where it is: a plate covered while still arriving keeps arriving underneath
+   (a to b changes nothing it animates), and going back to the one under it withdraws the plate on
+   top the way it came (out). A plate put away (no data-face) has no transition, so it is gone at
+   once and the next time dissolves in from nothing. Nothing moves on load. */
 @media (prefers-reduced-motion: no-preference) {
-  .stage-plate:has([data-face='b']) [data-face='a'] {
-    mask-image: linear-gradient(105deg, #000 calc(var(--reveal) - 60%), transparent var(--reveal));
-    animation: plate-reveal 700ms var(--ease-standard);
-  }
-  .stage-plate:has([data-face='b']) [data-face='a'] img {
-    animation: plate-settle 700ms var(--ease-out);
-  }
-}
-@keyframes plate-reveal {
-  from {
+  .stage-face {
     --reveal: 0%;
   }
-}
-@keyframes plate-settle {
-  from {
+  .stage-face:is([data-face='a'], [data-face='b']) {
+    --reveal: 160%;
+  }
+  .stage-face[data-face='out'] {
+    visibility: visible;
+  }
+  .stage-face[data-face] {
+    transition: --reveal 700ms var(--ease-standard);
+  }
+  /* Masked only while more than one is up: a plate at rest is painted plain. */
+  .stage-plate:has([data-face='b'], [data-face='out']) .stage-face[data-face] {
+    mask-image: linear-gradient(105deg, #000 calc(var(--reveal) - 60%), transparent var(--reveal));
+  }
+  .stage-face:not([data-face]) img {
     scale: 1.04;
+  }
+  .stage-face[data-face] img {
+    transition: scale 700ms var(--ease-out);
   }
 }
 /* Light. The plate sits in shade with a band of light across it (--lx, --lit), made by lifting
@@ -817,6 +822,10 @@
   .hero[data-plates='count'] .stage-face {
     visibility: visible;
     opacity: calc(1 - 0.998 * min(1, max(var(--flick) - var(--i), var(--i) - var(--flick))));
+  }
+  /* At full size like the one the count lands on, not at the size a plate dissolves in from. */
+  .hero[data-plates='count'] .stage-face img {
+    scale: 1;
   }
   /* The phone layouts: 40 to 975ms for the statement, 560 to 980ms for the two lines around it. */
   @media (max-width: 39.99rem), (max-width: 63.99rem) and (max-height: 31.24rem) {

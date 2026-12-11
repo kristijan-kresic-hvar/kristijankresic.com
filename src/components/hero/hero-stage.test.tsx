@@ -109,6 +109,32 @@ describe('HeroStage', () => {
     expect(document.querySelector('.stage-face[data-face="b"] img')).toHaveAttribute('alt', first.image?.alt);
   });
 
+  it('never cuts a dissolve short: a plate covered mid-move stays, going back withdraws the ones above, and landing puts the rest away', () => {
+    vi.useFakeTimers();
+    render(<HeroStage studies={FEATURED} />);
+    const items = within(screen.getByRole('list')).getAllByRole('link');
+    const faces = () => FEATURED.map((_, i) => document.querySelectorAll('.stage-face')[i]?.getAttribute('data-face') ?? '-').join(' ');
+    const choose = (i: number) => {
+      const item = items[i];
+      if (!item) throw new Error('index item missing');
+      fireEvent.focus(item);
+    };
+    choose(1);
+    choose(2);
+    // the second is still arriving under the third, the first still whole under both
+    expect(faces()).toBe('b b a - - -');
+    choose(0);
+    // back to the first: the two above it withdraw from where they are
+    expect(faces()).toBe('a out out - - -');
+    choose(1);
+    // a withdrawing plate chosen again turns round
+    expect(faces()).toBe('b a out - - -');
+    act(() => {
+      vi.advanceTimersByTime(750);
+    });
+    expect(faces()).toBe('- a - - - -');
+  });
+
   describe('on touch', () => {
     /** A finger going down on the element: React reads the pointer type off the native event. */
     const touch = (el: Element) => fireEvent(el, Object.assign(new MouseEvent('pointerdown', { bubbles: true }), { pointerType: 'touch' }));
