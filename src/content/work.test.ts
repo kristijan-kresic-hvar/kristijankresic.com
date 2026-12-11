@@ -59,6 +59,13 @@ describe('work content', () => {
     }
   });
 
+  it('keeps every note within the longest title and text the site had at the start of the content pass, so notes fit on a phone', () => {
+    for (const w of WORK) for (const a of w.annotations) {
+      expect(a.title.length, a.title).toBeLessThanOrEqual(39);
+      expect(a.text.length, a.title).toBeLessThanOrEqual(185);
+    }
+  });
+
   it('keeps every claim concrete: no superlatives', () => {
     const banned = /\b(first-of-its-kind|world-class|best-in-class|top-\d)\b/i;
     for (const w of WORK) {
