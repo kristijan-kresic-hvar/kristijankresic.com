@@ -501,6 +501,10 @@
     .stage-item[data-active='false'] .stage-thumb {
       opacity: 0.5;
     }
+    /* A plate tapped while it peeks is lit at once, so the picture that travels is never caught half lit. */
+    :root:active-view-transition .stage-thumb {
+      transition: none;
+    }
   }
   @media (scripting: none) {
     .stage-count {

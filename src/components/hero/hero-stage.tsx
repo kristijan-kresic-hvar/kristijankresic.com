@@ -47,6 +47,12 @@ type Deck = { stack: number[]; out: number[] };
 const STAGED = '(min-width: 64rem), (min-width: 40rem) and (min-height: 31.25rem)';
 
 const noop = () => () => {};
+/** Calls back whenever the window crosses between the staged and the rail layouts. */
+const onLayoutChange = (changed: () => void) => {
+  const query = matchMedia(STAGED);
+  query.addEventListener('change', changed);
+  return () => query.removeEventListener('change', changed);
+};
 const two = (n: number) => String(n).padStart(2, '0');
 
 /**
@@ -90,6 +96,13 @@ export function HeroStage({ studies }: { studies: CaseStudy[] }) {
     noop,
     () => false,
     () => true,
+  );
+
+  /** True in the rail layouts, where the stage is not drawn and the rail's own plates are the ones that travel. */
+  const railed = useSyncExternalStore(
+    onLayoutChange,
+    () => !matchMedia(STAGED).matches,
+    () => false,
   );
 
   // Arriving by client-side navigation there is no inline script, so start the opening here.
@@ -189,6 +202,8 @@ export function HeroStage({ studies }: { studies: CaseStudy[] }) {
   };
   /** A first tap on a project shows it on the stage; the selected row, the plate and the keyboard (detail 0) open it. */
   const open = (i: number, e: MouseEvent) => {
+    // On the rail a plate that only peeks opens too: it becomes the current one first, so it is the picture that travels.
+    if (railed) pick(i);
     if (tapped.current !== i || e.detail === 0) return;
     tapped.current = -1;
     e.preventDefault();
@@ -257,11 +272,15 @@ export function HeroStage({ studies }: { studies: CaseStudy[] }) {
               <span className="stage-open" aria-hidden="true">
                 Open case study <ArrowRight />
               </span>
-              <span className="stage-thumb frame">
-                {/* The first one is the largest paint on a phone, so it does not wait to be lazy-loaded.
-                    From 1024px the rail is hidden: it names the stage's width so both ask for the same file. */}
-                <Plate study={study} sizes="(min-width: 64rem) 61vw, 46vw" eager={i === 0} priority={i === 0} />
-              </span>
+              {/* In the rail layouts this plate carries the name the stage's plate carries elsewhere: exactly one
+                  element may hold a name, and only the current one travels into the case study and back. */}
+              <ViewTransition {...plateMorph(study.slug)} name={railed ? `plate-${study.slug}` : 'auto'} share={railed && i === active ? 'plate-morph' : 'none'}>
+                <span className="stage-thumb frame">
+                  {/* The first one is the largest paint on a phone, so it does not wait to be lazy-loaded.
+                      From 1024px the rail is hidden: it names the stage's width so both ask for the same file. */}
+                  <Plate study={study} sizes="(min-width: 64rem) 61vw, 46vw" eager={i === 0} priority={i === 0} />
+                </span>
+              </ViewTransition>
             </Link>
           </li>
         ))}
@@ -287,7 +306,7 @@ export function HeroStage({ studies }: { studies: CaseStudy[] }) {
                 return (
                   // Every plate keeps its name while the hero is mounted: React pairs only transitions that were named
                   // when they mounted. `share` picks the one that travels into the case study, the project the link opens.
-                  <ViewTransition key={study.slug} {...plateMorph(study.slug)} share={i === active ? 'plate-morph' : 'none'}>
+                  <ViewTransition key={study.slug} {...plateMorph(study.slug)} name={railed ? 'auto' : `plate-${study.slug}`} share={!railed && i === active ? 'plate-morph' : 'none'}>
                     <div
                       className="stage-face"
                       data-face={i === active ? 'a' : depth >= 0 ? 'b' : leaving >= 0 ? 'out' : undefined}

@@ -177,8 +177,10 @@ describe('HeroStage', () => {
       return click(el, 1);
     };
     const rows = () => within(screen.getByRole('list')).getAllByRole('link');
+    /** The setup's stand-in, listeners and all, before a test replaces it. */
+    const plainQuery = window.matchMedia.bind(window);
     const stageShowing = (showing: boolean) =>
-      vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({ matches: showing, media: query }) as MediaQueryList);
+      vi.spyOn(window, 'matchMedia').mockImplementation((query) => Object.assign(plainQuery(query), { matches: showing }));
 
     afterEach(() => {
       vi.restoreAllMocks();
@@ -213,6 +215,16 @@ describe('HeroStage', () => {
       const third = rows()[2];
       if (!third) throw new Error('index item missing');
       expect(tap(third)).toBe(true);
+    });
+
+    it('makes a rail plate tapped while it peeks the current one, so its picture is the one that travels', () => {
+      stageShowing(false);
+      render(<HeroStage studies={FEATURED} />);
+      const second = rows()[1];
+      if (!second) throw new Error('index item missing');
+      expect(second).not.toHaveAttribute('aria-current');
+      expect(tap(second)).toBe(true);
+      expect(second).toHaveAttribute('aria-current', 'true');
     });
   });
 
