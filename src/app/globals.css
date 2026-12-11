@@ -1192,6 +1192,11 @@ li + li > .callout {
   .shot[data-ready] .leader-gutter {
     animation: leader-draw 0.7s var(--ease-out) calc(var(--i, 0) * 110ms + 550ms) backwards;
   }
+  /* Arriving by a page transition the picture is already loaded, so both would play out under the
+     plate still travelling in. They hold at their start until the transition is over. */
+  :root:active-view-transition .shot[data-ready] :is(.marker:not(.marker-static), .leader-gutter) {
+    animation-play-state: paused;
+  }
 }
 @keyframes marker-in {
   from {
