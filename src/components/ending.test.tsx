@@ -1,7 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { Ending } from './ending';
+import { Nav } from './nav';
 import { PROFILE } from '@/content/profile';
+
+vi.mock('next/navigation', () => ({ usePathname: () => '/work/naitur/' }));
 
 describe('Ending', () => {
   it('ends the closing sentence in the address, as the main link of a labelled section', () => {
@@ -34,5 +37,13 @@ describe('Ending', () => {
     const form = screen.getByRole('form', { name: 'Send a message' });
     expect(details.compareDocumentPosition(form) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByRole('heading', { level: 2 }).lastElementChild).toHaveAttribute('href', `mailto:${PROFILE.email}`);
+  });
+
+  it('is where the nav button lands, so the address and both CVs are one tap from any page', () => {
+    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+    render(<><Nav /><Ending /></>);
+    const target = document.querySelector(screen.getByRole('link', { name: /^Email me/ }).getAttribute('href') ?? '');
+    for (const name of [PROFILE.email, /Frontend CV/, /Full-stack CV/]) expect(target).toContainElement(screen.getByRole('link', { name }));
+    vi.unstubAllGlobals();
   });
 });

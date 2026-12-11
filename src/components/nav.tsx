@@ -147,8 +147,8 @@ export function Nav() {
               </Link>
             ),
           )}
-          {/* To the form at the foot of every page; /thanks/ has no form, so there it goes to the address. */}
-          <a href={path.startsWith('/thanks') ? '#contact' : '#message'} className="btn-primary">
+          {/* To the address, both CVs and the form at the foot of every page: the phone bar has no CV link, so this is the one tap to it. */}
+          <a href="#contact" className="btn-primary">
             {/* Under 375px the bar only fits the short word; the long one stays a single text node for desktop. */}
             <span className="nav-long">Email me</span>
             <span className="nav-short">
