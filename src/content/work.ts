@@ -206,7 +206,7 @@ export const WORK: CaseStudy[] = [
     outcome: '100+ facilitators and 15+ clinics onboarded in the platform’s first week.',
     image: { src: '/images/work/naitur.webp', alt: 'Naitur forms list with the sign-in screen laid over it: standard clinical scales, each with a category and a Send action, and an email field with a Get Sign In Link button', width: 1600, height: 1000 },
     annotations: [
-      { x: 89, y: 93.5, title: 'Sign-in without a password', text: 'I built the frontend of the magic-link sign-in: enter an email and get a link carrying a JSON Web Token (JWT). There is no password field on this screen.' },
+      { x: 92, y: 73.5, title: 'Sign-in without a password', text: 'I built the frontend of the magic-link sign-in: enter an email and get a link carrying a JSON Web Token (JWT). There is no password field on this screen.' },
       { x: 15.5, y: 34.6, title: 'Consent documents signed in the app', text: 'Consent documents need signatures from more than one party. I built those multi-party e-signature flows in the frontend. They are not pictured here.' },
       { x: 52, y: 36.3, title: 'Clinical forms, answers and tables', text: 'Each row is a standard clinical scale such as the CEQ. I built the forms, the views that show a client’s answers, and the data tables with sorting, search, paging and CSV export.' },
     ],
