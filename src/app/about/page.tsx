@@ -44,7 +44,7 @@ export default function About() {
         <div className="about-bio max-w-reading space-y-5 text-text-body lg:col-span-6 lg:col-start-3">
           <p className="text-lead text-text-secondary">
             I&rsquo;ve been building for the web since {PROFILE.since} and shipping professionally for {PROFILE.yearsProfessional}{' '}
-            years. For the last three and a half of those I was at Agilno, a product agency, embedded in six North American client
+            years, mostly in React, Next.js and TypeScript. For the last three and a half of those I was at Agilno, a product agency, embedded in six North American client
             teams across insurance, healthcare under HIPAA (US health-privacy law), telehealth, IoT, research data and a services marketplace.
           </p>
           <p>
@@ -58,7 +58,7 @@ export default function About() {
             are mine.
           </p>
           <p>
-            Based on Hvar, Croatia (CET). EU citizen. Open to remote roles across the EU or with US-East overlap, and hybrid in Split
+            Based on Hvar, Croatia (CET). EU citizen. English fluent, Croatian native. Open to remote roles across the EU or with US-East overlap, and hybrid in Split
             or Zagreb. Available now.
           </p>
         </div>
