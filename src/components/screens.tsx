@@ -80,6 +80,19 @@ export function Screens({
   }, [shown]);
 
   useEffect(() => {
+    if (shown === null) return;
+    // A rotation cuts a glide short at the old width's place, and WebKit snaps that to a neighbour: the slide asked for stays.
+    const keep = () => {
+      const t = track.current;
+      if (!t) return;
+      aim.current = null;
+      t.scrollTo({ left: shown * t.clientWidth, behavior: 'instant' });
+    };
+    window.addEventListener('resize', keep);
+    return () => window.removeEventListener('resize', keep);
+  }, [shown]);
+
+  useEffect(() => {
     if (!lead) return;
     const take = (e: Event) => {
       e.preventDefault();

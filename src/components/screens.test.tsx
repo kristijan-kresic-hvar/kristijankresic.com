@@ -174,6 +174,19 @@ describe('Screens with the lead picture', () => {
     expect(screen.getByText('03 / 04')).toBeInTheDocument();
   });
 
+  it('a rotation during a glide puts the track on the picture asked for', () => {
+    render(<Screens title="Demo" screens={screens} lead={lead} />);
+    fireEvent.click(screen.getByRole('link', { name: 'Demo list, view full size' }));
+    const track = document.querySelector('.lb-track') as HTMLElement;
+    Object.defineProperty(track, 'clientWidth', { value: 844, configurable: true });
+    const spy = vi.spyOn(track, 'scrollTo');
+    fireEvent.click(screen.getByRole('button', { name: 'Next screen' }));
+    spy.mockClear();
+    fireEvent(window, new Event('resize'));
+    expect(spy).toHaveBeenCalledWith({ left: 2 * 844, behavior: 'instant' });
+    expect(screen.getByText('03 / 04')).toBeInTheDocument();
+  });
+
   it('a tap on a picture zooms it, another tap fits it again', () => {
     render(<Screens title="Demo" screens={screens} />);
     fireEvent.click(screen.getByRole('link', { name: 'Demo list, view full size' }));
