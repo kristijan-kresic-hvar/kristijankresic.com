@@ -273,9 +273,9 @@ export const WORK: CaseStudy[] = [
     image: { src: '/images/work/carcatcher.webp', alt: 'car-catcher.de create-auction step 4: a car outline with + markers for damage, and the reported entries below', width: 1600, height: 1000 },
     plate: true,
     annotations: [
-      { x: 50, y: 4.3, title: 'Six steps to an auction', text: 'Auction data, vehicle data, equipment, damage report, pictures and an overview, with Back and Next between them.' },
-      { x: 25.7, y: 45.8, title: 'Damage marked on the car', text: 'Each + is a spot on the car outline. Pressing one opens an entry form for photos and a description of that damage.' },
-      { x: 22, y: 82, title: 'Entries under the outline', text: 'Every saved entry is listed under the outline with its photo, and can be removed again.' },
+      { x: 13, y: 7, title: 'The whole create-auction flow', text: 'I built this flow in React, on content from the CMS: six steps from auction data to an overview of the listing before it is published. Every step is in the gallery below.' },
+      { x: 25.7, y: 45.8, title: 'Damage marked on the car', text: 'I built the damage marking: each + is a spot on the car outline, and pressing one opens a form for photos and a description of that damage.' },
+      { x: 17, y: 86, title: 'Photos and a description per damage', text: 'Each entry keeps the pictures and description from its form, which takes drag-and-drop uploads. Saved entries are listed here with their photo and can be removed.' },
     ],
     screens: [
       'car-catcher.de create-auction step 1: auction data with start and end times and the instant-purchase price',
