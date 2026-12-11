@@ -227,7 +227,7 @@ export const WORK: CaseStudy[] = [
     short: 'Next.js over Django, PayPal subscriptions',
     period: 'Jan 2023 – Jul 2023',
     role: 'Frontend developer (via Agilno)',
-    context: 'US long-term-care insurance platform',
+    context: 'Long-term-care insurance platform',
     location: 'US',
     url: 'https://buddyins.com',
     stack: ['Next.js', 'React', 'Recharts', 'Django REST API', 'PayPal API'],
