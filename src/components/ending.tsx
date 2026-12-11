@@ -45,7 +45,7 @@ export function Ending() {
               </a>
             </div>
             <p className="end-where mt-6 max-w-[62ch] text-sm text-text-body max-lg:max-w-[56ch]">
-              Remote across the EU or with US-East overlap, or hybrid in Split or Zagreb. EU citizen, no visa needed.
+              Remote across the EU or with US-&#8288;East overlap, or hybrid in Split or Zagreb. EU citizen, no visa needed.
             </p>
           </section>
           <ContactForm />

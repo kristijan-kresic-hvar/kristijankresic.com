@@ -207,8 +207,9 @@ export function HeroStage({ studies }: { studies: CaseStudy[] }) {
   return (
     <section id="work" className="hero" suppressHydrationWarning>
       <ContourField className="hero-field" text=".stage-statement, .stage-index, .hero-facts" />
+      {/* &#8288; (word joiner) keeps US-East from breaking at its hyphen. */}
       <p className="hero-status">
-        <span>Available now</span> Remote EU or US-East overlap
+        <span>Available now</span> Remote EU or US-&#8288;East overlap
       </p>
       {/* Set letter by letter, which a page translator would translate letter by letter: it is told to leave it. */}
       <h1 ref={statement} translate="no" className="stage-statement" aria-label={STATEMENT.map((part) => part.text).join(' ')}>

@@ -93,7 +93,8 @@ export const WORK: CaseStudy[] = [
     summary:
       'The marketing site was hard-coded, so every copy change needed a developer deploy. I moved it onto Sanity with a page-builder schema: editors now ship pages, sections, popups, redirects and A/B tests themselves.',
     highlights: [
-      'Moved the whole site onto Sanity CMS in about two weeks without a content freeze.',
+      // \u00a0 (no-break space) keeps the last line from being one word on a wide column.
+      'Moved the whole site onto Sanity CMS in about two weeks without a content\u00a0freeze.',
       // \u2060 (word joiner) keeps the code from breaking at its hyphen on narrow columns.
       'Set up search engine optimisation (SEO) and answer-engine optimisation: structured FAQ data (JSON-\u2060LD), per-page metadata and clean URLs.',
       'Zero developer deploys for content since launch.',
@@ -267,7 +268,8 @@ export const WORK: CaseStudy[] = [
     summary:
       'car-catcher.de is a used-car auction platform: listings with vehicle data and damage reports, and a step-by-step flow for putting a car up for auction. I built the create-auction flow in React, and the listing screens together with another developer, all from CMS content.',
     highlights: [
-      'Built the create-auction steps: the vehicle-data form and damage marking on a car diagram.',
+      // \u00a0 (no-break space) keeps the last line from being one word on a 360px phone.
+      'Built the create-auction steps: the vehicle-data form and damage marking on a car\u00a0diagram.',
       'Vehicle listing and auction-list screens from CMS content, built together with another developer.',
     ],
     image: { src: '/images/work/carcatcher.webp', alt: 'car-catcher.de create-auction step 4: a car outline with + markers for damage, and the reported entries below', width: 1600, height: 1000 },
@@ -310,7 +312,8 @@ export const WORK: CaseStudy[] = [
     slug: 'agrivi',
     client: 'Reroot (contract)',
     title: 'Agrivi marketing site',
-    tagline: 'WordPress rebuild of the marketing site of a farm-management SaaS.',
+    // \u00a0 (no-break space) keeps the next-project block from ending on one word on the desktop.
+    tagline: 'WordPress rebuild of the marketing site of a farm-management\u00a0SaaS.',
     description: 'Web developer on the Agrivi marketing site: a multilingual WordPress rebuild for a farm-management software company, adapting a bought theme to the design.',
     period: 'Jul 2020 – Mar 2021',
     role: 'Web developer (contract)',

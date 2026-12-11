@@ -218,7 +218,7 @@ describe('HeroStage', () => {
 
   it('gives phones a first screen that says he is available and leads to contact and the CV', () => {
     render(<HeroStage studies={FEATURED} />);
-    expect(document.querySelector('.hero-status')).toHaveTextContent('Available now Remote EU or US-East overlap');
+    expect(document.querySelector('.hero-status')).toHaveTextContent('Available now Remote EU or US-\u2060East overlap');
     expect(screen.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', '#message');
     expect(screen.getByRole('link', { name: /Frontend CV, PDF/ })).toHaveAttribute('href', PROFILE.cv.frontend);
   });

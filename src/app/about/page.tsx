@@ -57,8 +57,9 @@ export default function About() {
             I use AI coding tools daily for the mechanical parts of the job. Architecture, security decisions and every merged line
             are mine.
           </p>
+          {/* &#8288; (word joiner) keeps US-East from breaking at its hyphen. */}
           <p>
-            Based on Hvar, Croatia (CET). EU citizen. English fluent, Croatian native. Open to remote roles across the EU or with US-East overlap, and hybrid in Split
+            Based on Hvar, Croatia (CET). EU citizen. English fluent, Croatian native. Open to remote roles across the EU or with US-&#8288;East overlap, and hybrid in Split
             or Zagreb. Available now.
           </p>
         </div>
