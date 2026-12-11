@@ -46,12 +46,31 @@ export function glide(e: MouseEvent) {
   });
 }
 
+/**
+ * Click listener (capture, on the document) that hands a click on the bar during a page transition to
+ * the link under the pointer. The transition's layer covers the page then, and the bar is its own
+ * layer arriving on About, so the click lands on the document and the visitor's choice was lost.
+ */
+export function navThrough(e: MouseEvent) {
+  if (e.target !== document.documentElement && e.target !== document.body) return;
+  const link = [...document.querySelectorAll<HTMLElement>('.site-nav a')].find((a) => {
+    const r = a.getBoundingClientRect();
+    // A hidden link (the CV on phones) has an empty box at 0,0.
+    return r.width > 0 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+  });
+  link?.click();
+}
+
 export function Nav() {
   const path = usePathname();
   const bar = useRef<HTMLElement>(null);
   useEffect(() => {
     document.addEventListener('click', glide, true);
-    return () => document.removeEventListener('click', glide, true);
+    document.addEventListener('click', navThrough, true);
+    return () => {
+      document.removeEventListener('click', glide, true);
+      document.removeEventListener('click', navThrough, true);
+    };
   }, []);
   useEffect(() => {
     // The bar grows when its links wrap (a larger default text size): jumps and .from-top follow its

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { glide } from './nav';
+import { glide, navThrough } from './nav';
 
 afterEach(() => {
   vi.useRealTimers();
@@ -51,5 +51,37 @@ describe('glide', () => {
   it('leaves links to other pages alone, so the router and the restore on Back stay instant', () => {
     click('<a href="/about/"><span>About</span></a>');
     expect(document.documentElement.dataset.glide).toBeUndefined();
+  });
+});
+
+describe('navThrough', () => {
+  function setUp() {
+    document.body.innerHTML = '<header class="site-nav"><a href="/">Name</a><a href="/about/">About</a></header>';
+    const name = document.querySelector('a[href="/"]') as HTMLElement;
+    const about = document.querySelector('a[href="/about/"]') as HTMLElement;
+    about.getBoundingClientRect = () => DOMRect.fromRect({ x: 600, y: 20, width: 50, height: 20 });
+    const followed = vi.fn((e: Event) => e.preventDefault()); // jsdom cannot follow the link
+    const other = vi.fn((e: Event) => e.preventDefault());
+    name.addEventListener('click', other);
+    about.addEventListener('click', followed);
+    document.addEventListener('click', navThrough, true);
+    return { followed, other, about };
+  }
+  afterEach(() => document.removeEventListener('click', navThrough, true));
+
+  it('gives a click that a page transition took off the bar to the link under the pointer', () => {
+    const { followed, other } = setUp();
+    document.documentElement.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 620, clientY: 30 }));
+    expect(followed).toHaveBeenCalledTimes(1);
+    expect(other).not.toHaveBeenCalled();
+  });
+
+  it('leaves a click beside the links, and one the link got itself, as they are', () => {
+    const { followed, other, about } = setUp();
+    document.body.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 300, clientY: 400 }));
+    expect(followed).not.toHaveBeenCalled();
+    expect(other).not.toHaveBeenCalled();
+    about.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 620, clientY: 30 }));
+    expect(followed).toHaveBeenCalledTimes(1);
   });
 });
