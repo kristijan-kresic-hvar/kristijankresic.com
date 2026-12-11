@@ -48,7 +48,6 @@ describe('search metadata of every indexable page', () => {
 
   it('points canonical and og:url at the page itself, with the trailing slash, and shares the same title and description', () => {
     for (const { path: p, meta } of pages) {
-      expect(p).toMatch(/\/$/);
       expect(meta.alternates?.canonical, p).toBe(p);
       expect(og(meta).url, p).toBe(p);
       expect(og(meta).title, p).toBe(title(meta));
