@@ -47,17 +47,21 @@ export function glide(e: MouseEvent) {
 }
 
 /**
- * Click listener (capture, on the document) that hands a click on the bar during a page transition to
- * the link under the pointer. The transition's layer covers the page then, and the bar is its own
+ * Click listener (capture, on the document) that hands a click taken by a page transition to the
+ * link under the pointer. The transition's layer covers the page then, and the bar is its own
  * layer arriving on About, so the click lands on the document and the visitor's choice was lost.
+ * The bar wins where it is; an open dialog covers the page; a block still waiting to rise is unseen.
  */
 export function navThrough(e: MouseEvent) {
   if (e.target !== document.documentElement && e.target !== document.body) return;
-  const link = [...document.querySelectorAll<HTMLElement>('.site-nav a')].find((a) => {
-    const r = a.getBoundingClientRect();
-    // A hidden link (the CV on phones) has an empty box at 0,0.
+  // A hidden link (the CV on phones) has an empty box at 0,0.
+  const under = (el: Element) => {
+    const r = el.getBoundingClientRect();
     return r.width > 0 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-  });
+  };
+  const bar = document.querySelector('.site-nav');
+  const scope = document.querySelector('dialog[open]') ?? (bar && under(bar) ? bar : document);
+  const link = [...scope.querySelectorAll<HTMLElement>('a[href]')].find((a) => !a.closest('[data-wait]') && under(a));
   link?.click();
 }
 

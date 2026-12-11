@@ -76,6 +76,36 @@ describe('navThrough', () => {
     expect(other).not.toHaveBeenCalled();
   });
 
+  it('gives such a click to a link of the page under the pointer, unless the bar, a dialog or a waiting block is over it', () => {
+    const { followed, other } = setUp();
+    const bar = document.querySelector('header') as HTMLElement;
+    bar.getBoundingClientRect = () => DOMRect.fromRect({ x: 0, y: 0, width: 1000, height: 60 });
+    document.body.insertAdjacentHTML('beforeend', '<main><a href="/work/a/">A</a><div data-wait><a href="/work/b/">B</a></div></main>');
+    const a = document.querySelector('a[href="/work/a/"]') as HTMLElement;
+    const b = document.querySelector('a[href="/work/b/"]') as HTMLElement;
+    a.getBoundingClientRect = () => DOMRect.fromRect({ x: 100, y: 300, width: 200, height: 100 });
+    b.getBoundingClientRect = () => DOMRect.fromRect({ x: 100, y: 500, width: 200, height: 100 });
+    const page = vi.fn((e: Event) => e.preventDefault());
+    const waiting = vi.fn((e: Event) => e.preventDefault());
+    a.addEventListener('click', page);
+    b.addEventListener('click', waiting);
+    const click = (y: number) => document.documentElement.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 150, clientY: y }));
+    click(350);
+    expect(page).toHaveBeenCalledTimes(1);
+    click(550);
+    expect(waiting).not.toHaveBeenCalled();
+    // The bar lies over the page's top: a link scrolled under it is not what the visitor saw.
+    a.getBoundingClientRect = () => DOMRect.fromRect({ x: 100, y: 0, width: 200, height: 100 });
+    click(30);
+    expect(page).toHaveBeenCalledTimes(1);
+    document.body.insertAdjacentHTML('beforeend', '<dialog open><button>Close</button></dialog>');
+    a.getBoundingClientRect = () => DOMRect.fromRect({ x: 100, y: 300, width: 200, height: 100 });
+    click(350);
+    expect(page).toHaveBeenCalledTimes(1);
+    expect(followed).not.toHaveBeenCalled();
+    expect(other).not.toHaveBeenCalled();
+  });
+
   it('leaves a click beside the links, and one the link got itself, as they are', () => {
     const { followed, other, about } = setUp();
     document.body.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 300, clientY: 400 }));
