@@ -3,6 +3,7 @@
 import { getImageProps } from 'next/image';
 import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, ViewTransition } from 'react';
 import { lookedAt, plateMorph } from '@/components/plate';
+import { cameBack } from '@/lib/arrival';
 import { OPEN_LEAD } from '@/components/screens';
 import type { Annotation } from '@/content/work';
 
@@ -150,6 +151,8 @@ export function AnnotatedShot({
   const track = useRef(() => {});
   const pic = useRef<HTMLImageElement>(null);
   const [ready, setReady] = useState(false);
+  /** Reached by Back or Forward: the markers and lines were seen already and stand at rest. */
+  const [still] = useState(cameBack);
   /** True only while hydrating server HTML: the inline script must not be rendered on the client. */
   const fromServer = useSyncExternalStore(
     noop,
@@ -369,6 +372,7 @@ export function AnnotatedShot({
     <div
       ref={wrap}
       data-ready={ready || undefined}
+      data-still={still || undefined}
       suppressHydrationWarning
       style={{ '--ratio': width / height } as CSSProperties}
       className="shot relative grid gap-x-12 gap-y-8 lg:grid-cols-12"

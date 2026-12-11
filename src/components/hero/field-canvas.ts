@@ -1,3 +1,4 @@
+import { cameBack } from '@/lib/arrival';
 import { approach } from './motion';
 import { contours, depthAt, INDEX_EVERY, rgba, SPACING, type Shoal } from './field';
 
@@ -78,7 +79,11 @@ export function runField(canvas: HTMLCanvasElement, hero: HTMLElement, text: str
     ctx.stroke(open);
     ctx.strokeStyle = rgba(accent, ALPHA.index);
     ctx.stroke(index);
-    if (canvas.dataset.on === undefined) canvas.dataset.on = ''; // once: the CSS fades the canvas in from here
+    if (canvas.dataset.on === undefined) {
+      // Back or Forward, or a reload part-way down, comes back to a field already seen or not in view: it is simply there.
+      if (cameBack() || canvas.getBoundingClientRect().bottom <= 0) canvas.style.transition = 'none';
+      canvas.dataset.on = ''; // once: the CSS fades the canvas in from here
+    }
   }
 
   function frame(now: number) {
