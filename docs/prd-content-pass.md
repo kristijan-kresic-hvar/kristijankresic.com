@@ -40,7 +40,7 @@ Launch date: the LinkedIn post goes out on Tuesday 2026-12-15. Everything here i
 
 - C1. The owner's facts are the only authority for any claim. Nothing is invented, rounded up or imported from another page to make a line stronger. A stronger point that needs a fact the owner has not given goes to `.gauntlet/open-facts.md` as a question with the proposed line, and the site keeps what it has.
 - C2. No picture shows another person's name, face with a name, email or details. Every new or re-cropped picture gets a names check before it is used, and the check is recorded. The precedents in `.gauntlet/progress.md` (what is blurred, what stays) hold.
-- C3. No new page, section or component. Changes stay inside existing content fields and picture files. CSS or markup changes are allowed only to fix a break found in M4, and then the smallest one.
+- C3. No new page, section or component. Changes stay inside existing content fields and picture files. CSS or markup changes are allowed only to fix a break found in M3, or where H2 cannot be met by content alone (the recruiter walk found that on phones the nav's contact button lands below the CV links and the address), and then the smallest one.
 - C4. No motion changes. The motion probes of phase 7 stay fine on every page this phase touches.
 - C5. Phones and tablets come first: every change is looked at on phones and tablets in Chromium and WebKit before the desktop. The desktop must still work and pass the layout sweep. Its pixels may change only where content changed.
 - C6. The owner goes through text and pictures at the end. Every changed note, picture and line is recorded in `.gauntlet/content/owner-look.md` as before and after, with the reason in one line, so he can reverse any single one.
