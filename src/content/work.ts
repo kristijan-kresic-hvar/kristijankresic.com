@@ -239,9 +239,9 @@ export const WORK: CaseStudy[] = [
     ],
     image: { src: '/images/work/buddyins.webp', alt: 'Benefit Buddy comparing a Self-Funding plan with Cost of Care: plan inputs, a pie chart and a bar chart', width: 1600, height: 1000 },
     annotations: [
-      { x: 50, y: 15.3, title: 'Two plans side by side', text: 'Each module is one plan type, here Self-Funding beside Cost of Care. The + adds another module to compare.' },
-      { x: 4.9, y: 23.8, title: 'Every input goes to the API', text: 'Changing an age, a state or a planning assumption sends the plan to the Django REST API. The frontend only shows what comes back.' },
-      { x: 32, y: 34.4, title: 'Recharts charts from the response', text: 'The pie and bar charts, and the multipliers and totals beside them, are drawn with Recharts from what the API returns.' },
+      { x: 22, y: 14.8, title: 'An Excel model, rebuilt for the web', text: 'BuddyIns compared plans by hand in Excel. I built the frontend that replaced it: each module is one plan type, and the + adds another plan beside it.' },
+      { x: 27, y: 75.2, title: 'Every input goes to the API', text: 'Changing an age, a state or an assumption sends the plan to the Django REST API, and the Recharts charts redraw from the response. The frontend only shows what comes back.' },
+      { x: 68, y: 14.8, title: 'A wizard fills in the first plan', text: 'Agents can start from a question wizard I built. Its answers prefill a base plan and its chart, like this one. The wizard is in the gallery below.' },
     ],
     screens: [
       'Benefit Buddy wizard: questions with sliders on the left, the plan and its chart they prefill on the right',
