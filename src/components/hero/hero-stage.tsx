@@ -23,7 +23,6 @@ import type { CaseStudy } from '@/content/work';
 import { OPENING_KEY, OPENING_MS, OPENING_WAIT, startOpening } from './opening';
 import { runStageMotion } from './stage-motion';
 import { dragRail, plateAt, restingPlace } from './rail-drag';
-import './hero-stage.css';
 
 /** The statement, split so the first sentence can be set brighter than the rest. */
 const STATEMENT = [
