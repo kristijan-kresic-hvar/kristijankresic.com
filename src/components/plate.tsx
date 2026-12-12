@@ -8,6 +8,9 @@ const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
 /** The layouts where the hero stage is hidden and the rail of plates stands in for it (hero-stage.css). */
 const RAILED = '(max-width: 39.99rem), (max-width: 63.99rem) and (max-height: 31.24rem)';
 
+/** Every other layout: the hero stage shows and the rail's plates are hidden. */
+const STAGED = '(min-width: 40rem) and (min-height: 31.25rem), (min-width: 64rem)';
+
 /**
  * Where a priority plate is the one on screen above 48rem (below it every plate takes the 960px file,
  * so one preload covers both): the rail's in the rail layouts, the stage's elsewhere. The preloads ask
@@ -30,6 +33,7 @@ export function Plate({
   eager = false,
   priority = false,
   wideOnly = false,
+  railOnly = false,
   className = '',
 }: {
   study: CaseStudy;
@@ -40,6 +44,8 @@ export function Plate({
   priority?: boolean;
   /** Never shown in the phone layouts (the hero stage): there it loads nothing, so phones do not fetch six hidden plates. */
   wideOnly?: boolean;
+  /** Shown only in the rail layouts (the hero's rail): elsewhere it loads nothing, so a hidden copy never competes with the one on screen. */
+  railOnly?: boolean;
   className?: string;
 }) {
   const base = `/images/work/${study.slug}-plate`;
@@ -60,6 +66,7 @@ export function Plate({
   return (
     <picture>
       {wideOnly && <source media={RAILED} srcSet={BLANK} />}
+      {railOnly && <source media={STAGED} srcSet={BLANK} />}
       <source media="(max-width: 48rem)" srcSet={`${base}-sm.webp`} />
       <img {...props} srcSet={srcSet} sizes={sizes} alt={study.image?.alt ?? ''} draggable={false} className={`block aspect-[16/10] w-full object-cover ${className}`} />
     </picture>

@@ -277,8 +277,8 @@ export function HeroStage({ studies }: { studies: CaseStudy[] }) {
               <ViewTransition {...plateMorph(study.slug)} name={railed ? `plate-${study.slug}` : 'auto'} share={railed && i === active ? 'plate-morph' : 'none'}>
                 <span className="stage-thumb frame">
                   {/* The first one is the largest paint on a phone, so it does not wait to be lazy-loaded.
-                      From 1024px the rail is hidden: it names the stage's width so both ask for the same file. */}
-                  <Plate study={study} sizes="(min-width: 64rem) 61vw, 46vw" eager={i === 0} priority={i === 0} />
+                      Where the stage shows, the rail is hidden and its plates load nothing. */}
+                  <Plate study={study} sizes="46vw" eager={i === 0} priority={i === 0} railOnly />
                 </span>
               </ViewTransition>
             </Link>

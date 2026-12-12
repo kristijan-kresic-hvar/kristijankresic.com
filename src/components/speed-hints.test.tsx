@@ -27,6 +27,12 @@ describe('speed hints (F4, F5)', () => {
       expect(img.getAttribute('srcset')).toBe(`${first}-sm.webp 960w, ${first}.webp 1920w`);
       expect(img.getAttribute('loading')).toBe('eager');
     }
+    // Where a copy is hidden it loads a blank, so at any width only the copy on screen fetches at high priority.
+    const blanks = high.map((img) => Array.from(img.parentElement?.querySelectorAll('source') ?? []).find((s) => s.srcset.startsWith('data:')));
+    expect(blanks.map((s) => s?.media)).toEqual([
+      '(min-width: 40rem) and (min-height: 31.25rem), (min-width: 64rem)',
+      '(max-width: 39.99rem), (max-width: 63.99rem) and (max-height: 31.24rem)',
+    ]);
     for (const img of imgs(container)) {
       expect(img.getAttribute('width')).toBeTruthy();
       expect(img.getAttribute('height')).toBeTruthy();
