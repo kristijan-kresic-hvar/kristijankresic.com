@@ -595,6 +595,9 @@ body {
     transition:
       opacity 800ms var(--ease-out),
       translate 800ms var(--ease-out);
+    /* WebKit's scroll anchoring follows a rising block's translate: the page crept up by itself, and that
+       creep cancelled a glide started meanwhile (a tap on the name landed nowhere). Paints nothing. */
+    overflow-anchor: none;
   }
   .rise[data-wait] {
     opacity: 0;
