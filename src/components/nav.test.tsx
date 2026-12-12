@@ -87,6 +87,34 @@ describe('glide', () => {
     vi.unstubAllGlobals();
   });
 
+  it('lets the tap of a touch on the bar soon after the tap go through, as the glide never carries the bar', () => {
+    window.dispatchEvent(new Event('scrollend'));
+    const to = vi.fn();
+    vi.stubGlobal('scrollTo', to);
+    document.body.innerHTML = '<header class="site-nav"><a href="#work">Work</a></header><a href="#contact"><span>Email me</span></a>';
+    (document.querySelector('header') as HTMLElement).getBoundingClientRect = () => new DOMRect(0, 0, 390, 57);
+    const link = document.querySelector('a[href="#contact"]') as HTMLElement;
+    link.getBoundingClientRect = () => new DOMRect(0, 400, 100, 40);
+    link.addEventListener('click', (e) => {
+      glide(e);
+      e.preventDefault();
+    });
+    const tapThenTouch = (x: number, y: number) => {
+      link.querySelector('span')?.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+      const t = new Event('touchstart');
+      Object.defineProperty(t, 'touches', { value: [{ clientX: x, clientY: y }] });
+      window.dispatchEvent(t);
+      const end = new Event('touchend', { cancelable: true });
+      window.dispatchEvent(end);
+      return end.defaultPrevented;
+    };
+    expect(tapThenTouch(40, 28)).toBe(false); // Work in the bar: the glide stops and Work gets its tap
+    expect(to).toHaveBeenCalledTimes(1);
+    expect(tapThenTouch(50, 700)).toBe(true); // the page body: the touch only stops the glide
+    expect(to).toHaveBeenCalledTimes(2);
+    vi.unstubAllGlobals();
+  });
+
   it('starts the glide again through the same link when the finger of a second tap on it lifts, as Mobile Safari halts it on touch', () => {
     window.dispatchEvent(new Event('scrollend'));
     document.body.innerHTML = '<a href="#message"><span>Email me</span></a>';

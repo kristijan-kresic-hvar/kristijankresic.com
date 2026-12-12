@@ -51,7 +51,10 @@ export function glide(e: MouseEvent) {
     stopped = true;
     // A touch that stops the glide soon after the tap only stops it, as on a phone's own scrolling: the glide may
     // have carried a link under the finger that the visitor never saw there. A drag ends uncancelable and is left alone.
-    if (touch && soon) addEventListener('touchend', (end) => end.preventDefault(), { capture: true, once: true, passive: false });
+    const bar = document.querySelector('.site-nav')?.getBoundingClientRect();
+    // Not on the bar (its box, both rows when it wraps): the glide never moves it, so a tap there is the visitor's.
+    const onBar = !!touch && !!bar && touch.clientX >= bar.left && touch.clientX <= bar.right && touch.clientY >= bar.top && touch.clientY <= bar.bottom;
+    if (touch && soon && !onBar) addEventListener('touchend', (end) => end.preventDefault(), { capture: true, once: true, passive: false });
     done();
     scrollTo({ top: scrollY, behavior: 'instant' });
   };
