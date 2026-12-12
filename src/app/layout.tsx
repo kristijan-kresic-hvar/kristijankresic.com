@@ -8,8 +8,6 @@ import { Reveals } from '@/components/reveals';
 import { PROFILE } from '@/content/profile';
 import { HOME, SITE, SITE_IMAGE } from '@/lib/seo';
 import './globals.css';
-// In the shared sheet, not the landing's own: a link to / prefetches the landing, and its own sheet came as a preload no page used (a console warning).
-import '@/components/hero/hero-stage.css';
 
 const geist = Geist({ subsets: ['latin', 'latin-ext'], variable: '--font-geist', display: 'swap' });
 // Mono only sets small data (frame numbers, markers), so it is not worth a preload ahead of the LCP.
