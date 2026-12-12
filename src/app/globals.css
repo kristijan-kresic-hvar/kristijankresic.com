@@ -1728,6 +1728,12 @@ li + li > .callout {
     max-width: calc((100svh - var(--nav-h) - 1rem - 2px) * var(--r, 1.6) + 2px);
     margin-inline: auto;
   }
+  /* At a large text size the bar can take half a phone on its side: a capture stays at least 5.25rem tall, room
+     for its label, and never taller than the window under the bar. Its picture is cropped from the top. */
+  .sc-frame {
+    max-width: calc(max(5.25rem, 100svh - var(--nav-h) - 1rem - 2px) * var(--r, 1.6) + 2px);
+    max-height: calc(100svh - var(--nav-h));
+  }
   .sc-grid[data-phone] li .sc-frame {
     --r: 0.6;
   }
