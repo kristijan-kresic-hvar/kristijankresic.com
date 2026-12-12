@@ -136,11 +136,10 @@ let last: { box: DOMRect; t: number; path: string; glide: boolean } | undefined;
  */
 export function navThrough(e: MouseEvent) {
   const html = document.documentElement;
-  // A hidden link (the CV on phones) has an empty box at 0,0.
-  const under = (r: DOMRect) => r.width > 0 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+  const under = (r: DOMRect) => inside(e, r);
   const bar = document.querySelector('.site-nav');
   const onBar = !!bar && under(bar.getBoundingClientRect());
-  if (e.detail && !onBar && last && (location.pathname !== last.path || last.glide) && e.timeStamp - last.t < REPEAT && under(last.box)) {
+  if (last && tapAgain(e)) {
     last.t = e.timeStamp; // a third tap is a repeat of the second
     e.preventDefault();
     e.stopPropagation();
@@ -158,15 +157,38 @@ export function navThrough(e: MouseEvent) {
   if (covered) link?.click();
 }
 
+/** Whether a pointer is at a place in a box. A hidden link (the CV on phones) has an empty box at 0,0. */
+function inside(e: MouseEvent, r: DOMRect) {
+  return r.width > 0 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+}
+
+/** Whether a pointer event repeats the link last tapped, by the rule of `navThrough`: it must do nothing. */
+function tapAgain(e: MouseEvent) {
+  const bar = document.querySelector('.site-nav');
+  const onBar = !!bar && inside(e, bar.getBoundingClientRect());
+  return !!e.detail && !onBar && !!last && (location.pathname !== last.path || last.glide) && e.timeStamp - last.t < REPEAT && inside(e, last.box);
+}
+
+/**
+ * Mousedown listener (capture, on the document) for the same repeat: when a touch's lift could not be
+ * cancelled, its mousedown would focus what the glide carried under the finger (a select opens its
+ * picker on iOS) before `navThrough` drops the click. Cancelling it keeps focus where it is.
+ */
+export function holdFocus(e: MouseEvent) {
+  if (tapAgain(e)) e.preventDefault();
+}
+
 export function Nav() {
   const path = usePathname();
   const bar = useRef<HTMLElement>(null);
   useEffect(() => {
     document.addEventListener('click', glide, true);
     document.addEventListener('click', navThrough, true);
+    document.addEventListener('mousedown', holdFocus, true);
     return () => {
       document.removeEventListener('click', glide, true);
       document.removeEventListener('click', navThrough, true);
+      document.removeEventListener('mousedown', holdFocus, true);
     };
   }, []);
   useEffect(() => {

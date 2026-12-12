@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { glide, navThrough } from './nav';
+import { glide, holdFocus, navThrough } from './nav';
 
 afterEach(() => {
   vi.useRealTimers();
@@ -457,6 +457,37 @@ describe('navThrough', () => {
     tap(plate, 200, 400, 700); // a deliberate tap later belongs to what is there
     expect(opened).toHaveBeenCalledTimes(1);
     document.removeEventListener('click', glide, true);
+    window.dispatchEvent(new Event('scrollend'));
+  });
+
+  it('cancels the mousedown of such a repeat, so nothing the glide carried under the pointer takes focus', () => {
+    setUp();
+    document.removeEventListener('click', navThrough, true);
+    document.addEventListener('click', glide, true); // before navThrough, as the bar adds them
+    document.addEventListener('click', navThrough, true);
+    document.addEventListener('mousedown', holdFocus, true);
+    const bar = document.querySelector('header') as HTMLElement;
+    bar.getBoundingClientRect = () => DOMRect.fromRect({ x: 0, y: 0, width: 1000, height: 60 });
+    const chip = Object.assign(document.createElement('a'), { href: '#message' });
+    chip.getBoundingClientRect = () => DOMRect.fromRect({ x: 100, y: 20, width: 200, height: 400 }); // runs under the bar
+    chip.addEventListener('click', (e) => e.preventDefault());
+    document.body.append(chip);
+    const down = (x: number, y: number, after: number) => {
+      now += after;
+      const e = new MouseEvent('mousedown', { bubbles: true, cancelable: true, clientX: x, clientY: y, detail: 1 });
+      Object.defineProperty(e, 'timeStamp', { value: now });
+      document.body.dispatchEvent(e);
+      return e.defaultPrevented;
+    };
+    now += 1e4;
+    expect(down(200, 400, 0)).toBe(false); // no tap started a glide
+    tap(chip, 200, 400, 0);
+    expect(down(200, 400, 150)).toBe(true); // the field there takes no focus
+    expect(down(200, 30, 50)).toBe(false); // over the bar
+    expect(down(200, 600, 50)).toBe(false); // outside the box
+    expect(down(200, 400, 450)).toBe(false); // 700 ms after the tap: the visitor's own
+    document.removeEventListener('click', glide, true);
+    document.removeEventListener('mousedown', holdFocus, true);
     window.dispatchEvent(new Event('scrollend'));
   });
 
