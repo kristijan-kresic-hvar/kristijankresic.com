@@ -248,7 +248,7 @@ export function Screens({
                 >
                   {/* Captures differ in height and are served as they are, so there is nothing for next/image to do. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.src} alt={p.alt} loading={i === shown ? 'eager' : 'lazy'} onClick={(e) => toggleZoom(e, i)} />
+                  <img src={p.src} alt={p.alt} loading={i === shown ? 'eager' : 'lazy'} decoding={i === shown ? undefined : 'async'} onClick={(e) => toggleZoom(e, i)} />
                 </div>
               ))}
             </div>

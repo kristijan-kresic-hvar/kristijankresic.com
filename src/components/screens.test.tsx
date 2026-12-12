@@ -227,3 +227,17 @@ describe('zoom', () => {
     expect(zoomScroll({ fx: 0.5, fy: 0.5, width: 1000, height: 600, px: 195, py: 300 })).toEqual({ left: 305, top: 0 });
   });
 });
+
+describe('lightbox speed hints (F5)', () => {
+  it('the opened picture loads at once; the others wait and decode off the main thread', () => {
+    render(<Screens title="Demo" screens={screens} />);
+    fireEvent.click(screen.getByRole('link', { name: 'Demo form, view full size' }));
+    const shown = screen.getByRole('img', { name: 'Demo form' });
+    expect(shown).toHaveAttribute('loading', 'eager');
+    for (const name of ['Demo list', 'Demo chart']) {
+      const img = screen.getByRole('img', { name });
+      expect(img).toHaveAttribute('loading', 'lazy');
+      expect(img).toHaveAttribute('decoding', 'async');
+    }
+  });
+});
