@@ -156,6 +156,55 @@ describe('glide', () => {
     expect(end.defaultPrevented).toBe(true);
   });
 
+  /** A link with a glide started by a tap at 50,420, and a way to touch down and lift there or near it. */
+  function tapped() {
+    window.dispatchEvent(new Event('scrollend'));
+    document.body.innerHTML = '<a href="#message"><span>Email me</span></a>';
+    const link = document.querySelector('a') as HTMLElement;
+    link.getBoundingClientRect = () => new DOMRect(0, 400, 100, 40);
+    const clicks = vi.fn((e: MouseEvent) => {
+      glide(e);
+      e.preventDefault();
+    });
+    link.addEventListener('click', clicks);
+    link.querySelector('span')?.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+    const touch = (opts: { end?: 'touchend' | 'touchcancel'; cancelable?: boolean; to?: number; at?: number }) => {
+      const down = new Event('touchstart');
+      Object.defineProperty(down, 'touches', { value: [{ clientX: 50, clientY: 420 }] });
+      if (opts.at) Object.defineProperty(down, 'timeStamp', { value: opts.at });
+      window.dispatchEvent(down);
+      const up = new Event(opts.end ?? 'touchend', { cancelable: opts.cancelable ?? true });
+      Object.defineProperty(up, 'changedTouches', { value: [{ clientX: 50, clientY: opts.to ?? 421 }] });
+      window.dispatchEvent(up);
+      return up.defaultPrevented;
+    };
+    return { clicks, touch };
+  }
+
+  it('cancels the lift of a second tap on the link that lands after the glide has ended, for 700 ms after the tap', () => {
+    const { clicks, touch } = tapped();
+    window.dispatchEvent(new Event('scrollend')); // the glide is over before the second tap comes
+    expect(touch({})).toBe(true); // what the glide carried under the finger gets no focus and opens no menu
+    expect(clicks).toHaveBeenCalledTimes(2);
+    expect(touch({ at: 1e15 })).toBe(false); // long after the tap: the visitor's own tap on what is there
+    expect(clicks).toHaveBeenCalledTimes(2);
+  });
+
+  it('starts the glide again when the touch of a second tap ends as touchcancel, or uncancelable without moving', () => {
+    const { clicks, touch } = tapped();
+    touch({ end: 'touchcancel', cancelable: false });
+    expect(clicks).toHaveBeenCalledTimes(2);
+    expect(touch({ cancelable: false })).toBe(false);
+    expect(clicks).toHaveBeenCalledTimes(3);
+  });
+
+  it('leaves a finger that moved from the link before lifting to the visitor, as a drag', () => {
+    const { clicks, touch } = tapped();
+    expect(touch({ to: 480 })).toBe(false);
+    expect(touch({ end: 'touchcancel', to: 480 })).toBe(false);
+    expect(clicks).toHaveBeenCalledTimes(1);
+  });
+
   it('glides to the top for a bar link to the page already on screen, dropping the hash and keeping the router state', () => {
     window.dispatchEvent(new Event('scrollend'));
     const to = vi.fn();

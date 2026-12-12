@@ -36,24 +36,13 @@ export function glide(e: MouseEvent) {
     for (const type of TAKE_OVER) removeEventListener(type, stop, true);
     removeEventListener('scrollend', done);
   };
-  // The same link tapped again soon (its box as it was, in the window) asks for the same place: the glide goes on.
-  const box = link.getBoundingClientRect();
-  let stopped = false;
+  // The same link tapped again soon asks for the same place: `again` takes that touch, running glide or not.
+  if (e.detail) tapped = { link, box: link.getBoundingClientRect(), t: e.timeStamp };
+  addEventListener('touchstart', again, { capture: true, passive: true }); // once: the same listener is not added twice
   const stop = (ev: Event) => {
     const touch = 'touches' in ev ? (ev as TouchEvent).touches[0] : undefined;
     const soon = ev.timeStamp - e.timeStamp < REPEAT;
-    if (touch && soon && touch.clientX >= box.left && touch.clientX <= box.right && touch.clientY >= box.top && touch.clientY <= box.bottom) {
-      // Mobile Safari halts a smooth scroll the moment any finger goes down, so the glide starts again once this one
-      // lifts, through the same link. A drag ends uncancelable and is the visitor's; so is a touch that stopped the glide since.
-      const again = (end: TouchEvent) => {
-        if (!end.cancelable || stopped) return;
-        end.preventDefault(); // its mousedown would focus a field the glide carried there, halting the glide short
-        link.click();
-      };
-      addEventListener('touchend', again, { capture: true, once: true, passive: false });
-      return;
-    }
-    stopped = true;
+    if (repeats(ev)) return;
     // A touch that stops the glide soon after the tap only stops it, as on a phone's own scrolling: the glide may
     // have carried a link under the finger that the visitor never saw there. A drag ends uncancelable and is left alone.
     const bar = document.querySelector('.site-nav')?.getBoundingClientRect();
@@ -80,6 +69,46 @@ export function glide(e: MouseEvent) {
 
 /** How soon after a tap the next one at the same place is the same tap again, in ms: as long as the longest page transition, a plate's journey. */
 const REPEAT = 700;
+
+/** How far a finger may move between going down and lifting for a tap, in px; further is a drag. */
+const SLOP = 10;
+
+/** The pointer tap that last started a glide: its link, the link's box then (in the window), and when. */
+let tapped: { link: HTMLAnchorElement; box: DOMRect; t: number } | undefined;
+
+/** Ends the wait for the lift of a touch that repeats that tap. */
+let lifting: AbortController | undefined;
+
+/** Whether a touch going down is that tap again: inside the link's old box, less than REPEAT ms after it. */
+function repeats(ev: Event) {
+  const p = 'touches' in ev ? (ev as TouchEvent).touches[0] : undefined;
+  const b = tapped?.box;
+  return !!p && !!b && ev.timeStamp - (tapped?.t ?? 0) < REPEAT && p.clientX >= b.left && p.clientX <= b.right && p.clientY >= b.top && p.clientY <= b.bottom;
+}
+
+/**
+ * Mobile Safari halts a smooth scroll the moment a finger goes down, so a touch repeating the tap starts
+ * the glide again through the same link once it lifts, also when the glide had already ended. Its lift is
+ * cancelled: its mousedown would focus a field the glide carried there, open its menu, or halt the glide short.
+ */
+function again(ev: Event) {
+  lifting?.abort(); // a second finger going down makes the first no tap
+  const p = 'touches' in ev ? (ev as TouchEvent).touches[0] : undefined;
+  if (!tapped || !p || !repeats(ev)) return;
+  const { link } = tapped;
+  const ac = (lifting = new AbortController());
+  // touchcancel too: Safari may end the touch so when the scroll halts under it.
+  const lift = (end: Event) => {
+    ac.abort();
+    const q = 'changedTouches' in end ? (end as TouchEvent).changedTouches[0] : undefined;
+    // A finger that moved is a drag, the visitor's; a lift with no place (a synthetic one) can only tell by cancelable.
+    if (q ? Math.hypot(q.clientX - p.clientX, q.clientY - p.clientY) > SLOP : !end.cancelable) return;
+    if (end.cancelable) end.preventDefault();
+    link.click(); // where the page already is, it scrolls nowhere
+  };
+  addEventListener('touchend', lift, { capture: true, passive: false, signal: ac.signal });
+  addEventListener('touchcancel', lift, { capture: true, passive: false, signal: ac.signal });
+}
 
 /** The link last tapped: its box in the window, when, the page it was on, and whether it started a glide. */
 let last: { box: DOMRect; t: number; path: string; glide: boolean } | undefined;
