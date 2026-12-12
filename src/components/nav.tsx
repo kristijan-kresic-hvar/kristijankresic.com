@@ -38,10 +38,17 @@ export function glide(e: MouseEvent) {
   };
   // The same link tapped again soon (its box as it was, in the window) asks for the same place: the glide goes on.
   const box = link.getBoundingClientRect();
+  let stopped = false;
   const stop = (ev: Event) => {
     const touch = 'touches' in ev ? (ev as TouchEvent).touches[0] : undefined;
     const soon = ev.timeStamp - e.timeStamp < REPEAT;
-    if (touch && soon && touch.clientX >= box.left && touch.clientX <= box.right && touch.clientY >= box.top && touch.clientY <= box.bottom) return;
+    if (touch && soon && touch.clientX >= box.left && touch.clientX <= box.right && touch.clientY >= box.top && touch.clientY <= box.bottom) {
+      // Mobile Safari halts a smooth scroll the moment any finger goes down, so the glide starts again once this one
+      // lifts, through the same link. A drag ends uncancelable and is the visitor's; so is a touch that stopped the glide since.
+      addEventListener('touchend', (end) => end.cancelable && !stopped && link.click(), { capture: true, once: true });
+      return;
+    }
+    stopped = true;
     // A touch that stops the glide soon after the tap only stops it, as on a phone's own scrolling: the glide may
     // have carried a link under the finger that the visitor never saw there. A drag ends uncancelable and is left alone.
     if (touch && soon) addEventListener('touchend', (end) => end.preventDefault(), { capture: true, once: true, passive: false });

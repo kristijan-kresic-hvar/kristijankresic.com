@@ -87,6 +87,29 @@ describe('glide', () => {
     vi.unstubAllGlobals();
   });
 
+  it('starts the glide again through the same link when the finger of a second tap on it lifts, as Mobile Safari halts it on touch', () => {
+    window.dispatchEvent(new Event('scrollend'));
+    document.body.innerHTML = '<a href="#message"><span>Email me</span></a>';
+    const link = document.querySelector('a') as HTMLElement;
+    link.getBoundingClientRect = () => new DOMRect(0, 400, 100, 40);
+    const clicks = vi.fn((e: MouseEvent) => {
+      glide(e);
+      e.preventDefault();
+    });
+    link.addEventListener('click', clicks);
+    link.querySelector('span')?.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+    const touch = new Event('touchstart');
+    Object.defineProperty(touch, 'touches', { value: [{ clientX: 50, clientY: 420 }] });
+    window.dispatchEvent(touch);
+    window.dispatchEvent(new Event('touchend', { cancelable: true }));
+    expect(clicks).toHaveBeenCalledTimes(2);
+    expect('glide' in document.documentElement.dataset).toBe(true);
+    // A drag from the same place ends uncancelable: the visitor's scroll, not a tap, so nothing starts again.
+    window.dispatchEvent(touch);
+    window.dispatchEvent(new Event('touchend'));
+    expect(clicks).toHaveBeenCalledTimes(2);
+  });
+
   it('glides to the top for a bar link to the page already on screen, dropping the hash and keeping the router state', () => {
     window.dispatchEvent(new Event('scrollend'));
     const to = vi.fn();
