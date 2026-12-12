@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { Fragment, ViewTransition } from 'react';
 import { AnnotatedShot } from '@/components/annotated-shot';
 import { Container } from '@/components/container';
+import { HomeLink } from '@/components/home-link';
 import { ContourField } from '@/components/contour-field';
 import { Plate, plateMorph } from '@/components/plate';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from '@/components/icons';
@@ -68,9 +69,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
       <JsonLd data={breadcrumbLd(study)} />
       <Container className="pt-6 sm:pt-8">
         <nav aria-label="Projects" className="cs-slate">
-          <Link href="/#work">
+          <HomeLink href="/#work">
             <ArrowLeft /> All work
-          </Link>
+          </HomeLink>
           <span>
             {!study.featured && <span className="mr-3 max-sm:hidden">Earlier work</span>}
             <span className="cs-count">

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { Container } from '@/components/container';
+import { HomeLink } from '@/components/home-link';
 import { ArrowLeft } from '@/components/icons';
 import { PROFILE } from '@/content/profile';
 
@@ -22,9 +22,9 @@ export default function NotSent() {
         </a>
         .
       </p>
-      <Link href="/" className="page-back link mt-8 inline-flex items-center gap-2 text-text-primary">
+      <HomeLink href="/" className="page-back link mt-8 inline-flex items-center gap-2 text-text-primary">
         <ArrowLeft /> Back to the start
-      </Link>
+      </HomeLink>
     </Container>
   );
 }

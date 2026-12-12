@@ -1,9 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { Container } from './container';
+import { HomeLink } from './home-link';
 import { PROFILE } from '@/content/profile';
 
 const LINKS = [
@@ -139,9 +139,9 @@ export function Nav() {
   return (
     <header ref={bar} className="site-nav sticky top-0 z-40 bg-bg-base/85 backdrop-blur-md">
       <Container className="flex min-h-14 items-center justify-between gap-4 sm:min-h-16">
-        <Link href="/" className="font-semibold tracking-tight text-text-primary">
+        <HomeLink href="/" className="font-semibold tracking-tight text-text-primary">
           <span className="nav-name">{PROFILE.name}</span>
-        </Link>
+        </HomeLink>
         <nav aria-label="Primary" className="flex items-center gap-4 text-sm sm:gap-7">
           {LINKS.map((l) =>
             l.href === '/#work' && path === '/' ? (
@@ -151,7 +151,7 @@ export function Nav() {
                 {l.label}
               </a>
             ) : (
-              <Link
+              <HomeLink
                 key={l.href}
                 href={l.href}
                 // The CV is a PDF, not a route: prefetching it only logs a 404 for a route payload that never exists.
@@ -163,7 +163,7 @@ export function Nav() {
               >
                 {l.label}
                 {l.href.endsWith('.pdf') && <span className="sr-only"> (frontend, PDF)</span>}
-              </Link>
+              </HomeLink>
             ),
           )}
           {/* To the address, both CVs and the form at the foot of every page: the phone bar has no CV link, so this is the one tap to it. */}
