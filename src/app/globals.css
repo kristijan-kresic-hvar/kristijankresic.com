@@ -718,7 +718,8 @@ body {
 }
 .end-lead {
   display: block;
-  max-width: 24ch;
+  /* 24ch in Geist 600, set in em: ch follows the font, so the fallback wrapped narrower and the swap reflowed it (CLS). */
+  max-width: 16.39em;
 }
 /* One line at every width: the address is 14.3em wide in Geist 600, so its size is capped at
    1/14.3 of the sentence block (7cqi), less a few percent for hinting. Longer text wraps. */
