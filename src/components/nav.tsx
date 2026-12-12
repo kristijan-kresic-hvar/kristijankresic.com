@@ -45,7 +45,12 @@ export function glide(e: MouseEvent) {
     if (touch && soon && touch.clientX >= box.left && touch.clientX <= box.right && touch.clientY >= box.top && touch.clientY <= box.bottom) {
       // Mobile Safari halts a smooth scroll the moment any finger goes down, so the glide starts again once this one
       // lifts, through the same link. A drag ends uncancelable and is the visitor's; so is a touch that stopped the glide since.
-      addEventListener('touchend', (end) => end.cancelable && !stopped && link.click(), { capture: true, once: true });
+      const again = (end: TouchEvent) => {
+        if (!end.cancelable || stopped) return;
+        end.preventDefault(); // its mousedown would focus a field the glide carried there, halting the glide short
+        link.click();
+      };
+      addEventListener('touchend', again, { capture: true, once: true, passive: false });
       return;
     }
     stopped = true;

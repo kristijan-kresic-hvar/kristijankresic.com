@@ -138,6 +138,24 @@ describe('glide', () => {
     expect(clicks).toHaveBeenCalledTimes(2);
   });
 
+  it('cancels the lift of that second tap, so it focuses no field the glide carried under the finger', () => {
+    window.dispatchEvent(new Event('scrollend'));
+    document.body.innerHTML = '<a href="#message"><span>Email me</span></a>';
+    const link = document.querySelector('a') as HTMLElement;
+    link.getBoundingClientRect = () => new DOMRect(0, 400, 100, 40);
+    link.addEventListener('click', (e) => {
+      glide(e);
+      e.preventDefault();
+    });
+    link.querySelector('span')?.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+    const touch = new Event('touchstart');
+    Object.defineProperty(touch, 'touches', { value: [{ clientX: 50, clientY: 420 }] });
+    window.dispatchEvent(touch);
+    const end = new Event('touchend', { cancelable: true });
+    window.dispatchEvent(end);
+    expect(end.defaultPrevented).toBe(true);
+  });
+
   it('glides to the top for a bar link to the page already on screen, dropping the hash and keeping the router state', () => {
     window.dispatchEvent(new Event('scrollend'));
     const to = vi.fn();
