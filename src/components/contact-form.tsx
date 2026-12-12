@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState, type SubmitEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type SubmitEvent } from 'react';
 import { PROFILE } from '@/content/profile';
 
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_URL ?? '/api/contact';
@@ -12,6 +12,13 @@ const FIELD_ERRORS: Record<string, string> = {
   email: 'Add a full email address, such as name@example.com.',
   message: 'Write a few words about what you need.',
 };
+
+const INTENTS = [
+  { value: 'hire', label: 'hiring for a role' },
+  { value: 'project', label: 'starting a project' },
+];
+/** The longest choice's length: on a phone at a large text size the choice's text is sized to fit it (globals.css, .cf-pick). */
+const PICK_LEN = { '--pick-len': Math.max(...INTENTS.map((i) => i.label.length)) } as CSSProperties;
 
 type State = { step: 'idle' | 'sending' } | { step: 'sent'; name: string; email: string; height: number } | { step: 'failed'; limited: boolean };
 
@@ -131,9 +138,12 @@ export function ContactForm() {
         </span>{' '}
         <span className="cf-part">
           <label htmlFor="cf-intent">and I&rsquo;m</label>{' '}
-          <select id="cf-intent" className="cf-blank cf-pick" aria-label="What it is about" defaultValue="hire" {...blankProps('intent')}>
-            <option value="hire">hiring for a role</option>
-            <option value="project">starting a project</option>
+          <select id="cf-intent" className="cf-blank cf-pick" style={PICK_LEN} aria-label="What it is about" defaultValue="hire" {...blankProps('intent')}>
+            {INTENTS.map((i) => (
+              <option key={i.value} value={i.value}>
+                {i.label}
+              </option>
+            ))}
           </select>
           {/* The space shares the stop's text node: split apart they measure a hair wider and move the desktop sentence. */}
           <span className="cf-stop">. </span>

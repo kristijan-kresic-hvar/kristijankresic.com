@@ -66,6 +66,12 @@ describe('ContactForm', () => {
     expect(options).toEqual(['hiring for a role', 'starting a project']);
   });
 
+  it('tells the choice how long its longest option is, so a large text size can fit it on a phone', () => {
+    render(<ContactForm />);
+    const longest = Math.max(...screen.getAllByRole('option').map((o) => o.textContent.length));
+    expect(screen.getByRole('combobox', { name: 'What it is about' }).style.getPropertyValue('--pick-len')).toBe(String(longest));
+  });
+
   it('sends the fields as JSON, shows progress once, then a confirmation that says what happens next', async () => {
     let finish: (r: Response) => void = () => {};
     const fetchMock = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(() => new Promise((r) => (finish = r)));

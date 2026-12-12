@@ -145,11 +145,11 @@ export function Nav() {
   const tone = 'text-text-body transition-colors duration-(--duration-instant) hover:text-text-primary';
   return (
     <header ref={bar} className="site-nav sticky top-0 z-40 bg-bg-base/85 backdrop-blur-md">
-      <Container className="flex min-h-14 items-center justify-between gap-4 sm:min-h-16">
+      <Container className="flex min-h-14 flex-wrap items-center justify-between gap-4 sm:min-h-16">
         <HomeLink href="/" className="font-semibold tracking-tight text-text-primary">
           <span className="nav-name">{PROFILE.name}</span>
         </HomeLink>
-        <nav aria-label="Primary" className="flex items-center gap-4 text-sm sm:gap-7">
+        <nav aria-label="Primary" className="ms-auto flex items-center gap-4 text-sm sm:gap-7">
           {LINKS.map((l) =>
             l.href === '/#work' && path === '/' ? (
               // On the landing this is a plain in-page link: the browser scrolls there itself, smoothly, and

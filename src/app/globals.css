@@ -646,21 +646,23 @@ body {
     --reach: -0.8125rem;
   }
 }
-/* When the row does not fit (a larger default text size, longer words): the name gives way first and
-   ends in an ellipsis, keeping at least 3rem, then the links wrap, right-aligned, and the bar grows
-   (nav.tsx keeps --nav-h at its real height). The name clips in a span, so the link's touch box does not. */
+/* When the row does not fit (a larger default text size, longer words): the links move to a row of
+   their own under the name, right-aligned, and wrap there if they must; the name takes two lines on a
+   row too narrow for it. It is never cut. The bar grows (nav.tsx keeps --nav-h at its real height).
+   The padding keeps the links' finger-high boxes inside a grown bar; one row stays centred in its min-height. */
+.site-nav > div {
+  row-gap: 0.25rem;
+  padding-block: 0.25rem;
+}
 .site-nav > div > a {
   min-width: 0;
 }
 .nav-name {
   display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow: hidden; /* as before: trims the last letter's faint overhang, which the signed-off bar never showed */
 }
 .site-nav nav {
-  flex-shrink: 0;
-  max-width: calc(100% - 4rem);
+  min-width: 0;
   flex-wrap: wrap;
   justify-content: flex-end;
   row-gap: 0.25rem;
@@ -963,9 +965,12 @@ body {
     padding: 0 0.875rem;
     line-height: normal;
   }
+  /* At a large text size the longest choice (--pick-len characters, from contact-form.tsx) still fits:
+     the caret's gap stops growing, then the text gives way. At the normal size this is 40px and 1rem. */
   .cf-pick {
-    padding-right: 2.5rem;
+    padding-right: min(2.5rem, 0.875rem + 26px);
     background-position: right 0.875rem center;
+    font-size: min(var(--text-phone-body), (100vw - 4.25rem - 26px) / (var(--pick-len) * 0.46));
   }
   .cf-ask {
     margin-top: 1.25rem;
