@@ -1,10 +1,10 @@
 export const PROFILE = {
   name: 'Kristijan Krešić',
+  /** The name as recruiters type it, without diacritics, so a search for it finds the site. */
+  nameAscii: 'Kristijan Kresic',
   headline: 'Frontend engineer',
   stackLine: 'React · Next.js · TypeScript',
   email: 'kristijan.kresic.dev@gmail.com',
-  phone: '+385 91 9027 183',
-  phoneHref: 'tel:+385919027183',
   github: 'https://github.com/kristijan-kresic-hvar',
   linkedin: 'https://www.linkedin.com/in/kkwebdev/',
   location: 'Hvar, Croatia (CET)',
