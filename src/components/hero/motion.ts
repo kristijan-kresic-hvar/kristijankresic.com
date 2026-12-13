@@ -7,7 +7,7 @@ export const TILT = { x: 4, y: 5.5 } as const;
 export const WEIGHT = { rest: 560, peak: 840 } as const;
 
 /** Where the plate rests with no pointer on it: leaned back and away, a band of light across it. */
-export const REST = { rx: 2.5, ry: 4.5, lx: 30, lit: 0.6 } as const;
+export const REST = { rx: 2.5, ry: 4.5, lx: 30, lit: 0.4 } as const;
 
 /** Moves `current` toward `target` by a share that depends on elapsed time, not on frame rate. */
 export function approach(current: number, target: number, dt: number, rate: number): number {

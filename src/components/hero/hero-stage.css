@@ -622,7 +622,7 @@
   --rx: 2.5deg;
   --ry: 4.5deg;
   --lx: 30%;
-  --lit: 0.6;
+  --lit: 0.4;
   position: relative;
   --back: max(-54px, -2.8vw); /* in step with the perspective, which follows the grid */
   perspective: clamp(800px, 76vw, 1460px);

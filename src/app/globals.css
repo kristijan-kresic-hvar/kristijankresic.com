@@ -2177,7 +2177,7 @@ html:has(.lightbox[open]) {
     background: linear-gradient(
       105deg,
       transparent calc(var(--sweep) - 15%),
-      color-mix(in srgb, var(--color-text-primary) 18%, transparent) var(--sweep),
+      color-mix(in srgb, var(--color-text-primary) 10%, transparent) var(--sweep),
       transparent calc(var(--sweep) + 15%)
     );
     mix-blend-mode: screen;
