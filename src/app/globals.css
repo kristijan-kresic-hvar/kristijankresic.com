@@ -609,7 +609,8 @@ body {
 }
 
 /* Nav hairline appears once the page has scrolled (progressive: without scroll timelines it is always
-   on). With reduced motion it switches at 4rem in one step, by the mark nav.tsx sets. */
+   on). With reduced motion it switches at 4rem in one step, by the mark nav.tsx sets, or by the timeline when
+   scripts are off. */
 .site-nav {
   border-bottom: 1px solid var(--color-border-subtle);
 }
@@ -628,6 +629,14 @@ body {
     }
     .site-nav[data-top] {
       border-bottom-color: transparent;
+    }
+    /* Without scripts the mark never comes, so the scroll timeline makes the same one-step switch. */
+    @media (scripting: none) {
+      .site-nav {
+        animation: nav-rule step-end both;
+        animation-timeline: scroll();
+        animation-range: 0 4rem;
+      }
     }
   }
   @keyframes nav-rule {
