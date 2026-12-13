@@ -54,13 +54,13 @@ VARIANTS = {
             "Frontend-led full-stack engineer, 4+ years professional (building for the web since 2016). Built six products for North American clients "
             "in insurance, healthcare under HIPAA (US health-privacy law), telehealth, IoT, research data and a services marketplace, mostly in React / Next.js / TypeScript, plus Vue.js / Laravel and React Native. "
             "The most recent is a public data portal on Next.js 16 / React 19. Owns the frontend end to end and works across "
-            "the stack when the team needs it: Laravel controllers and migrations, REST integration over Django and Node.js backends, content management systems (CMS) and payments."
+            "the stack when the team needs it: Laravel behind his own pages, REST integration over Django and Node.js backends, content management systems (CMS) and payments."
         ),
         # The summary above already expands CMS, so the earlier-experience line keeps the short form.
         "amondi": 'CMS-driven React apps (car-catcher.de, <a href="https://buildmycareer.de">buildmycareer.de</a>)',
         "skills": [
             ("Frontend", "React, Next.js (App Router, SSR/SSG), TypeScript, JavaScript, Vue.js, Tailwind CSS, HTML5, CSS3, TanStack Query, React Hook Form, Zod, Recharts, Astro"),
-            ("Backend", "Laravel / PHP (controllers, migrations), WordPress theme development (PHP), REST API integration (Django REST, Laravel, Node.js backends), PostgreSQL, MySQL, PayPal API, Sanity CMS"),
+            ("Backend", "Laravel / PHP, WordPress theme development (PHP), REST API integration (Django REST, Laravel, Node.js backends), PostgreSQL, MySQL, PayPal API, Sanity CMS"),
             ("Mobile", "React Native, BLE / Bluetooth Low Energy integrations"),
             ("Testing &amp; quality", "Vitest, Playwright (browser QA), accessibility (semantic HTML, keyboard navigation, Lighthouse a11y audits), web performance (Lighthouse, Core Web Vitals), CI/CD (GitHub Actions, Bitbucket Pipelines), ESLint, Prettier"),
             ("Tooling &amp; languages", "Git, Vercel, WordPress, Figma (design handoff), Claude Code, Cursor · English (fluent), Croatian (native)"),
@@ -104,8 +104,8 @@ PROJECTS = [
         "hook": 'pet-telehealth marketplace, Toronto (<a href="https://vetster.com">vetster.com</a>)',
         "dates": "Jul 2024 – Apr 2025",
         "bullets": [
-            "Shipped Vue.js features (vet onboarding, profile and account-settings screens) on a 24/7 video-consultation platform with 100k+ app users.",
-            "Backend: Laravel controllers and database migrations for user and vet profile data (profile fields, onboarding, account settings).",
+            "Built the Find a vet page, a chat-style picker (pick a category and it replies) wired to Laravel data, on a 24/7 platform with 100k+ app users.",
+            "Built seven public marketing pages from the designs, with dynamic forms in Vue.js on some of them and some of the Laravel behind them.",
         ],
         "stack": "Laravel · PHP · Vue.js · PostgreSQL",
     },
