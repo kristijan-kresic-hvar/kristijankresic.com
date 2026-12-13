@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { glide, holdFocus, navThrough } from './nav';
+import { glide, holdFocus, markTop, navThrough } from './nav';
 
 afterEach(() => {
   vi.useRealTimers();
@@ -502,5 +502,42 @@ describe('navThrough', () => {
     tap(lead, 200, 400, 700);
     expect(opened).toHaveBeenCalledTimes(1);
     expect(matches).not.toHaveBeenCalled();
+  });
+});
+
+describe('markTop', () => {
+  it('marks the bar while the page is less than 4rem down, and follows the scroll', () => {
+    const bar = document.createElement('header');
+    document.documentElement.style.fontSize = '16px'; // jsdom has no default text size
+    const to = (y: number) => {
+      vi.stubGlobal('scrollY', y);
+      window.dispatchEvent(new Event('scroll'));
+    };
+    let layout = () => {};
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(cb: () => void) {
+          layout = cb;
+        }
+        observe() {}
+      },
+    );
+    vi.stubGlobal('scrollY', 400); // a reload part-way down: right from the start
+    markTop(bar);
+    expect(bar.hasAttribute('data-top')).toBe(false);
+    vi.stubGlobal('scrollY', 0); // a scroll restored during layout, its scroll event not yet sent
+    layout();
+    expect(bar.hasAttribute('data-top')).toBe(true);
+    to(400);
+    expect(bar.hasAttribute('data-top')).toBe(false);
+    to(30);
+    expect(bar.hasAttribute('data-top')).toBe(true);
+    to(64);
+    expect(bar.hasAttribute('data-top')).toBe(false);
+    to(0);
+    expect(bar.hasAttribute('data-top')).toBe(true);
+    vi.unstubAllGlobals();
+    document.documentElement.style.fontSize = '';
   });
 });

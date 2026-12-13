@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { Container } from './container';
 import { HomeLink } from './home-link';
 import { PROFILE } from '@/content/profile';
@@ -178,9 +178,32 @@ export function holdFocus(e: MouseEvent) {
   if (tapAgain(e)) e.preventDefault();
 }
 
+/**
+ * Runs inline, right after the bar is parsed, and listens for the life of the page: marks the bar
+ * `data-top` while the page is less than 4rem down. Under reduced motion globals.css turns the rule
+ * under the bar off by that mark, in one step, where the scroll animation would fade it.
+ * Self-contained: it is inlined as text, so it is right on the first paint. Chromium sends the scroll
+ * event for a scroll restored during layout (reload, Back) a frame late; the observer, run after layout, is not.
+ */
+export function markTop(bar: Element | null) {
+  if (!bar) return;
+  const set = () => bar.toggleAttribute('data-top', scrollY < 4 * parseFloat(getComputedStyle(document.documentElement).fontSize));
+  addEventListener('scroll', set, { passive: true });
+  new ResizeObserver(set).observe(document.documentElement);
+  set();
+}
+
+const noop = () => () => undefined;
+
 export function Nav() {
   const path = usePathname();
   const bar = useRef<HTMLElement>(null);
+  /** True only while hydrating server HTML: the inline script must not be rendered on the client. */
+  const fromServer = useSyncExternalStore(
+    noop,
+    () => false,
+    () => true,
+  );
   useEffect(() => {
     document.addEventListener('click', glide, true);
     document.addEventListener('click', navThrough, true);
@@ -203,7 +226,9 @@ export function Nav() {
   }, []);
   const tone = 'text-text-body transition-colors duration-(--duration-instant) hover:text-text-primary';
   return (
-    <header ref={bar} className="site-nav sticky top-0 z-40 bg-bg-base/85 backdrop-blur-md">
+    // suppressHydrationWarning: markTop has set data-top on the bar before React hydrates it.
+    <header ref={bar} suppressHydrationWarning className="site-nav sticky top-0 z-40 bg-bg-base/85 backdrop-blur-md">
+      {fromServer && <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: `(${markTop.toString()})(document.currentScript.parentElement)` }} />}
       <Container className="flex min-h-14 flex-wrap items-center justify-between gap-4 sm:min-h-16">
         <HomeLink href="/" className="font-semibold tracking-tight text-text-primary">
           <span className="nav-name">{PROFILE.name}</span>
