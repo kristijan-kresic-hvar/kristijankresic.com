@@ -27,14 +27,21 @@ export function glide(e: MouseEvent) {
   // A bar link to the page already on screen (the name on the landing, About on About) glides it to its top.
   const here = link?.closest('header') && !link.target && link.hash === '' && link.origin + link.pathname === location.origin + location.pathname;
   if (!link || !(here || link.matches('a[href^="#"]'))) return;
+  // A pointer click on the link of a glide still under way leaves that glide to arrive: WebKit ends a scroll asked for again in its last frame a few px short.
+  if (e.detail && gliding?.link === link && e.timeStamp - gliding.t < REPEAT) {
+    e.preventDefault();
+    return;
+  }
   const html = document.documentElement;
   const state: unknown = history.state;
   html.dataset.glide = '';
+  gliding = { link, t: e.timeStamp };
   // A wheel, touch or key during the glide is the visitor taking over; both engines would carry their smooth scroll on.
   // shortcut: a jump that does not scroll sends no scrollend, so these wait for the next input, where scrolling to the place the page is already at changes nothing.
   const done = () => {
     for (const type of TAKE_OVER) removeEventListener(type, stop, true);
     removeEventListener('scrollend', done);
+    gliding = undefined;
   };
   // The same link tapped again soon asks for the same place: `again` takes that touch, running glide or not.
   if (e.detail) tapped = { link, box: link.getBoundingClientRect(), t: e.timeStamp };
@@ -76,6 +83,9 @@ const SLOP = 10;
 /** The pointer tap that last started a glide: its link, the link's box then (in the window), and when. */
 let tapped: { link: HTMLAnchorElement; box: DOMRect; t: number } | undefined;
 
+/** The link whose glide is under way, as far as its end or a take-over was seen, and when its click came. */
+let gliding: { link: HTMLAnchorElement; t: number } | undefined;
+
 /** Ends the wait for the lift of a touch that repeats that tap. */
 let lifting: AbortController | undefined;
 
@@ -104,7 +114,8 @@ function again(ev: Event) {
     // A finger that moved is a drag, the visitor's; a lift with no place (a synthetic one) can only tell by cancelable.
     if (q ? Math.hypot(q.clientX - p.clientX, q.clientY - p.clientY) > SLOP : !end.cancelable) return;
     if (end.cancelable) end.preventDefault();
-    link.click(); // where the page already is, it scrolls nowhere
+    // A frame on, not in this task: between the last frames of a glide still running, WebKit drops the new scroll and stays short.
+    requestAnimationFrame(() => link.click()); // where the page already is, it scrolls nowhere
   };
   addEventListener('touchend', lift, { capture: true, passive: false, signal: ac.signal });
   addEventListener('touchcancel', lift, { capture: true, passive: false, signal: ac.signal });

@@ -6,6 +6,9 @@ afterEach(() => {
   delete document.documentElement.dataset.glide;
 });
 
+/** The next frame, after what the page asked for in it has run. */
+const frame = () => new Promise(requestAnimationFrame);
+
 function click(html: string, follow?: string) {
   document.body.innerHTML = html;
   document.querySelector('span')?.addEventListener('click', (e) => {
@@ -115,7 +118,7 @@ describe('glide', () => {
     vi.unstubAllGlobals();
   });
 
-  it('starts the glide again through the same link when the finger of a second tap on it lifts, as Mobile Safari halts it on touch', () => {
+  it('starts the glide again through the same link when the finger of a second tap on it lifts, as Mobile Safari halts it on touch', async () => {
     window.dispatchEvent(new Event('scrollend'));
     document.body.innerHTML = '<a href="#message"><span>Email me</span></a>';
     const link = document.querySelector('a') as HTMLElement;
@@ -130,12 +133,48 @@ describe('glide', () => {
     Object.defineProperty(touch, 'touches', { value: [{ clientX: 50, clientY: 420 }] });
     window.dispatchEvent(touch);
     window.dispatchEvent(new Event('touchend', { cancelable: true }));
+    // Not in the lift's own task: WebKit drops a scroll asked for again between the last frames of a glide. A frame on.
+    expect(clicks).toHaveBeenCalledTimes(1);
+    await frame();
     expect(clicks).toHaveBeenCalledTimes(2);
     expect('glide' in document.documentElement.dataset).toBe(true);
     // A drag from the same place ends uncancelable: the visitor's scroll, not a tap, so nothing starts again.
     window.dispatchEvent(touch);
     window.dispatchEvent(new Event('touchend'));
+    await frame();
     expect(clicks).toHaveBeenCalledTimes(2);
+  });
+
+  it('leaves a glide under way alone when its link is clicked again, and glides again once the visitor took over or it ended', () => {
+    window.dispatchEvent(new Event('scrollend'));
+    vi.useFakeTimers();
+    vi.stubGlobal('scrollTo', vi.fn());
+    document.body.innerHTML = '<a href="#message"><span>Email me</span></a>';
+    const prevented: boolean[] = [];
+    document.querySelector('a')?.addEventListener('click', (e) => {
+      glide(e);
+      prevented.push(e.defaultPrevented);
+      e.preventDefault();
+    });
+    const tap = () => {
+      document.querySelector('span')?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 }));
+      const on = 'glide' in document.documentElement.dataset;
+      vi.runAllTimers();
+      return on;
+    };
+    expect(tap()).toBe(true);
+    // The same link again while its glide runs: no second jump (WebKit would end one asked for in the last frame short).
+    expect(tap()).toBe(false);
+    expect(prevented).toEqual([false, true]);
+    window.dispatchEvent(new Event('wheel')); // the visitor took over: the next click glides
+    expect(tap()).toBe(true);
+    window.dispatchEvent(new Event('scrollend')); // it arrived: so does the one after
+    expect(tap()).toBe(true);
+    vi.setSystemTime(Date.now() + 5000);
+    // Without a pointer (Enter, the click() of a second tap's lift) it is asked for again, as before.
+    document.querySelector('a')?.click();
+    expect(prevented).toEqual([false, true, false, false, false]);
+    vi.unstubAllGlobals();
   });
 
   it('cancels the lift of that second tap, so it focuses no field the glide carried under the finger', () => {
@@ -181,27 +220,32 @@ describe('glide', () => {
     return { clicks, touch };
   }
 
-  it('cancels the lift of a second tap on the link that lands after the glide has ended, for 700 ms after the tap', () => {
+  it('cancels the lift of a second tap on the link that lands after the glide has ended, for 700 ms after the tap', async () => {
     const { clicks, touch } = tapped();
     window.dispatchEvent(new Event('scrollend')); // the glide is over before the second tap comes
     expect(touch({})).toBe(true); // what the glide carried under the finger gets no focus and opens no menu
+    await frame();
     expect(clicks).toHaveBeenCalledTimes(2);
     expect(touch({ at: 1e15 })).toBe(false); // long after the tap: the visitor's own tap on what is there
+    await frame();
     expect(clicks).toHaveBeenCalledTimes(2);
   });
 
-  it('starts the glide again when the touch of a second tap ends as touchcancel, or uncancelable without moving', () => {
+  it('starts the glide again when the touch of a second tap ends as touchcancel, or uncancelable without moving', async () => {
     const { clicks, touch } = tapped();
     touch({ end: 'touchcancel', cancelable: false });
+    await frame();
     expect(clicks).toHaveBeenCalledTimes(2);
     expect(touch({ cancelable: false })).toBe(false);
+    await frame();
     expect(clicks).toHaveBeenCalledTimes(3);
   });
 
-  it('leaves a finger that moved from the link before lifting to the visitor, as a drag', () => {
+  it('leaves a finger that moved from the link before lifting to the visitor, as a drag', async () => {
     const { clicks, touch } = tapped();
     expect(touch({ to: 480 })).toBe(false);
     expect(touch({ end: 'touchcancel', to: 480 })).toBe(false);
+    await frame();
     expect(clicks).toHaveBeenCalledTimes(1);
   });
 
