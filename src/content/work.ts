@@ -169,11 +169,11 @@ export const WORK: CaseStudy[] = [
       'Dynamic forms in Vue.js on some of the pages, and some of the Laravel behind my pages.',
       'Worked inside an established codebase with code review and staged releases.',
     ],
-    image: { src: '/images/work/vetster.webp', alt: 'Vetster For Vets page: a vet at a laptop beside the headline “Practice on your terms” and a Create an account button', width: 1600, height: 1000 },
+    image: { src: '/images/work/vetster.webp', alt: 'Vetster Find a vet page: a chat-style picker asking what kind of pet needs help, with buttons for dog, cat, bird and other species, and the Vetster Plus page with two plan cards laid over it', width: 1600, height: 1000 },
     annotations: [
-      { x: 88, y: 6.5, title: 'Find a vet, a chat-style picker', text: 'Not pictured: on the Find a vet page you pick from offered items, such as a category, and the page replies like a chat. I\u00a0wired it to data from the Laravel backend.' },
-      { x: 58, y: 23, title: 'Seven public pages on a live platform', text: 'I built this page and six more marketing pages from the designs, inside an established codebase with code review and staged releases. The platform has 100k+ app users.' },
-      { x: 24, y: 86, title: 'Built from a designer’s files', text: 'A dedicated designer made the designs. I turned them into working pages, this testimonial section included, with dynamic forms in Vue.js on some of them.' },
+      { x: 39.5, y: 43, title: 'Find a vet, a chat-style picker', text: 'On the Find a vet page you pick from offered items, such as a category, and the page replies like a chat. I\u00a0wired it to data from the Laravel backend.' },
+      { x: 68.3, y: 63.3, title: 'Seven public pages on a live platform', text: 'I built the Vetster Plus page and six more marketing pages from the designs, inside an established codebase with code review and staged releases. The platform has 100k+ app users.' },
+      { x: 78.6, y: 82.4, title: 'Plan prices for Canada and the US', text: 'The plan prices on this page are dynamic. I\u00a0wired them so they differ for Canada and the US.' },
     ],
     screens: [
       'Vetster Plus page: two pricing cards over a photo and what both ways of paying include',
