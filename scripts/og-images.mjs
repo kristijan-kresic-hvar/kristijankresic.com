@@ -12,6 +12,8 @@ for (const file of readdirSync(dir).filter((f) => /^[a-z0-9]+\.webp$/.test(f))) 
   const img = sharp(lead);
   // Naitur's sign-in panel sits low on its plate: cut below the header so the panel fits down to its button.
   if (slug === 'naitur') img.extract({ left: 0, top: 104, width: 1920, height: 1008 });
+  // BioCirV's profile panel fills the plate's bottom right: cut from the top of the page body so the whole panel fits.
+  if (slug === 'biocirv') img.extract({ left: 44, top: 215, width: 1876, height: 985 });
   await img.resize(1200, 630, { fit: 'cover', position: 'top' }).jpeg({ quality: 82, mozjpeg: true }).toFile(`public/images/og/${slug}.jpg`);
   console.log(`${lead} -> public/images/og/${slug}.jpg`);
 }

@@ -58,7 +58,7 @@ export const WORK: CaseStudy[] = [
       'Responsive and accessible by default: semantic HTML, keyboard navigation, Recharts dashboards with readable fallbacks.',
     ],
     outcome: 'Shipped as the public face of the platform. The team still builds on that foundation.',
-    image: { src: '/images/work/biocirv.webp', alt: 'BioCirV Data Portal discovery page with biomass cards and filters', width: 1600, height: 1000 },
+    image: { src: '/images/work/biocirv.webp', alt: 'BioCirV Data Portal discovery page with biomass cards and filters, and the almond hulls biomass profile laid over it: annual production, sugar, moisture and ash figures above two donut charts', width: 1600, height: 1000 },
     annotations: [
       { x: 43, y: 37.5, title: 'Search that suggests as you type', text: 'I built the search as a debounced autocomplete over the Django REST API: it waits for a pause in typing before asking the server, then lists the matching biomass types.' },
       { x: 4.5, y: 36.2, title: 'Every filtered view is a link', text: 'Any search and filter combination can be copied as a link and opens the same results. The state lives in the URL, with TanStack Query caching results and no global store.' },
