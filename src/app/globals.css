@@ -608,15 +608,18 @@ body {
   }
 }
 
-/* Nav hairline appears once the page has scrolled (progressive: without scroll timelines it is always on). */
+/* Nav hairline appears once the page has scrolled (progressive: without scroll timelines, or with
+   reduced motion, it is always on). */
 .site-nav {
   border-bottom: 1px solid var(--color-border-subtle);
 }
 @supports (animation-timeline: scroll()) {
-  .site-nav {
-    animation: nav-rule linear both;
-    animation-timeline: scroll();
-    animation-range: 0 4rem;
+  @media (prefers-reduced-motion: no-preference) {
+    .site-nav {
+      animation: nav-rule linear both;
+      animation-timeline: scroll();
+      animation-range: 0 4rem;
+    }
   }
   @keyframes nav-rule {
     from {
