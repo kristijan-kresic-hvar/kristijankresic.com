@@ -51,11 +51,12 @@ export const WORK: CaseStudy[] = [
     url: 'https://biocirv.beamcircular.org',
     stack: ['Next.js 16 (App Router)', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'TanStack Query', 'React Hook Form', 'Zod', 'Recharts', 'Django REST API'],
     summary:
-      'BioCirV is a five-year research initiative in which six institutions collect biomass data in California’s North San Joaquin Valley. The portal makes that data public, so researchers and companies can find feedstocks and compare their properties. I built the discovery UI from a blank repo: search with autocomplete, faceted filters, biomass profiles and analytics dashboards over a Django REST API.',
+      'BioCirV is a five-year research initiative in which six institutions collect biomass data in California’s North San Joaquin Valley. The portal makes that data public, so researchers and companies can find feedstocks and compare their properties. I built the discovery UI from a blank repo: search with autocomplete, faceted filters, biomass profiles and analytics dashboards over a Django REST API. I worked with a designer and a backend developer.',
     highlights: [
       'Built the TanStack Query data layer with URL-synced filter state, so every search is a shareable link and results stay cached across navigation.',
       'As the only frontend developer, owned the foundation: the component system, typed forms (React Hook Form + Zod), the Figma-to-code workflow, commit conventions and QA handoff. I also reviewed the frontend work my mentor and the backend developer did.',
       'Responsive and accessible by default: semantic HTML, keyboard navigation, Recharts dashboards with readable fallbacks.',
+      'Started the build before the designs were signed off, with the components first.',
     ],
     outcome: 'Shipped as the public face of the platform. The team still builds on that foundation.',
     image: { src: '/images/work/biocirv.webp', alt: 'BioCirV Data Portal discovery page with biomass cards and filters, and the almond hulls biomass profile laid over it: annual production, sugar, moisture and ash figures above two donut charts', width: 1600, height: 1000 },
@@ -91,7 +92,7 @@ export const WORK: CaseStudy[] = [
     url: 'https://oncallable.com',
     stack: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'Sanity CMS'],
     summary:
-      'The marketing site was hard-coded, so every copy change needed a developer deploy. I moved it onto Sanity, set up with its own schema types and live-editing preview plugin, so the marketer I worked with ships pages, sections, popups, redirects and A/B tests without a developer.',
+      'The marketing site was hard-coded, so every copy change needed a developer deploy. It had around 10 landing pages and 2 legal pages (policy and privacy). I moved it onto Sanity, set up with its own schema types and live-editing preview plugin, so the marketer I worked with ships pages, sections, popups, redirects and A/B tests without a developer. The team was a designer and me.',
     highlights: [
       // \u00a0 (no-break space) keeps the last line from being one word on a wide column.
       'Moved the whole site onto Sanity CMS in about two weeks without a content\u00a0freeze.',
@@ -128,10 +129,10 @@ export const WORK: CaseStudy[] = [
     url: 'https://www.linkedin.com/company/suello/',
     stack: ['React Native 0.78', 'TypeScript', 'Bluetooth Low Energy'],
     summary:
-      'I built the companion app from scratch: the Bluetooth Low Energy connection to a test device, authentication, and onboarding with custom animations. The project ended before a hardware prototype was ready, so the app never ran on a real planter.',
+      'I was the only app developer, working with a designer and a backend developer. I built the companion app from scratch: the Bluetooth Low Energy connection to a test device, authentication, and onboarding with custom animations. The project ended before a hardware prototype was ready, so the app never ran on a real planter.',
     highlights: [
       'Bluetooth Low Energy connection, tested against a test device.',
-      'Authentication and account flows wired to the backend.',
+      'Email and password sign-in and account flows wired to the backend.',
       'Onboarding screens with custom animations.',
     ],
     image: { src: '/images/work/suello.webp', alt: 'Three Suello app screens: adding a plant, the home screen showing a planter as connected, and a plant’s sensor readings', width: 1600, height: 1000 },
@@ -162,7 +163,7 @@ export const WORK: CaseStudy[] = [
     url: 'https://vetster.com',
     stack: ['Vue.js', 'Laravel', 'PHP'],
     summary:
-      'Vetster connects pet owners with licensed vets over video. I built the Find a vet page, where you pick from offered items such as a category and the page replies like a chat. I wired it to data from the Laravel backend. I also built seven public pages from the designs, with dynamic forms in Vue.js on some of them, and some of the Laravel behind my pages.',
+      'Vetster connects pet owners with licensed vets over video. I built the Find a vet page, where you pick from offered items such as a category and the page replies like a chat. I wired it to data from the Laravel backend. I also built seven public pages from the designs, with dynamic forms in Vue.js on some of them, and some of the Laravel behind my pages. On my pages I worked with a designer.',
     highlights: [
       'Find a vet page on a live platform with 100k+ app users: a chat-style picker where you choose from offered items, such as a category, and it replies. I wired it to data from the Laravel backend.',
       'Public marketing pages built from the designs: For Vets, Vetster Plus, VetsterRx, Unlimited, offers, Get the app and the page for employers.',
@@ -199,10 +200,10 @@ export const WORK: CaseStudy[] = [
     url: 'https://naitur.ai',
     stack: ['React', 'TypeScript', 'REST API', 'HIPAA-compliant infrastructure'],
     summary:
-      'Clinics and facilitators run screening, sessions and follow-ups on Naitur. I built the multi-party e-signature flows of the responsive frontend, and with a teammate the JWT magic-link authentication, data tables, export and analytics, on HIPAA-compliant infrastructure.',
+      'Clinics and facilitators run screening, sessions and follow-ups on Naitur. I built the multi-party e-signature flows of the responsive frontend, and with a teammate the JWT magic-link authentication, data tables, export and analytics, on HIPAA-compliant infrastructure. I worked with another frontend developer, a designer and a backend developer.',
     highlights: [
       'Multi-party e-signature flows for consent documents, and JWT magic-link authentication built with a teammate.',
-      'Clinical forms (standard scales), response views, data tables and CSV export, built with a teammate.',
+      'Clinical forms (standard scales), response views, data tables and CSV export, built with a teammate. The forms handle over a dozen question formats through one form renderer.',
     ],
     outcome: '100+ facilitators and 15+ clinics onboarded in the platform’s first week.',
     image: { src: '/images/work/naitur.webp', alt: 'Naitur forms list with the sign-in screen laid over it: standard clinical scales, each with a category and a Send action, and an email field with a Get Sign In Link button', width: 1600, height: 1000 },
@@ -232,7 +233,7 @@ export const WORK: CaseStudy[] = [
     url: 'https://buddyins.com',
     stack: ['Next.js', 'React', 'Recharts', 'Django REST API', 'PayPal API'],
     summary:
-      'BuddyIns ran everything by hand in Excel. We moved all of it into a web app where insurance agents manage clients and plans. I built the Next.js frontend over the Django REST API: the Benefit Buddy plan comparison, authentication flows, PayPal subscription checkout, CRUD (create, read, update, delete) screens, data tables and CSV export.',
+      'BuddyIns ran everything by hand in Excel. We moved all of it into a web app where insurance agents manage clients and plans. I built the Next.js frontend over the Django REST API: the Benefit Buddy plan comparison, authentication flows, PayPal subscription checkout, CRUD (create, read, update, delete) screens, data tables and CSV export. I worked with a designer and a backend developer, and a second frontend developer joined later.',
     highlights: [
       'Benefit Buddy: the Excel model rebuilt as a side-by-side plan comparison, with a question wizard that prefills a base plan. Each input change calls the Django REST API and the Recharts charts redraw from the response.',
       'PayPal subscription checkout integrated end to end with the Django REST API.',
@@ -266,7 +267,7 @@ export const WORK: CaseStudy[] = [
     location: 'Zagreb, Croatia (hybrid)',
     stack: ['React', 'JavaScript', 'CSS', 'Headless CMS'],
     summary:
-      'car-catcher.de is a used-car auction platform: listings with vehicle data and damage reports, and a step-by-step flow for putting a car up for auction. I built the create-auction flow in React, and the listing screens together with another developer, all from CMS content.',
+      'car-catcher.de is a used-car auction platform: listings with vehicle data and damage reports, and a step-by-step flow for putting a car up for auction. I built the create-auction flow in React, and the listing screens together with another frontend developer, all from CMS content. The team was the two of us and a backend developer.',
     highlights: [
       // \u00a0 (no-break space) keeps the last line from being one word on a 360px phone.
       'Built the create-auction steps: the vehicle-data form and damage marking on a car\u00a0diagram.',
@@ -302,7 +303,7 @@ export const WORK: CaseStudy[] = [
     location: 'Zagreb, Croatia (hybrid)',
     stack: ['React', 'JavaScript', 'CSS', 'Headless CMS'],
     summary:
-      'buildmycareer.de is a careers portal with a large job-pipeline dashboard behind it, where admins managed jobs and the applications coming in for them. I built the React frontend, with the portal content managed in a content management system (CMS).',
+      'buildmycareer.de is a careers portal with a large job-pipeline dashboard behind it, where admins managed jobs and the applications coming in for them. I built the React frontend, with the portal content managed in a content management system (CMS). I worked with another frontend developer and a backend developer.',
     highlights: ['Job-pipeline dashboard where admins managed jobs and applications.', 'Careers portal frontend with CMS-managed content.'],
     annotations: [],
     screens: [],

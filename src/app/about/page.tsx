@@ -60,7 +60,7 @@ export default function About() {
           {/* &#8288; (word joiner) keeps US-East from breaking at its hyphen. */}
           <p>
             Based on Hvar, Croatia (CET). EU citizen. English fluent, Croatian native. Open to remote roles across the EU or with US-&#8288;East overlap, and hybrid or on site in Split
-            or Zagreb. Available now.
+            or Zagreb. Available now for employment or contract.
           </p>
         </div>
       </div>
