@@ -241,7 +241,7 @@ export const WORK: CaseStudy[] = [
     ],
     image: { src: '/images/work/buddyins.webp', alt: 'Benefit Buddy comparing a Self-Funding plan with Cost of Care: plan inputs, a pie chart and a bar chart', width: 1600, height: 1000 },
     annotations: [
-      { x: 22, y: 14.8, title: 'An Excel model, rebuilt for the web', text: 'BuddyIns compared plans by hand in Excel. I built the frontend that replaced it: the + and − buttons add and remove plan modules.' },
+      { x: 22, y: 14.8, title: 'An Excel model, rebuilt for the web', text: 'BuddyIns compared its plans by hand in Excel. I built the frontend that replaced it: the + and − buttons add and remove plan modules.' },
       { x: 27, y: 75.2, title: 'Every input goes to the API', text: 'Changing an age, a state or an assumption sends the plan to the Django REST API, and the Recharts charts redraw from the response. The frontend only shows what comes back.' },
       { x: 68, y: 14.8, title: 'A wizard fills in the first plan', text: 'Agents can start from a question wizard I built. Its answers prefill a base plan and its chart, like this one. The wizard is in the gallery below.' },
     ],
