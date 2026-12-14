@@ -146,3 +146,11 @@ The owner then left the value to the orchestrator: "actually you know better, pu
 The owner, 2026-12-11, later the same day: "also noticed clicking on kristijan kresic while on same page should probably scroll to top no ?" Measured before the change, on the build from the start of the phase and on the joined build alike: on the landing, scrolled to 1500 px, a click on the name in the bar leaves the page where it is (WebKit) or part-way down (Chromium, 1050 to 1078 px); from a case study the same link goes to the landing's top as it should.
 
 - A13. A click on a bar link that points at the page the visitor is already on (the name on the landing; About on About) brings the page to its top: with the site's existing in-page glide where motion is allowed, at once under reduced motion, in both engines, at every shape. The address loses any `#...` it had. Keyboard focus is not thrown away (it stays on the link). From the top of the page the click does nothing visible. From any other page the link behaves as it does today (A9's rule: nothing else changes). An interruption of the glide (wheel, touch, key) stops it, as fix 62fec0a already has it for the other glides.
+
+## Amendment, 2026-12-14 (changes the owner asked for after the content milestones)
+
+On 2026-12-13, after the content milestones had ended, the owner asked for four changes that show at rest: the Vetster text corrected to what he built (81cfe14), the BioCirV lead picture as a composite (399829e), the Vetster lead picture as a composite with its notes (fa214f4), and a quieter light on the hero plate and the next-project picture (c6b2ed6; his words on the light: "yes, should we match it in the case study next case study hover effect ?").
+
+Asked on 2026-12-14 whether the at-rest rule may say that changes he asked for are allowed, he answered: "yes".
+
+- K1 and P2 after this amendment: a difference at rest from the content-end build is allowed where the owner asked for the change, and each such change is listed in `.gauntlet/content/owner-look.md`. Every other difference is still a failure unless it is a picture re-encode that a side-by-side crop shows to be visually the same.
