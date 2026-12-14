@@ -18,7 +18,7 @@ export function Facts({ rows = false, className = '' }: { rows?: boolean; classN
         <dt className={term}>Status</dt>
         <dd>
           <span className="font-medium text-accent">Available now</span>
-          <span className="block text-text-body">Remote EU or US-East overlap, hybrid Split or Zagreb</span>
+          <span className="block text-text-body">Remote EU or US-East overlap, hybrid or on site in Split or Zagreb</span>
         </dd>
       </div>
       <div className={row}>

@@ -40,8 +40,8 @@ VARIANTS = {
         "amondi": 'React apps run from a content management system (CMS): car-catcher.de, <a href="https://buildmycareer.de">buildmycareer.de</a>',
         "skills": [
             ("Frontend", "React, Next.js (App Router, SSR/SSG), TypeScript, JavaScript, Vue.js, Tailwind CSS, HTML5, CSS3, TanStack Query, React Hook Form, Zod, Recharts, Astro"),
-            ("Mobile", "React Native, BLE / Bluetooth Low Energy integrations"),
-            ("Backend", "PHP / Laravel, REST API integration (Django REST, Laravel, Node.js backends), PostgreSQL, MySQL"),
+            ("Mobile", "React Native"),
+            ("Backend", "PHP / Laravel, REST API integration (Django REST, Laravel, Node.js backends), MySQL"),
             ("Testing &amp; quality", "Vitest, Playwright (browser QA), accessibility (semantic HTML, keyboard navigation, Lighthouse a11y audits), web performance (Lighthouse, Core Web Vitals), CI/CD (GitHub Actions, Bitbucket Pipelines), ESLint, Prettier"),
             ("Tooling &amp; languages", "Git, Vercel, Sanity CMS, WordPress, Figma (design handoff), Claude Code, Cursor · English (fluent), Croatian (native)"),
         ],
@@ -60,8 +60,8 @@ VARIANTS = {
         "amondi": 'CMS-driven React apps (car-catcher.de, <a href="https://buildmycareer.de">buildmycareer.de</a>)',
         "skills": [
             ("Frontend", "React, Next.js (App Router, SSR/SSG), TypeScript, JavaScript, Vue.js, Tailwind CSS, HTML5, CSS3, TanStack Query, React Hook Form, Zod, Recharts, Astro"),
-            ("Backend", "Laravel / PHP, WordPress theme development (PHP), REST API integration (Django REST, Laravel, Node.js backends), PostgreSQL, MySQL, PayPal API, Sanity CMS"),
-            ("Mobile", "React Native, BLE / Bluetooth Low Energy integrations"),
+            ("Backend", "Laravel / PHP, WordPress theme development (PHP), REST API integration (Django REST, Laravel, Node.js backends), MySQL, PayPal API, Sanity CMS"),
+            ("Mobile", "React Native"),
             ("Testing &amp; quality", "Vitest, Playwright (browser QA), accessibility (semantic HTML, keyboard navigation, Lighthouse a11y audits), web performance (Lighthouse, Core Web Vitals), CI/CD (GitHub Actions, Bitbucket Pipelines), ESLint, Prettier"),
             ("Tooling &amp; languages", "Git, Vercel, WordPress, Figma (design handoff), Claude Code, Cursor · English (fluent), Croatian (native)"),
         ],
@@ -74,9 +74,9 @@ PROJECTS = [
         "hook": 'public biomass-discovery platform (<a href="https://biocirv.beamcircular.org">biocirv.beamcircular.org</a>)',
         "dates": "Feb 2026 – Jul 2026",
         "bullets": [
-            "Built the public discovery UI from scratch, responsive and accessible (semantic HTML, keyboard navigation): search with autocomplete, faceted filters, interactive maps, biomass profiles and Recharts dashboards over a Django REST API.",
+            "Built the public discovery UI from scratch, responsive and accessible (semantic HTML, keyboard navigation): search with autocomplete, faceted filters, biomass profiles and Recharts dashboards over a Django REST API.",
             "Built the data layer (TanStack Query + URL-synced filter state) so every search is a shareable link and results stay cached across navigation.",
-            "As frontend lead, owned the foundation two other developers built on: component system, typed forms (React Hook Form + Zod), Figma-to-code workflow, commit conventions and QA handoff. Reviewed their pull requests.",
+            "As the only frontend developer, owned the foundation: component system, typed forms (React Hook Form + Zod), Figma-to-code workflow, commit conventions and QA handoff. Reviewed teammates’ frontend work.",
         ],
         "stack": "Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · TanStack Query · Zod",
     },
@@ -95,7 +95,7 @@ PROJECTS = [
         "hook": 'app for a Bluetooth-connected smart planter, Toronto IoT startup (<a href="https://www.linkedin.com/company/suello/">suello on LinkedIn</a>)',
         "dates": "Apr 2025 – Nov 2025",
         "bullets": [
-            "Built the companion app from scratch in React Native: the Bluetooth Low Energy (BLE) pairing and device-communication layer with reconnects and retries, tested against a test device; authentication; onboarding with custom animations. The project ended before a hardware prototype was ready, so the app never ran on a real planter.",
+            "Built the companion app from scratch in React Native: a Bluetooth Low Energy (BLE) connection, tested against a test device; authentication; onboarding with custom animations. The project ended before a hardware prototype was ready, so the app never ran on a real planter.",
         ],
         "stack": "React Native 0.78 · TypeScript",
     },
@@ -107,16 +107,16 @@ PROJECTS = [
             "Built the Find a vet page, a chat-style picker (pick a category and it replies) wired to Laravel data, on a 24/7 platform with 100k+ app users.",
             "Built seven public marketing pages from the designs, with dynamic forms in Vue.js on some of them and some of the Laravel behind them.",
         ],
-        "stack": "Laravel · PHP · Vue.js · PostgreSQL",
+        "stack": "Laravel · PHP · Vue.js",
     },
     {
         "name": "Naitur",
         "hook": 'platform for licensed psilocybin-therapy clinics (US, HIPAA · <a href="https://naitur.ai">naitur.ai</a>)',
         "dates": "Aug 2023 – Jul 2024",
         "bullets": [
-            "Built frontend features for a US-regulated platform (100+ facilitators and 15+ clinics onboarded in its first week): JSON Web Token (JWT) magic-link authentication, multi-party e-signature flows, data tables, export and analytics on HIPAA-compliant infrastructure.",
+            "Built frontend features for a US-regulated platform (100+ facilitators and 15+ clinics onboarded in its first week): multi-party e-signature flows, and with a teammate JSON Web Token (JWT) magic-link authentication, data tables, export and analytics on HIPAA-compliant infrastructure.",
         ],
-        "stack": "React · TypeScript · REST API (Node.js backend)",
+        "stack": "React · TypeScript · REST API",
     },
     {
         "name": "BuddyIns",
@@ -170,7 +170,7 @@ def build(v):
 <header>
   <h1>Kristijan Krešić<span class="dot" aria-hidden="true"></span></h1>
   <p class="headline">{v['headline']}</p>
-  <p class="contact">Hvar, Croatia (CET) {SEP} Available now {SEP} Remote (EU / US-East overlap) {SEP} Hybrid in Split or Zagreb {SEP} EU citizen, no visa needed</p>
+  <p class="contact">Hvar, Croatia (CET) {SEP} Available now {SEP} Remote (EU / US-East overlap) {SEP} Hybrid or on site in Split or Zagreb {SEP} EU citizen, no visa needed</p>
   <p class="contact"><a href="mailto:kristijan.kresic.dev@gmail.com">kristijan.kresic.dev@gmail.com</a> {SEP} <a href="https://github.com/kristijan-kresic-hvar">github.com/kristijan-kresic-hvar</a> {SEP} <a href="https://www.linkedin.com/in/kkwebdev/">linkedin.com/in/kkwebdev</a></p>
 </header>
 

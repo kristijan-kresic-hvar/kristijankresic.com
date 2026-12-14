@@ -8,7 +8,7 @@ export const PROFILE = {
   github: 'https://github.com/kristijan-kresic-hvar',
   linkedin: 'https://www.linkedin.com/in/kkwebdev/',
   location: 'Hvar, Croatia (CET)',
-  availability: 'Available now · remote EU / US-East overlap · hybrid Split or Zagreb',
+  availability: 'Available now · remote EU / US-East overlap · hybrid or on site in Split or Zagreb',
   cv: {
     frontend: '/cv/kristijan-kresic-cv-frontend.pdf',
     fullstack: '/cv/kristijan-kresic-cv-fullstack.pdf',
@@ -25,7 +25,6 @@ export const PROFILE = {
     'React Native',
     'Vue.js',
     'Laravel / PHP',
-    'PostgreSQL',
     'Sanity',
     'Vitest',
     'Playwright',

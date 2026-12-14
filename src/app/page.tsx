@@ -43,8 +43,8 @@ export default function Home() {
                 delivery.
               </span>{' '}
               <span>
-                <strong>I leave a foundation other people build on.</strong> On BioCirV two other developers built on my component
-                system while I reviewed their pull requests.
+                <strong>I leave a foundation other people build on.</strong> On BioCirV I was the only frontend developer, and the
+                team still builds on my component system.
               </span>{' '}
               <span>
                 <strong>AI does the mechanical work;</strong> every architecture call and merged line is mine.

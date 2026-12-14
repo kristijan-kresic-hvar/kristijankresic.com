@@ -15,7 +15,7 @@ const TIMELINE = [
   { when: 'Jan 2023 – Aug 2026', what: 'Frontend developer, Agilno (remote)', note: 'Embedded in six North American client teams: BioCirV, OnCallable, Suello, Vetster, Naitur, BuddyIns.' },
   { when: 'Apr 2022 – Nov 2022', what: 'Frontend web developer, amondi GmbH (Zagreb, hybrid)', note: 'Car Catcher and BuildMyCareer, two React apps run from a content management system (CMS).' },
   { when: 'Jul 2020 – Mar 2021', what: 'Web developer, Reroot (contract)', note: 'Agrivi marketing site rebuild.' },
-  { when: '2019 – 2021', what: 'Freelance web developer, Hvar', note: 'Robinson Restaurant and local businesses.' },
+  { when: '2019 – 2021', what: 'Freelance web developer, Hvar', note: 'Robinson Restaurant.' },
   { when: '2016 – 2018', what: 'Algebra Bernays University, Zagreb', note: 'Certificate programmes: Frontend Development & Graphic Design; PHP & MySQL Backend Development.' },
 ];
 
@@ -49,8 +49,8 @@ export default function About() {
           </p>
           <p>
             The pattern repeats: join a team, own the frontend end to end, leave behind a foundation other people can build on. On
-            BioCirV that meant the component system, data layer and pull request reviews for two other developers. On OnCallable it meant
-            editors shipping pages without a deploy; on Suello it meant a Bluetooth device layer that recovers from dropped connections. Each of those teams had a dedicated designer. I
+            BioCirV that meant the component system, data layer and reviews of what others added to the frontend. On OnCallable it meant
+            editors shipping pages without a deploy; on Suello it meant a Bluetooth connection to a test device. Each of those teams had a dedicated designer. I
             built from their designs and gave the developer&rsquo;s view on what was feasible.
           </p>
           <p>
@@ -59,7 +59,7 @@ export default function About() {
           </p>
           {/* &#8288; (word joiner) keeps US-East from breaking at its hyphen. */}
           <p>
-            Based on Hvar, Croatia (CET). EU citizen. English fluent, Croatian native. Open to remote roles across the EU or with US-&#8288;East overlap, and hybrid in Split
+            Based on Hvar, Croatia (CET). EU citizen. English fluent, Croatian native. Open to remote roles across the EU or with US-&#8288;East overlap, and hybrid or on site in Split
             or Zagreb. Available now.
           </p>
         </div>
