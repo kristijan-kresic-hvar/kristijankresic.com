@@ -93,6 +93,7 @@ export const WORK: CaseStudy[] = [
     context: 'Marketplace connecting customers with service professionals',
     location: 'Canada',
     url: 'https://oncallable.com',
+    design: { name: 'Katie Proulx', href: 'https://katieproulx.com/' },
     stack: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'Sanity CMS'],
     summary:
       'The marketing site was hard-coded, so every copy change needed a developer deploy. It had around 10 landing pages and 2 legal pages (policy and privacy). I moved it onto Sanity, set up with its own schema types and live-editing preview plugin, so the marketer I worked with ships pages, sections, popups, redirects and A/B tests without a developer. The team was a designer and me.',
@@ -165,6 +166,7 @@ export const WORK: CaseStudy[] = [
     context: 'Pet-telehealth marketplace',
     location: 'Toronto, Canada',
     url: 'https://vetster.com',
+    design: { name: 'Katie Proulx', href: 'https://katieproulx.com/' },
     stack: ['Vue.js', 'Laravel', 'PHP'],
     summary:
       'Vetster connects pet owners with licensed vets over video. I built the Find a vet page, where you pick from offered items such as a category and the page replies like a chat. I wired it to data from the Laravel backend. I also built seven public pages from the designs, with dynamic forms in Vue.js on some of them, and some of the Laravel behind my pages. On my pages I worked with a designer.',
@@ -202,6 +204,7 @@ export const WORK: CaseStudy[] = [
     context: 'Platform for licensed psilocybin-therapy clinics and facilitators',
     location: 'Oregon, US',
     url: 'https://naitur.ai',
+    design: { name: 'Katie Proulx', href: 'https://katieproulx.com/' },
     stack: ['React', 'TypeScript', 'REST API', 'HIPAA-compliant infrastructure'],
     summary:
       'Clinics and facilitators run screening, sessions and follow-ups on Naitur. I built the multi-party e-signature flows of the responsive frontend, and with a teammate the JWT magic-link authentication, data tables, export and analytics, on HIPAA-compliant infrastructure. I worked with another frontend developer, a designer and a backend developer.',
@@ -235,6 +238,7 @@ export const WORK: CaseStudy[] = [
     context: 'Long-term-care insurance platform',
     location: 'US',
     url: 'https://buddyins.com',
+    design: { name: 'Katie Proulx', href: 'https://katieproulx.com/' },
     stack: ['Next.js', 'React', 'Recharts', 'Django REST API', 'PayPal API'],
     summary:
       'BuddyIns ran everything by hand in Excel. We moved all of it into a web app where insurance agents manage clients and plans. I built the Next.js frontend over the Django REST API: the Benefit Buddy plan comparison, authentication flows, PayPal subscription checkout, CRUD (create, read, update, delete) screens, data tables and CSV export. I worked with a designer and a backend developer, and a second frontend developer joined later.',
