@@ -1,14 +1,14 @@
 export const PROFILE = {
   name: 'Kristijan Krešić',
+  /** The name as recruiters type it, without diacritics, so a search for it finds the site. */
+  nameAscii: 'Kristijan Kresic',
   headline: 'Frontend engineer',
   stackLine: 'React · Next.js · TypeScript',
   email: 'kristijan.kresic.dev@gmail.com',
-  phone: '+385 91 9027 183',
-  phoneHref: 'tel:+385919027183',
   github: 'https://github.com/kristijan-kresic-hvar',
   linkedin: 'https://www.linkedin.com/in/kkwebdev/',
   location: 'Hvar, Croatia (CET)',
-  availability: 'Available now · remote EU / US-East overlap · hybrid Split or Zagreb',
+  availability: 'Available now · remote EU / US-East overlap · hybrid or on site in Split or Zagreb',
   cv: {
     frontend: '/cv/kristijan-kresic-cv-frontend.pdf',
     fullstack: '/cv/kristijan-kresic-cv-fullstack.pdf',
@@ -25,7 +25,6 @@ export const PROFILE = {
     'React Native',
     'Vue.js',
     'Laravel / PHP',
-    'PostgreSQL',
     'Sanity',
     'Vitest',
     'Playwright',
