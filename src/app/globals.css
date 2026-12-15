@@ -1478,6 +1478,10 @@ li + li > .callout {
     margin-top: 0;
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+  /* A fifth credit (Design) joins the same line instead of wrapping alone. */
+  .cs-credits:has(> :nth-child(5)) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
   .cs-shot {
     margin-top: 3rem;
   }

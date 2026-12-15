@@ -116,6 +116,16 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
               <dt>Period</dt>
               <dd className="tabular-nums">{study.period}</dd>
             </div>
+            {study.design && (
+              <div>
+                <dt>Design</dt>
+                <dd>
+                  <a href={study.design.href} target="_blank" rel="noopener" className="link inline-flex max-w-full items-center gap-1.5">
+                    <span className="min-w-0">{study.design.name}</span> <ArrowUpRight />
+                  </a>
+                </dd>
+              </div>
+            )}
             {study.url && (
               <div>
                 <dt>Live</dt>

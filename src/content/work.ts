@@ -12,6 +12,8 @@ export type CaseStudy = {
   context: string;
   location: string;
   url?: string;
+  /** The designer of the project, credited by name with a link to their site. */
+  design?: { name: string; href: string };
   stack: string[];
   summary: string;
   highlights: string[];
@@ -49,6 +51,7 @@ export const WORK: CaseStudy[] = [
     context: 'Public data platform for the bio-circular economy',
     location: 'California, US',
     url: 'https://biocirv.beamcircular.org',
+    design: { name: 'Jaime Miralles', href: 'https://jaimemiralles.ca/' },
     stack: ['Next.js 16 (App Router)', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'TanStack Query', 'React Hook Form', 'Zod', 'Recharts', 'Django REST API'],
     summary:
       'BioCirV is a five-year research initiative in which six institutions collect biomass data in California’s North San Joaquin Valley. The portal makes that data public, so researchers and companies can find feedstocks and compare their properties. I built the discovery UI from a blank repo: search with autocomplete, faceted filters, biomass profiles and analytics dashboards over a Django REST API. I worked with a designer and a backend developer.',
@@ -127,6 +130,7 @@ export const WORK: CaseStudy[] = [
     context: 'IoT startup building a Bluetooth-connected smart planter',
     location: 'Toronto, Canada',
     url: 'https://www.linkedin.com/company/suello/',
+    design: { name: 'Jaime Miralles', href: 'https://jaimemiralles.ca/' },
     stack: ['React Native 0.78', 'TypeScript', 'Bluetooth Low Energy'],
     summary:
       'I was the only app developer, working with a designer and a backend developer. I built the companion app from scratch: the Bluetooth Low Energy connection to a test device, authentication, and onboarding with custom animations. The project ended before a hardware prototype was ready, so the app never ran on a real planter.',
