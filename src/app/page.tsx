@@ -43,7 +43,7 @@ export default function Home() {
                 delivery.
               </span>{' '}
               <span>
-                <strong>I leave a foundation other people build on.</strong> On BioCirV I was the only frontend developer, and the
+                <strong>I leave a foundation other people build on.</strong> On Project 1 I was the only frontend developer, and the
                 team still builds on my component system.
               </span>{' '}
               <span>

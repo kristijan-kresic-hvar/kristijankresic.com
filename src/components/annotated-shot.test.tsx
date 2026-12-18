@@ -291,7 +291,7 @@ describe('hitArea (markers close together)', () => {
   });
 
   it('cuts only the corner facing a diagonal neighbour', () => {
-    // Suello's markers 2 and 3 on a 280px picture: the bottom edge keeps 24 to 29.25px, so 21.5px straight down stays marker 2's.
+    // Project 3's markers 2 and 3 on a 280px picture: the bottom edge keeps 24 to 29.25px, so 21.5px straight down stays marker 2's.
     expect(hitArea([{ x: 0, y: 0 }, { x: 18, y: 45 }], 0, 24)).toEqual([[0, 0], [48, 0], [48, 40.5], [29.25, 48], [0, 48]]);
   });
 });

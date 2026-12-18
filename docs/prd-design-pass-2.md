@@ -12,7 +12,7 @@ What he then chose:
 - **Effects, all four:** a cinematic opening, a living background, images with depth, type that reacts to the pointer.
 - **Intensity:** "Confident": clearly animated and reactive, but the content still leads; one or two strong effects done very well rather than many. The plate and the opening are the two leads. The background and the reactive type are support and must stay quieter.
 - **Also wanted:** page transitions into case studies; pointer-reactive behaviour.
-- **Images:** from the Figma design exports, cropped properly; the mobile project (Suello) shown as phone screens.
+- **Images:** from the Figma design exports, cropped properly; the mobile project (Project 3) shown as phone screens.
 - **Layout:** one planned grid, consistent image sizes, a shorter page. Projects are listed once.
 - **Not wanted:** screenshots that scroll on hover; scroll choreography; WebGL or 3D libraries; taking over the scroll wheel.
 
@@ -50,7 +50,7 @@ Check each on the running site (`npm run dev`, or the export served from `out/`)
 - **H3.** The six featured projects are listed once on the landing page. No second list, grid or strip of the same six projects appears further down, at any width.
 - **H4.** On phones each featured project appears once, with its plate, its name and a link to its case study.
 - **H5.** No horizontal overflow at 375, 768, 1024, 1280, 1440 or 1920. No text overlaps other text or an image at any of them. The statement takes at most four lines at each width.
-- **H6.** Hero images come only from `public/images/work/<slug>-plate.webp` and `-plate-sm.webp`. None is displayed larger than its natural pixel size at device pixel ratio 1. Suello is shown as phone screens in phone proportions.
+- **H6.** Hero images come only from `public/images/work/<slug>-plate.webp` and `-plate-sm.webp`. None is displayed larger than its natural pixel size at device pixel ratio 1. Project 3 is shown as phone screens in phone proportions.
 - **H7.** Nothing on the landing page scrolls an image inside its frame on hover.
 
 ### Hero: the two lead effects

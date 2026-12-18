@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const TIMELINE = [
-  { when: 'Jan 2023 – Aug 2026', what: 'Frontend developer, Agilno (remote)', note: 'Embedded in six North American client teams: BioCirV, OnCallable, Suello, Vetster, Naitur, BuddyIns.' },
+  { when: 'Jan 2023 – Aug 2026', what: 'Frontend developer, Agilno (remote)', note: 'Embedded in six North American client teams.' },
   { when: 'Apr 2022 – Nov 2022', what: 'Frontend web developer, amondi GmbH (Zagreb, hybrid)', note: 'Car Catcher and BuildMyCareer, two React apps run from a content management system (CMS).' },
   { when: 'Jul 2020 – Mar 2021', what: 'Web developer, Reroot (contract)', note: 'Agrivi marketing site rebuild.' },
   { when: '2019 – 2021', what: 'Freelance web developer, Hvar', note: 'Robinson Restaurant.' },
@@ -49,8 +49,8 @@ export default function About() {
           </p>
           <p>
             The pattern repeats: join a team, own the frontend end to end, leave behind a foundation other people can build on. On
-            BioCirV that meant the component system, data layer and reviews of what others added to the frontend. On OnCallable it meant
-            editors shipping pages without a deploy; on Suello it meant a Bluetooth connection to a test device. Each of those teams had a dedicated designer. I
+            Project 1 that meant the component system, data layer and reviews of what others added to the frontend. On Project 2 it meant
+            editors shipping pages without a deploy; on Project 3 it meant a Bluetooth connection to a test device. Each of those teams had a dedicated designer. I
             built from their designs and gave the developer&rsquo;s view on what was feasible.
           </p>
           <p>

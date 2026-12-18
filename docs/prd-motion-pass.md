@@ -149,7 +149,7 @@ The owner, 2026-12-11, later the same day: "also noticed clicking on kristijan k
 
 ## Amendment, 2026-12-14 (changes the owner asked for after the content milestones)
 
-On 2026-12-13, after the content milestones had ended, the owner asked for four changes that show at rest: the Vetster text corrected to what he built (81cfe14), the BioCirV lead picture as a composite (399829e), the Vetster lead picture as a composite with its notes (fa214f4), and a quieter light on the hero plate and the next-project picture (c6b2ed6; his words on the light: "yes, should we match it in the case study next case study hover effect ?").
+On 2026-12-13, after the content milestones had ended, the owner asked for four changes that show at rest: the Project 4 text corrected to what he built (81cfe14), the Project 1 lead picture as a composite (399829e), the Project 4 lead picture as a composite with its notes (fa214f4), and a quieter light on the hero plate and the next-project picture (c6b2ed6; his words on the light: "yes, should we match it in the case study next case study hover effect ?").
 
 Asked on 2026-12-14 whether the at-rest rule may say that changes he asked for are allowed, he answered: "yes".
 

@@ -82,7 +82,7 @@ Contact
 
 ## AI-slop tells to kill in the current build
 
-Each one is visible in the baseline capture of `/` and `/work/biocirv/`.
+Each one is visible in the baseline capture of `/` and `/work/project-1/`.
 
 | Tell | Where it is now | Replace with |
 | --- | --- | --- |

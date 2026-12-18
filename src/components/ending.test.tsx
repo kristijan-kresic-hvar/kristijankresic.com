@@ -4,7 +4,7 @@ import { Ending } from './ending';
 import { Nav } from './nav';
 import { PROFILE } from '@/content/profile';
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/work/naitur/' }));
+vi.mock('next/navigation', () => ({ usePathname: () => '/work/project-5/' }));
 
 describe('Ending', () => {
   it('ends the closing sentence in the address, as the main link of a labelled section', () => {
