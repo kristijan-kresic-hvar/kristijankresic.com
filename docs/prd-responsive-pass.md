@@ -23,7 +23,7 @@ Touch classes are tested with touch emulation on (`hasTouch`, `isMobile`), which
 
 ## Fixed constraints
 
-- K1. Desktop is frozen. The owner signed it off. `.gauntlet/guard/run.sh` compares full-page pictures of `/`, `/work/biocirv/`, `/work/buildmycareer/` and `/about/` at 1280, 1440 and 1600px against the recorded baseline and must print `DESKTOP GUARD OK`. Width-based changes therefore start below 1024px or above 1600px, and touch changes at 1024px and up are keyed on pointer and hover, not on width.
+- K1. Desktop is frozen. The owner signed it off. `.gauntlet/guard/run.sh` compares full-page pictures of `/`, `/work/project-1/`, `/work/buildmycareer/` and `/about/` at 1280, 1440 and 1600px against the recorded baseline and must print `DESKTOP GUARD OK`. Width-based changes therefore start below 1024px or above 1600px, and touch changes at 1024px and up are keyed on pointer and hover, not on width.
 - K2. Tokens stay: dark only (#0A0A0B), one amber accent, Geist and Geist Mono. No new colours, fonts or dependencies.
 - K3. Content facts in `src/content/work.ts` and `profile.ts` are verified. Wording may be shortened for a small screen; no claim is added or changed.
 - K4. Motion stays quiet: slow, short distances, nothing that tracks a finger tightly. One motion idea per section.

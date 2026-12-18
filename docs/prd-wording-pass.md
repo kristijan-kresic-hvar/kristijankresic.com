@@ -32,13 +32,13 @@ The two CVs are in scope (owner, 2026-11-24: "We need to align everything correc
 
 ## Owner corrections (these override K1 for the lines they touch)
 
-Suello, from the owner on 2026-11-24: "We never actually tested the app working on real planter hardware since project was cancelled before we got the prototype. So I in reality got auth and blutooth working the other stuff is pure UI and UI/UX flow." Asked for detail, the owner confirmed three things:
+Project 3, from the owner on 2026-11-24: "We never actually tested the app working on real planter hardware since project was cancelled before we got the prototype. So I in reality got auth and blutooth working the other stuff is pure UI and UI/UX flow." Asked for detail, the owner confirmed three things:
 
 - Bluetooth pairing and communication were built and tested against a test device, not a real planter.
 - The reconnect and retry logic (dropped connections, app backgrounding) was built and tested, against that test device.
 - The page says once, plainly, that the project ended before a hardware prototype was ready, so the app never ran against a real planter.
 
-So on the Suello page and wherever else Suello is mentioned: authentication and the Bluetooth layer are stated as built and working; the screens that show planter data (watering reminders, the status badge, sensor readings, connection and battery status) are interface built for data no planter ever sent, and no line may say or imply that anything ran on, or was proven with, a real planter or in real use.
+So on the Project 3 page and wherever else Project 3 is mentioned: authentication and the Bluetooth layer are stated as built and working; the screens that show planter data (watering reminders, the status badge, sensor readings, connection and battery status) are interface built for data no planter ever sent, and no line may say or imply that anything ran on, or was proven with, a real planter or in real use.
 
 ## Acceptance criteria
 
@@ -55,7 +55,7 @@ A failure names the criterion and quotes the line. A preference with no defect b
 - O5. Interface text. Every label, button, link, error, status and confirmation says in plain words what it is or what to do next. Errors name the problem and the fix. Link text makes sense read on its own. Icon-only controls have a label. Alt text describes what the picture shows. Screen-reader-only text reads as naturally as the visible text.
 - O6. Plain English first. On every case study a non-technical reader can tell from the title and tagline what the product is and what was done. An abbreviation that is not common knowledge is spelled out at its first visible use on a page (for example BLE). The reader for this test is a recruiter who hires for software roles: abbreviations found in ordinary job adverts count as common knowledge (API, CMS, SEO, SaaS, IoT, QA, CSV, PDF, A/B test, and HIPAA where "US-regulated" sits beside it), and abbreviations from one sub-field do not (BLE, JWT, CRUD, CTA).
 - C1. CVs are built from source. `python3 cv/build.py cv && cv/render.sh` reproduces both PDFs in `public/cv/`, each exactly one page, with selectable text and working links.
-- C2. The CVs agree with the site. Every fact that appears in both (dates, roles, client descriptions, numbers, availability and working arrangement, contact details, links) is the same, the site being the reference. Nothing in a CV claims more than the site does: that includes the Suello correction above and the words "shipped" and "production" for work that did not ship. The site shows no phone number (the owner had it removed), so the CVs show none.
+- C2. The CVs agree with the site. Every fact that appears in both (dates, roles, client descriptions, numbers, availability and working arrangement, contact details, links) is the same, the site being the reference. Nothing in a CV claims more than the site does: that includes the Project 3 correction above and the words "shipped" and "production" for work that did not ship. The site shows no phone number (the owner had it removed), so the CVs show none.
 - C3. The CVs follow O1 to O4: British spelling, one term per thing as on the site ("authentication", "pull requests", "enquiries"), no em dashes, no stock phrases. A CV may be terser than the site and keeps its own layout.
 - O7. Metadata. Every page has its own title and description, 50 to 160 characters, agreeing with the page. On the landing, About, /thanks/, /not-sent/ and the 404 page the description is one or more complete sentences. A case study's description is its tagline, which may be a phrase (owner's decision, 2026-11-24: "Keep the taglines").
 

@@ -16,7 +16,7 @@ export const HOME = {
 /** The site's own share card, for pages without a picture of their own. */
 export const SITE_IMAGE = { url: '/images/og.png', width: 1200, height: 630, alt: `${PROFILE.name}, frontend engineer` };
 
-/** A case study's title: the project and his role on it, e.g. "Vetster, full-stack developer". */
+/** A case study's title: the project and his role on it, e.g. "Project 4, full-stack developer". */
 export function caseStudyTitle(study: CaseStudy): string {
   const role = study.role.replace(/ \(.*\)$/, '');
   return `${study.title}, ${role.charAt(0).toLowerCase()}${role.slice(1)} · ${PROFILE.name}`;

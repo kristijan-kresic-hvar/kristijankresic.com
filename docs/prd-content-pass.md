@@ -22,7 +22,7 @@ Launch date: the LinkedIn post goes out on Tuesday 2026-12-15. Everything here i
 ## Where things are
 
 - Content: `src/content/work.ts` (ten case studies; six featured, four earlier), `src/content/profile.ts` or wherever `PROFILE` lives, the pages under `src/app/`.
-- A note is an `Annotation` (`x`, `y` in percent of the lead picture, `title`, `text`). Seven studies have three notes each: biocirv, oncallable, suello, vetster, naitur, buddyins, carcatcher.
+- A note is an `Annotation` (`x`, `y` in percent of the lead picture, `title`, `text`). Seven studies have three notes each: project-1, project-2, project-3, project-4, project-5, project-6, carcatcher.
 - Lead picture of a study: `image` (1600x1000) and, for featured studies and carcatcher, the plate `/images/work/<slug>-plate.webp` (1920x1200) with `<slug>-plate-sm.webp` (960x600). The plate is what the landing hero shows and what travels into the case study. Share image: `public/images/og/<slug>.jpg`. Gallery: `/images/work/<slug>-screen-N.webp`, described by `screens[N - 1]`.
 - Original exports for new crops: the harvest folder named in "Notes for implementers (phase 6)" of `.gauntlet/progress.md`, with `DESIGN-EXPORTS-MANIFEST.md`.
 - The owner's facts: `docs/prd-proof-pass.md` (the section that lists them) and the ANSWERED lines of `.gauntlet/open-facts.md`.

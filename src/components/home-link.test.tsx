@@ -35,7 +35,7 @@ describe('HomeLink', () => {
     render(<HomeLink href="/">Home</HomeLink>);
     expect(link()).toHaveAttribute('data-prefetch', 'undefined');
     nav.pathname = '/about/';
-    render(<HomeLink href="/work/vetster/">Away</HomeLink>);
+    render(<HomeLink href="/work/project-4/">Away</HomeLink>);
     expect(screen.getByRole('link', { name: 'Away' })).toHaveAttribute('data-prefetch', 'undefined');
   });
 });

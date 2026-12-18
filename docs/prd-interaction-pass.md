@@ -6,7 +6,7 @@ Owner's brief (2026-11-25): "we need to be throughout when we do changes, so not
 
 ## What is wrong today
 
-Measured on `/work/biocirv/` at 390 by 844px with touch, stepping the scroll 2px at a time (picture pinned, its lower edge at 300px):
+Measured on `/work/project-1/` at 390 by 844px with touch, stepping the scroll 2px at a time (picture pinned, its lower edge at 300px):
 
 - Note 1 is lit for 32px of scroll. Then number 2 lights while note 1 still sits whole directly under the picture.
 - Number 3 goes dark while note 3 is fully readable directly under the picture. From there nothing is lit.
@@ -29,7 +29,7 @@ The cause is the rule in `currentAt` (`src/components/annotated-shot.tsx`): a no
 
 ## Test sizes
 
-Touch: 320 by 568, 390 by 844, 820 by 1180, 1180 by 820, and for Part 3 the sizes its criteria name, each with touch and with a mouse. Mouse: 900 by 800, 1280 by 800, 1440 by 900, 2560 by 1440. The seven case studies with a numbered picture: biocirv, oncallable, suello, vetster, naitur, buddyins, carcatcher.
+Touch: 320 by 568, 390 by 844, 820 by 1180, 1180 by 820, and for Part 3 the sizes its criteria name, each with touch and with a mouse. Mouse: 900 by 800, 1280 by 800, 1440 by 900, 2560 by 1440. The seven case studies with a numbered picture: project-1, project-2, project-3, project-4, project-5, project-6, carcatcher.
 
 ## Part 1: the numbered picture and its notes
 
@@ -64,7 +64,7 @@ The same four faults are looked for everywhere: a state that flashes, a state th
 
 ## Part 3: the size of the lead picture between phone and desktop
 
-Owner (2026-11-25), looking at `/work/buddyins/` in a 768 by 572 window: "isnt it too small for tablet users ?" It is. The pinned picture is capped at 44% of the window's height, so in a window that is wide and short it shrinks and sits at the left with nothing beside it. Measured today: 50% of its column at 768 by 572, 42% at 960 by 600, 52% at 1023 by 768, 62% at 900 by 800, 74% at 785 by 834. On a phone on its side the opposite happens: at 844 by 390 the picture is 497px tall in a window with 325px under the nav, so it can never be seen whole. Tablets held upright are fine (94 to 100%).
+Owner (2026-11-25), looking at `/work/project-6/` in a 768 by 572 window: "isnt it too small for tablet users ?" It is. The pinned picture is capped at 44% of the window's height, so in a window that is wide and short it shrinks and sits at the left with nothing beside it. Measured today: 50% of its column at 768 by 572, 42% at 960 by 600, 52% at 1023 by 768, 62% at 900 by 800, 74% at 785 by 834. On a phone on its side the opposite happens: at 844 by 390 the picture is 497px tall in a window with 325px under the nav, so it can never be seen whole. Tablets held upright are fine (94 to 100%).
 
 Under 1024px wide the picture and its notes take one of three layouts, chosen by the window alone, with the same conditions in the CSS and in the script:
 
@@ -101,7 +101,7 @@ For every page, every section and every sweep size, in both engines:
 - V5. Text stays readable: body lines run between 28 and 85 characters, and no text is under 12px.
 - V6. By eye, on the contact sheets: no section looks unfinished at any size. That means no lopsided empty space, no element orphaned on a row of its own, no heading parted from what it heads, no columns of badly uneven height, and no abrupt change of composition between two sizes one step apart unless the PRD names it.
 - V7. Each fault found is fixed where the layout is defined (the rule that produced it), not patched at the one size that showed it.
-- V8. Text cannot break a layout. Owner (2026-11-25), on the work index at 768 by 572, where "Open case study" sits on the same row as the project name: "we need to make sure that text never has chance to break layout on any section on any screen". Measured today: with the current names the tightest row has 24px between name and label at 640px wide ("OnCallable") and 87px at 768px, so it holds only because the names happen to be short. The sweep therefore has a stress run, at every page and at least one short, one middle and one tall window per width band (phone, phone on its side, tablet upright, tablet on its side, desktop, wide):
+- V8. Text cannot break a layout. Owner (2026-11-25), on the work index at 768 by 572, where "Open case study" sits on the same row as the project name: "we need to make sure that text never has chance to break layout on any section on any screen". Measured today: with the current names the tightest row has 24px between name and label at 640px wide ("Project 2") and 87px at 768px, so it holds only because the names happen to be short. The sweep therefore has a stress run, at every page and at least one short, one middle and one tall window per width band (phone, phone on its side, tablet upright, tablet on its side, desktop, wide):
   - every visible text made half as long again;
   - one unbreakable 24-character word added to every heading, name, label, button and link text;
   - the browser's default text size raised from 16px to 20px and to 24px;

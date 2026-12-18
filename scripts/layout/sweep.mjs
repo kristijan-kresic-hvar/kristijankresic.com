@@ -4,7 +4,7 @@
 // measurement, prints one line per finding and writes contact sheets for V6.
 //
 //   npm run check:layout [-- <base address>] [--engine=chromium|webkit|both] [--quick]
-//                        [--pages=/,/work/buddyins/] [--sizes=768x572,844x390] [--no-stress]
+//                        [--pages=/,/work/project-6/] [--sizes=768x572,844x390] [--no-stress]
 //
 // The base address defaults to $LAYOUT_BASE or http://localhost:3000. Output goes to
 // scripts/layout/out/ (git-ignored): findings.json, grouped.txt and sheets/index.html.
@@ -36,7 +36,7 @@ const Q = (w, h, input) => ({ w, h, input });
 const quickSizes = [Q(320, 568, 'touch'), Q(390, 844, 'touch'), Q(768, 572, 'touch'), Q(844, 390, 'touch'), Q(820, 1148, 'touch'), Q(1023, 762, 'mouse'), Q(1440, 810, 'mouse')];
 const quickStress = [Q(390, 844, 'touch'), Q(844, 390, 'touch'), Q(1280, 720, 'mouse')];
 const pages = pageSel ?? allPages;
-const stressPages = pageSel ?? (quick ? ['/', '/work/buddyins/'] : allPages);
+const stressPages = pageSel ?? (quick ? ['/', '/work/project-6/'] : allPages);
 const sizes = pick(quick ? quickSizes : rules.sweepSizes(), opt('sizes'));
 const sSizes = args.includes('--no-stress') ? [] : pick(quick ? quickStress : rules.stressSizes(), opt('sizes'));
 const variants = quick ? ['all'] : Object.keys(rules.STRESS);

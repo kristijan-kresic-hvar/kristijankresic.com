@@ -67,7 +67,7 @@ Cut from the old landing: the glow, the dot-grid canvas, the ticker, the pulsing
 
 ## States and ranges
 
-- Titles run from 7 characters ("Vetster") to 33 ("car-catcher.de & buildmycareer.de"). Display type must take two lines of the longest without overflow at 375.
+- Titles run from 7 characters ("Project 4") to 33 ("car-catcher.de & buildmycareer.de"). Display type must take two lines of the longest without overflow at 375.
 - Annotations: three on featured studies, none on the three earlier ones (plain image, no list).
 - Extra screens: three or none. Outcome line: present on one study today.
 - Interactive states to design: link and button hover, focus and press; copy button idle, copied and refused; marker and list row idle and active; wall tile hover.

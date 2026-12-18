@@ -75,7 +75,7 @@ describe('work content', () => {
   });
 
   it('looks studies up by slug', () => {
-    expect(getCaseStudy('biocirv')?.client).toBe('BioCirV');
+    expect(getCaseStudy('project-1')?.client).toBe('Project 1');
     expect(getCaseStudy('nope')).toBeUndefined();
   });
 });
